@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import AppShell from "@/components/AppShell";
-import Footer from "@/components/Footer";
-import CopyScript from "@/components/CopyScript";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,23 +14,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nuitee Connect API — Docs, SDKs & Integration Guides",
-    template: "%s · Nuitee Connect",
+    default: "AlyaTrip — Hotels, flights, experiences & eSIM",
+    template: "%s · AlyaTrip",
   },
   description:
-    "Documentation, SDKs, and integration guides for building with Nuitee Connect. Query endpoints directly from the docs, download the Postman collection and OpenAPI specifications, and ship hotel, flight and experience bookings.",
-  keywords: [
-    "Nuitee Connect",
-    "LiteAPI",
-    "hotel booking API",
-    "travel API",
-    "OpenAPI",
-    "SDK",
-  ],
+    "Book hotels, flights, tours and eSIM data plans with live availability, secure payment and instant confirmation.",
   openGraph: {
-    title: "Nuitee Connect API — Docs, SDKs & Integration Guides",
+    title: "AlyaTrip — Hotels, flights, experiences & eSIM",
     description:
-      "Query endpoints directly from the docs. Download the Postman collection, OpenAPI specs and official SDKs.",
+      "Live availability, secure payment and instant confirmation, powered by Nuitee Connect.",
     type: "website",
   },
 };
@@ -45,11 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <CopyScript />
-        <AppShell>{children}</AppShell>
-        <Footer />
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

@@ -1,0 +1,136 @@
+/* ─────────────────────────────────────────────────────────────
+   Booking platform — design system
+   A travel-site look: warm sand backgrounds, deep navy accents,
+   gold highlights. Inspired by high-end hotel group sites.
+   ───────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* The dark top bar of the header */
+  .bk-topbar {
+    @apply bg-ink-950 text-ink-300;
+  }
+
+  .bk-topbar a:hover {
+    @apply text-white;
+  }
+
+  /* Main navigation bar */
+  .bk-nav {
+    @apply bg-ink-950 text-white;
+  }
+
+  .bk-nav-link {
+    @apply relative px-1 py-2 text-[14.5px] font-medium text-ink-200 transition hover:text-white;
+  }
+
+  .bk-nav-link::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-gold-400 transition-transform;
+  }
+
+  .bk-nav-link:hover::after,
+  .bk-nav-link[data-active="true"]::after {
+    @apply scale-x-100;
+  }
+
+  .bk-cta {
+    @apply inline-flex items-center gap-2 rounded-lg bg-gold-500 px-4 py-2.5 text-[14px] font-semibold text-ink-950 transition hover:bg-gold-400;
+  }
+
+  /* Hero with a full-bleed photo and a dark scrim */
+  .bk-hero {
+    @apply relative min-h-[560px] overflow-hidden bg-ink-950;
+  }
+
+  .bk-hero::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      rgba(16, 16, 23, 0.55) 0%,
+      rgba(16, 16, 23, 0.25) 40%,
+      rgba(16, 16, 23, 0.75) 100%
+    );
+  }
+
+  .bk-hero-image {
+    @apply absolute inset-0 h-full w-full object-cover;
+  }
+
+  .bk-hero-content {
+    @apply relative z-10 mx-auto flex max-w-[1200px] flex-col justify-center px-4 py-20 sm:px-6;
+  }
+
+  /* The booking widget that sits over the hero */
+  .bk-widget {
+    @apply relative z-20 mx-auto -mt-14 w-full max-w-[1200px] px-4 sm:px-6;
+  }
+
+  .bk-widget-panel {
+    @apply rounded-xl bg-white p-2 shadow-2xl shadow-ink-950/25 ring-1 ring-ink-900/5;
+  }
+
+  .bk-widget-tab {
+    @apply cursor-pointer rounded-lg px-3.5 py-2 text-[13.5px] font-medium transition;
+  }
+
+  .bk-widget-tab[data-active="true"] {
+    @apply bg-ink-950 text-white;
+  }
+
+  .bk-widget-tab[data-active="false"] {
+    @apply text-ink-500 hover:bg-ink-100;
+  }
+
+  .bk-field {
+    @apply flex flex-col gap-1 rounded-lg px-3 py-2 transition focus-within:bg-ink-50;
+  }
+
+  .bk-field-label {
+    @apply text-[10.5px] font-semibold tracking-[0.08em] text-ink-400 uppercase;
+  }
+
+  .bk-field-input {
+    @apply w-full bg-transparent text-[14.5px] text-ink-900 outline-none placeholder:text-ink-400;
+  }
+
+  /* Section rhythm */
+  .bk-section {
+    @apply mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20;
+  }
+
+  .bk-eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.18em] text-gold-600 uppercase;
+  }
+
+  .bk-heading {
+    @apply text-[30px] leading-tight font-bold tracking-tight text-ink-950 sm:text-[36px];
+  }
+
+  .bk-lede {
+    @apply mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-500;
+  }
+
+  /* Property card */
+  .bk-card {
+    @apply overflow-hidden rounded-xl border border-ink-200 bg-white transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-ink-900/8;
+  }
+
+  .bk-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+
+  /* Stat strip */
+  .bk-stat-value {
+    @apply text-[34px] leading-none font-bold text-ink-900;
+  }
+
+  .bk-stat-label {
+    @apply mt-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase;
+  }
+
+  /* Split section: media on one side, copy on the other */
+  .bk-split {
+    @apply grid items-center gap-10 lg:grid-cols-2 lg:gap-16;
+  }
+}

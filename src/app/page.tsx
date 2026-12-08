@@ -1,13 +1,8 @@
-import HomeHero from "@/components/HomeHero";
-import Quickstart from "@/components/Quickstart";
-import HomeSections from "@/components/HomeSections";
+import { redirect } from "next/navigation";
 
+/**
+ * The platform lives under /booking. The root is a convenience redirect.
+ */
 export default function Home() {
-  return (
-    <>
-      <HomeHero />
-      <Quickstart />
-      <HomeSections />
-    </>
-  );
+  redirect("/booking");
 }

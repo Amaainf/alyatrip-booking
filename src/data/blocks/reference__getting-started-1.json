@@ -1,9 +1,0 @@
-[
- {
-  "index": 0,
-  "html": "<div class=\"nc-gs-flow\" aria-label=\"Getting started steps\">\n  <div class=\"nc-gs-step\"><span class=\"nc-gs-num\">1</span><span class=\"nc-gs-label\">Sign up</span></div>\n  <span class=\"nc-gs-arrow\" aria-hidden=\"true\">→</span>\n  <div class=\"nc-gs-step\"><span class=\"nc-gs-num\">2</span><span class=\"nc-gs-label\">Auth</span></div>\n  <span class=\"nc-gs-arrow\" aria-hidden=\"true\">→</span>\n  <div class=\"nc-gs-step\"><span class=\"nc-gs-num\">3</span><span class=\"nc-gs-label\">First call</span></div>\n</div>",
-  "video": null,
-  "image": null,
-  "hasSvg": false
- }
-]
