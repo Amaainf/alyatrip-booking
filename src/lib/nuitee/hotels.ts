@@ -18,10 +18,10 @@ export interface CancellationPolicy {
   cancelTime?: string;
   amount?: number;
   currency?: string;
+  /** "amount" (fixed fee) or "percent" of the stay */
   type?: string;
   timezone?: string;
 }
-
 export interface Rate {
   rateId: string;
   occupancyNumber?: number;
@@ -39,7 +39,12 @@ export interface Rate {
     total?: Money[];
     suggestedSellingPrice?: Money[];
     initialPrice?: Money[];
-    taxesAndFees?: unknown[];
+    taxesAndFees?: {
+      included?: boolean;
+      description?: string;
+      amount?: number;
+      currency?: string;
+    }[];
   };
   cancellationPolicies?: {
     cancelPolicyInfos?: CancellationPolicy[];
@@ -55,14 +60,15 @@ export interface RoomType {
   /** spec: the offer identifier — lives here, not on the rate */
   offerId: string;
   supplier?: string;
-  supplierId?: string;
+  supplierId?: number;
   rates: Rate[];
-  offerRetailRate?: { total?: Money[] };
-  suggestedSellingPrice?: { total?: Money[] };
+  offerRetailRate?: { amount?: number; currency?: string };
+  suggestedSellingPrice?: { amount?: number; currency?: string; source?: string };
+  offerInitialPrice?: { amount?: number; currency?: string };
   priceType?: string;
   rateType?: string;
   paymentTypes?: string[];
-  paymentSchedule?: unknown[];
+  paymentSchedule?: string;
 }
 
 export interface HotelRatesResult {
@@ -70,36 +76,109 @@ export interface HotelRatesResult {
   roomTypes: RoomType[];
 }
 
+export interface HotelImage {
+  url: string;
+  urlHd?: string;
+  caption?: string;
+  order?: number;
+  defaultImage?: boolean;
+}
+
+export interface HotelFacility {
+  facilityId?: number;
+  name?: string;
+  group?: string | null;
+  icon?: string | null;
+}
+
+export interface HotelRoom {
+  id?: number;
+  roomName?: string;
+  roomTitle?: string;
+  description?: string;
+  markdownDescription?: string;
+  roomSizeSquare?: number;
+  roomSizeUnit?: string;
+  maxAdults?: number;
+  maxChildren?: number;
+  maxOccupancy?: number;
+  bedTypes?: { quantity?: number; bedType?: string; bedSize?: string; id?: number }[];
+  roomAmenities?: { amenitiesId?: number; name?: string }[];
+}
+
+export interface HotelPolicyAttributes {
+  checkIn?: { from?: string; until?: string | null };
+  checkOut?: { until?: string | null };
+  minimumCheckInAge?: number | null;
+  children?: { allowed?: boolean; cribAvailable?: boolean; cribFee?: unknown };
+  pets?: { allowed?: boolean; fee?: unknown };
+  deposit?: { required?: boolean | null; amount?: number | null; currency?: string | null };
+  payment?: { cardsAccepted?: boolean; cashAccepted?: boolean | null };
+  wifi?: { inRoom?: boolean; free?: boolean; feeAmount?: number | null };
+  parking?: { selfParking?: boolean; free?: boolean; valet?: boolean };
+  facilities?: {
+    nonSmokingProperty?: boolean;
+    elevator?: boolean;
+    fitnessCenter?: boolean;
+    pool?: boolean;
+    sauna?: boolean;
+    spaServices?: boolean;
+  };
+  foodAndDrink?: {
+    bar?: boolean;
+    restaurant?: boolean;
+    roomService?: boolean;
+    breakfastAvailable?: boolean;
+    breakfastIncluded?: boolean | null;
+  };
+  houseRules?: string | null;
+  cancellationTerms?: string | null;
+}
+
 export interface Hotel {
   id: string;
   name: string;
   hotelDescription?: string;
   markdownDescription?: string;
+  hotelImportantInformation?: string;
   main_photo?: string;
   thumbnail?: string;
   videoUrl?: string;
-  hotelImages?: {
-    url: string;
-    urlHd?: string;
-    caption?: string;
-    order?: number;
-    defaultImage?: boolean;
-  }[];
-  facilities?: unknown[];
-  hotelFacilities?: unknown[];
+  hotelImages?: HotelImage[];
+  /** `hotelFacilities` is a flat list of names, `facilities` the same with ids */
+  facilities?: HotelFacility[];
+  hotelFacilities?: string[];
   rating?: number;
   reviewCount?: number;
   stars?: number;
+  starRating?: number;
   currency?: string;
   address?: string;
+  zip?: string;
   city?: string;
   country?: string;
   latitude?: number;
   longitude?: number;
-  checkinCheckoutTimes?: unknown;
-  policyAttributes?: unknown;
-  policies?: unknown;
-  rooms?: unknown[];
+  location?: { latitude?: number; longitude?: number };
+  checkinCheckoutTimes?: {
+    checkin_start?: string;
+    checkin_end?: string;
+    checkout?: string;
+    instructions?: string[];
+    special_instructions?: string;
+  };
+  policyAttributes?: HotelPolicyAttributes;
+  policies?: unknown[];
+  rooms?: HotelRoom[];
+  chain?: string;
+  hotelType?: string;
+  phone?: string;
+  email?: string;
+  website?: string | null;
+  parking?: string;
+  petsAllowed?: boolean;
+  childAllowed?: boolean;
+  poi?: { name?: string; category?: string; distanceKm?: number }[];
 }
 
 export interface SearchHotelsParams {
@@ -177,7 +256,7 @@ export interface PrebookResponse {
 }
 
 export interface Addon {
-  /** e.g. "esimply", "uber" */
+  /** e.g. "uber" */
   addon?: string;
   value?: number;
   currency?: string;

@@ -2,22 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Building2,
-  Plane,
-  Search,
-  Sparkles,
-  Utensils,
-  Wifi,
-} from "lucide-react";
+import { Building2, Plane, Search, Sparkles } from "lucide-react";
 
-type Tab = "hotels" | "flights" | "experiences" | "esim";
+type Tab = "hotels" | "flights";
 
 const TABS: { id: Tab; label: string; icon: typeof Building2 }[] = [
   { id: "hotels", label: "Hotels", icon: Building2 },
   { id: "flights", label: "Flights", icon: Plane },
-  { id: "experiences", label: "Experiences", icon: Utensils },
-  { id: "esim", label: "eSIM", icon: Wifi },
 ];
 
 function isoDate(offsetDays: number): string {
@@ -39,9 +30,6 @@ export default function BookingWidget() {
   const [destination, setDestination] = useState("");
   const [tripType, setTripType] = useState<"round" | "oneway">("round");
 
-  const [where, setWhere] = useState("");
-  const [esimDestination, setEsimDestination] = useState("");
-
   function search(e: React.FormEvent) {
     e.preventDefault();
 
@@ -57,32 +45,14 @@ export default function BookingWidget() {
       return;
     }
 
-    if (tab === "flights") {
-      const p = new URLSearchParams({
-        origin: origin.trim().toUpperCase(),
-        destination: destination.trim().toUpperCase(),
-        checkin,
-        adults: guests,
-      });
-      if (tripType === "round") p.set("returnDate", checkout);
-      router.push(`/booking/flights?${p}`);
-      return;
-    }
-
-    if (tab === "experiences") {
-      const p = new URLSearchParams();
-      if (where.trim()) p.set("textSearch", where.trim());
-      if (checkin) p.set("from", checkin);
-      p.set("participants", guests);
-      router.push(`/booking/experiences?${p}`);
-      return;
-    }
-
-    const p = new URLSearchParams();
-    if (esimDestination.trim()) p.set("destinationCode", esimDestination.trim());
-    p.set("checkin", checkin);
-    p.set("checkout", checkout);
-    router.push(`/booking/esim?${p}`);
+    const p = new URLSearchParams({
+      origin: origin.trim().toUpperCase(),
+      destination: destination.trim().toUpperCase(),
+      checkin,
+      adults: guests,
+    });
+    if (tripType === "round") p.set("returnDate", checkout);
+    router.push(`/booking/flights/search?${p}`);
   }
 
   return (
@@ -200,54 +170,6 @@ export default function BookingWidget() {
             </>
           ) : null}
 
-          {tab === "experiences" ? (
-            <>
-              <label className="bk-field md:col-span-5">
-                <span className="bk-field-label">What do you want to do?</span>
-                <input
-                  value={where}
-                  onChange={(e) => setWhere(e.target.value)}
-                  placeholder="City, tour or activity"
-                  className="bk-field-input"
-                />
-              </label>
-              <label className="bk-field md:col-span-3">
-                <span className="bk-field-label">Participants</span>
-                <select
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className="bk-field-input"
-                >
-                  {["1", "2", "3", "4", "5", "6", "8"].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </>
-          ) : null}
-
-          {tab === "esim" ? (
-            <>
-              <label className="bk-field md:col-span-5">
-                <span className="bk-field-label">Destination</span>
-                <input
-                  value={esimDestination}
-                  onChange={(e) => setEsimDestination(e.target.value.toUpperCase())}
-                  placeholder="Country code (FR) or region"
-                  className="bk-field-input"
-                />
-              </label>
-              <div className="bk-field md:col-span-3">
-                <span className="bk-field-label">Data</span>
-                <span className="bk-field-input text-ink-500">
-                  1 GB · 5 GB · 10 GB · Unlimited
-                </span>
-              </div>
-            </>
-          ) : null}
-
           {/* Dates — shared */}
           {tab !== "flights" ? (
             <label className="bk-field md:col-span-2">
@@ -319,8 +241,8 @@ export default function BookingWidget() {
 
         <p className="flex items-center gap-1.5 px-3 pb-2 text-[11.5px] text-ink-400">
           <Sparkles className="h-3 w-3" />
-          Live availability and rates, updated in real time. Uber and eSIM can be
-          added to any stay.
+          Live availability and rates, updated in real time. Airport transfers
+          can be added to any stay.
         </p>
       </form>
     </div>

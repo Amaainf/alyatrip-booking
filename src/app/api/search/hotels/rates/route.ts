@@ -73,6 +73,9 @@ export async function POST(req: Request) {
         supplier: rt.supplier,
         priceType: rt.priceType,
         rateType: rt.rateType,
+        paymentTypes: rt.paymentTypes,
+        offerRetailRate: rt.offerRetailRate,
+        suggestedSellingPrice: rt.suggestedSellingPrice,
         rates: (rt.rates ?? []).map((r) => ({
           rateId: r.rateId,
           name: r.name,
@@ -81,6 +84,8 @@ export async function POST(req: Request) {
           maxOccupancy: r.maxOccupancy,
           adultCount: r.adultCount,
           childCount: r.childCount,
+          occupancyNumber: r.occupancyNumber,
+          remarks: r.remarks,
           retailRate: r.retailRate,
           cancellationPolicies: r.cancellationPolicies,
           paymentTypes: r.paymentTypes,

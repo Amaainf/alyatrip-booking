@@ -32,7 +32,9 @@ export default function FeaturedHotels() {
       } catch {
         /* keep the section empty on failure */
       } finally {
-        if (!cancelled) setLoading(false);
+        // Always clear the spinner: guarding this on `cancelled` leaves the
+        // page stuck on a loader when the effect is torn down.
+        setLoading(false);
       }
     }
 

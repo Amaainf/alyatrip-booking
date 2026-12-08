@@ -15,8 +15,7 @@ const COLUMNS = [
     links: [
       { label: "Hotels", href: "/booking/hotels" },
       { label: "Flights", href: "/booking/flights" },
-      { label: "Experiences", href: "/booking/experiences" },
-      { label: "eSIM", href: "/booking/esim" },
+      { label: "Manage booking", href: "/booking/manage" },
     ],
   },
   {
@@ -45,8 +44,8 @@ export default function BookingFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ink-400">
-              Hotels, flights, experiences and eSIM data plans — live
-              availability and instant confirmation, powered by Nuitee Connect.
+              Hotels and flights — live availability and instant confirmation,
+              powered by Nuitee Connect.
             </p>
           </div>
 

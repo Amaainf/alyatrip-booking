@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "AlyaTrip brings together hotels, flights, experiences and connectivity for travellers.",
+    "AlyaTrip brings together hotels and flights for travellers.",
 };
 
 export default function AboutPage() {
@@ -33,8 +33,7 @@ export default function AboutPage() {
           <p className="text-[15px] leading-relaxed text-ink-600">
             AlyaTrip began as a small retreat by the turquoise sea. What started
             as a seaside villa grew into a welcoming haven for travellers — now
-            spanning hotels, flights, tours and connectivity in more than 85
-            destinations.
+            spanning hotels and flights in more than 85 destinations.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
             Every property and every journey is chosen the same way: live

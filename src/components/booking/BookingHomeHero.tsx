@@ -80,7 +80,7 @@ export default function BookingHomeHero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-200">
-          Hotels, flights, tours and eSIM data plans — handpicked stays and
+          Hotels and flights — handpicked stays and
           journeys, with live availability and instant confirmation.
         </p>
 

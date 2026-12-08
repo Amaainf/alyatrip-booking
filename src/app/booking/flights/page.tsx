@@ -46,7 +46,7 @@ export default function FlightsPage() {
           },
           {
             title: "One checkout",
-            body: "Add a hotel or an eSIM to your flight and confirm everything at once.",
+            body: "Add a hotel to your flight and confirm everything at once.",
           },
         ].map((f) => (
           <div key={f.title} className="bk-card p-6">

@@ -52,6 +52,7 @@ export async function POST(req: Request) {
         children: b.children,
         infants: b.infants,
         childrenAges: b.childrenAges,
+        infantAges: b.infantAges,
         cabinClass: b.cabinClass,
         country: b.country,
         currency: b.currency,
@@ -59,7 +60,10 @@ export async function POST(req: Request) {
       { environment: b.environment },
     );
 
-    return NextResponse.json({ flights: result.data });
+    // The API nests the itineraries: data[].journeys[]
+    const journeys = (result.data ?? []).flatMap((d) => d.journeys ?? []);
+
+    return NextResponse.json({ journeys, flights: journeys });
   } catch (error) {
     const status = error instanceof NuiteeApiError ? error.status : 500;
     return NextResponse.json(

@@ -4,11 +4,11 @@ import BookingFooter from "@/components/booking/BookingFooter";
 
 export const metadata: Metadata = {
   title: {
-    default: "AlyaTrip — hotels, flights, experiences & eSIM",
+    default: "AlyaTrip — hotels & flights",
     template: "%s · AlyaTrip",
   },
   description:
-    "Book hotels, flights, tours and eSIM data plans with live availability, secure payment and instant confirmation.",
+    "Book hotels and flights with live availability, secure payment and instant confirmation.",
 };
 
 export default function BookingLayout({

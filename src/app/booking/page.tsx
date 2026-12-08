@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Plane, ShieldCheck, Sparkles, Utensils, Wifi } from "lucide-react";
+import { ArrowRight, Plane, ShieldCheck, Sparkles } from "lucide-react";
 import BookingHomeHero from "@/components/booking/BookingHomeHero";
 import BookingWidget from "@/components/booking/BookingWidget";
 import FeaturedHotels from "@/components/booking/FeaturedHotels";
 
 export const metadata: Metadata = {
-  title: "Hotels, flights, experiences & eSIM — AlyaTrip",
+  title: "Hotels & flights — AlyaTrip",
   description:
-    "Book hotels, flights, tours and eSIM data plans with live availability, secure payment and instant confirmation.",
+    "Book hotels and flights with live availability, secure payment and instant confirmation.",
 };
 
 const STATS = [
   { value: "2M+", label: "Properties", desc: "Hotels around the world, with live content and photos." },
   { value: "24/7", label: "Always available", desc: "Our team is here to ensure your stay is seamless." },
   { value: "4.9", label: "Guest rating", desc: "Average review score across our partner properties." },
-  { value: "85+", label: "Countries", desc: "eSIM data plans and travel products in 85+ destinations." },
+  { value: "85+", label: "Countries", desc: "Travel products in 85+ destinations." },
 ];
 
 const PRODUCTS = [
@@ -30,18 +30,6 @@ const PRODUCTS = [
     icon: Plane,
     title: "Flights",
     desc: "Compare hundreds of airlines on every leg, with instant confirmation and e-tickets.",
-  },
-  {
-    href: "/booking/experiences",
-    icon: Utensils,
-    title: "Experiences",
-    desc: "Tours, tastings and day trips booked in minutes, with instant confirmation.",
-  },
-  {
-    href: "/booking/esim",
-    icon: Wifi,
-    title: "eSIM data",
-    desc: "Stay connected in 200+ destinations without swapping SIM cards.",
   },
 ];
 
@@ -106,8 +94,8 @@ export default function BookingHomePage() {
             <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
               AlyaTrip began as a small retreat by the turquoise sea. What
               started as a seaside villa grew into a welcoming haven for
-              travellers — now spanning hotels, flights, tours and connectivity
-              in more than 85 destinations.
+              travellers — now spanning hotels and flights in more than 85
+              destinations.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
               Every property and every journey is chosen the same way: live
@@ -150,11 +138,10 @@ export default function BookingHomePage() {
         <p className="bk-eyebrow">What we offer</p>
         <h2 className="bk-heading mt-3">One journey, every need</h2>
         <p className="bk-lede">
-          Hotels, flights, experiences and connectivity — planned together,
-          booked in one place.
+          Hotels and flights — planned together, booked in one place.
         </p>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
           {PRODUCTS.map((p) => (
             <Link
               key={p.href}
@@ -207,22 +194,22 @@ export default function BookingHomePage() {
             <ShieldCheck className="h-6 w-6" />
           </span>
           <h2 className="mt-5 text-[26px] leading-tight font-bold tracking-tight text-white sm:text-[32px]">
-            Add a ride, a tour or some data
+            Add a ride or a transfer
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-[15.5px] leading-relaxed text-ink-300">
-            Uber rides, airport transfers, guided tours and eSIM data plans can
-            be added to any stay — one checkout, one confirmation.
+            Airport transfers and ride-hailing can be added to any stay — one
+            checkout, one confirmation.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/booking/esim" className="bk-cta">
-              Browse eSIM plans
+            <Link href="/booking/hotels" className="bk-cta">
+              Find a hotel
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/booking/experiences"
+              href="/booking/flights"
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-white/10"
             >
-              Explore experiences
+              Search flights
             </Link>
           </div>
         </div>

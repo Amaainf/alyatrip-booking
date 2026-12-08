@@ -71,20 +71,93 @@ export interface FlightContact {
 }
 
 export interface FlightSegment {
-  origin?: string;
-  destination?: string;
-  departureDate?: string;
-  arrivalDate?: string;
-  [key: string]: unknown;
+  originCode?: string;
+  destinationCode?: string;
+  originName?: string;
+  destinationName?: string;
+  /** ISO-8601 without timezone, e.g. "2027-01-07T15:10:00" */
+  departureTime?: string;
+  arrivalTime?: string;
+  duration?: { iso8601?: string; minutes?: number };
+  carrier?: {
+    marketingCode?: string;
+    marketingLogo?: string;
+    marketingName?: string;
+    operatingCode?: string;
+    operatingLogo?: string;
+    operatingName?: string;
+  };
+  flight?: { marketingNumber?: string; operatingNumber?: string };
+  stopCount?: number;
+  segmentKey?: string;
+  direction?: "OUTBOUND" | "INBOUND";
 }
 
-export interface FlightRate {
+export interface FlightOfferPricing {
+  display?: {
+    total?: number;
+    currency?: string;
+    base?: number;
+    fees?: number;
+    taxes?: number;
+    perPassenger?: {
+      adult?: { base?: number; total?: number; currency?: string; taxes?: number };
+      child?: { base?: number; total?: number; currency?: string; taxes?: number };
+      infant?: { base?: number; total?: number; currency?: string; taxes?: number };
+    };
+  };
+  converted?: boolean;
+}
+
+export interface FlightBaggage {
+  hasCarryOnBag?: boolean;
+  hasCheckedBag?: boolean;
+  included?: {
+    bagType?: string;
+    description?: string;
+    passengerType?: string;
+    pieces?: number;
+    unit?: string;
+    weightKg?: number;
+  }[];
+}
+
+export interface FlightOffer {
   offerId?: string;
-  sessionId?: string;
-  price?: FlightMoneyAmount;
+  searchId?: string;
+  expiration?: string;
+  pricing?: FlightOfferPricing;
+  baggage?: FlightBaggage;
+  terms?: {
+    changeable?: boolean;
+    refundable?: boolean;
+    summary?: { level?: string; message?: string }[];
+    changeFee?: { pricing?: { display?: { amount?: number; currency?: string } } };
+    hasChangeFee?: boolean;
+  };
+  fare?: { family?: string; seatsRemaining?: number };
+  segmentFares?: {
+    bookingCode?: string;
+    cabin?: string;
+    fareBasisCode?: string;
+    fareFamily?: string;
+    segmentKey?: string;
+  }[];
+}
+
+export interface FlightJourney {
+  cheapestOffer?: FlightOffer;
+  offers?: FlightOffer[];
   segments?: FlightSegment[];
-  validatingAirline?: string;
-  [key: string]: unknown;
+  totalDuration?: { iso8601?: string; minutes?: number };
+  journeyKey?: string;
+  isCheapest?: boolean;
+  legDurations?: { direction?: string; duration?: { minutes?: number } }[];
+}
+
+/** POST /flights/rates — the response wraps the journeys per data[] entry. */
+export interface FlightRatesResult {
+  data: { journeys?: FlightJourney[] }[];
 }
 
 /** spec: POST /flights/rates — required: legs, adults, currency */
@@ -135,7 +208,7 @@ export async function searchFlightRates(
   params: FlightRatesParams,
   options?: NuiteeOptions,
 ) {
-  return nuiteePost<{ data: unknown[] }>("/flights/rates", params, options);
+  return nuiteePost<FlightRatesResult>("/flights/rates", params, options);
 }
 
 /** POST /flights/rates/matrix — flexible-date price matrix. */
@@ -266,18 +339,58 @@ export async function cancelFlightBooking(
   );
 }
 
+export interface Airport {
+  iata: string;
+  icao?: string;
+  name: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  lat?: number;
+  lon?: number;
+  tz?: string;
+  hasAirlineService?: boolean;
+}
+
+export interface Airline {
+  iata: string;
+  name: string;
+  logo?: string;
+  active?: boolean;
+}
+
+/**
+ * The reference endpoints wrap their payload in an ARRAY:
+ *   { data: [ { airports: [...] } ] }
+ * and each entry may itself be an array — so the list is flattened.
+ * (Reading `data.airports` directly returns nothing and silently empties
+ * every list built on top of it.)
+ */
+function flattenList<T>(
+  data: unknown[] | undefined,
+  key: string,
+): T[] {
+  const out: T[] = [];
+  for (const entry of data ?? []) {
+    const list = (entry as Record<string, unknown> | null)?.[key];
+    if (Array.isArray(list)) out.push(...(list as T[]));
+    else if (list) out.push(list as T);
+  }
+  return out;
+}
+
 /** GET /data/flights/airports — search airports. */
 export async function searchAirports(
   params: { q?: string; limit?: number } = {},
   options?: NuiteeOptions,
 ) {
-  // The API wraps the list: { data: { airports: [...], count } }
-  const res = await nuiteeGet<{ data: { airports: unknown[]; count?: number } }>(
+  // The API wraps the list: { data: [ { airports: [...] } ] }
+  const res = await nuiteeGet<{ data: unknown[] }>(
     "/data/flights/airports/",
     params,
     options,
   );
-  return { airports: res.data?.airports ?? [], count: res.data?.count ?? 0 };
+  return { airports: flattenList<Airport>(res.data, "airports") };
 }
 
 /** GET /data/flights/airlines — list airlines. */
@@ -290,11 +403,37 @@ export async function listAirlines(
   } = {},
   options?: NuiteeOptions,
 ) {
-  // The API wraps the list: { data: { airlines: [...] } }
-  const res = await nuiteeGet<{ data: { airlines: unknown[] } }>(
+  // The API wraps the list: { data: [ { airlines: [...] } ] }
+  const res = await nuiteeGet<{ data: unknown[] }>(
     "/data/flights/airlines/",
     params,
     options,
   );
-  return { airlines: res.data?.airlines ?? [] };
+  return { airlines: flattenList<Airline>(res.data, "airlines") };
+}
+
+/** GET /data/flights/airports/iatas/{iataCode} — one airport by code. */
+export async function getAirport(
+  iataCode: string,
+  options?: NuiteeOptions,
+) {
+  const res = await nuiteeGet<{ data: unknown[] }>(
+    `/data/flights/airports/iatas/${encodeURIComponent(iataCode)}`,
+    undefined,
+    options,
+  );
+  return flattenList<Airport>(res.data, "airport")[0] ?? null;
+}
+
+/** GET /data/flights/airlines/iatas/{iataCode} — one airline by code. */
+export async function getAirline(
+  iataCode: string,
+  options?: NuiteeOptions,
+) {
+  const res = await nuiteeGet<{ data: unknown[] }>(
+    `/data/flights/airlines/iatas/${encodeURIComponent(iataCode)}`,
+    undefined,
+    options,
+  );
+  return flattenList<Airline>(res.data, "airline")[0] ?? null;
 }

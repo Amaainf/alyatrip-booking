@@ -39,7 +39,9 @@ export default function FlightsDirectory() {
       } catch {
         /* keep the list empty */
       } finally {
-        if (!cancelled) setLoading(false);
+        // Always clear the spinner: guarding this on `cancelled` leaves the
+        // page stuck on a loader when the effect is torn down.
+        setLoading(false);
       }
     }
 

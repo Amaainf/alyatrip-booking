@@ -67,7 +67,9 @@ export default function CheckoutClient({ offerId, hotelId, rateId }: Props) {
       } catch {
         if (!cancelled) setError("Network error — please try again.");
       } finally {
-        if (!cancelled) setLoading(false);
+        // Always clear the spinner: guarding this on `cancelled` leaves the
+        // page stuck on a loader when the effect is torn down.
+        setLoading(false);
       }
     }
 

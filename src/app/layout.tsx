@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AlyaTrip — Hotels, flights, experiences & eSIM",
+    default: "AlyaTrip — Hotels & flights",
     template: "%s · AlyaTrip",
   },
   description:
-    "Book hotels, flights, tours and eSIM data plans with live availability, secure payment and instant confirmation.",
+    "Book hotels and flights with live availability, secure payment and instant confirmation.",
   openGraph: {
-    title: "AlyaTrip — Hotels, flights, experiences & eSIM",
+    title: "AlyaTrip — Hotels & flights",
     description:
       "Live availability, secure payment and instant confirmation, powered by Nuitee Connect.",
     type: "website",
