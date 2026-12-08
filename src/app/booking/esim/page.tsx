@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Wifi } from "lucide-react";
+import EsimCatalogue from "@/components/booking/EsimCatalogue";
 
 export const metadata: Metadata = {
   title: "eSIM data plans",
@@ -42,6 +43,17 @@ export default function EsimPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-16 border-t border-ink-200 pt-12">
+        <p className="bk-eyebrow">Catalogue</p>
+        <h2 className="bk-heading mt-3">Where you can connect</h2>
+        <p className="bk-lede">
+          Destinations and regional plans, live from the eSIM API.
+        </p>
+        <div className="mt-8">
+          <EsimCatalogue />
+        </div>
       </div>
 
       <div className="mt-12 rounded-2xl border border-ink-200 bg-white p-8 text-center">

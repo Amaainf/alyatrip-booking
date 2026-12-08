@@ -271,7 +271,13 @@ export async function searchAirports(
   params: { q?: string; limit?: number } = {},
   options?: NuiteeOptions,
 ) {
-  return nuiteeGet<{ data: unknown[] }>("/data/flights/airports", params, options);
+  // The API wraps the list: { data: { airports: [...], count } }
+  const res = await nuiteeGet<{ data: { airports: unknown[]; count?: number } }>(
+    "/data/flights/airports/",
+    params,
+    options,
+  );
+  return { airports: res.data?.airports ?? [], count: res.data?.count ?? 0 };
 }
 
 /** GET /data/flights/airlines — list airlines. */
@@ -284,9 +290,11 @@ export async function listAirlines(
   } = {},
   options?: NuiteeOptions,
 ) {
-  return nuiteeGet<{ data: unknown[] }>(
-    "/data/flights/airlines",
+  // The API wraps the list: { data: { airlines: [...] } }
+  const res = await nuiteeGet<{ data: { airlines: unknown[] } }>(
+    "/data/flights/airlines/",
     params,
     options,
   );
+  return { airlines: res.data?.airlines ?? [] };
 }

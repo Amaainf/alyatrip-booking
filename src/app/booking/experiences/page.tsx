@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Utensils } from "lucide-react";
+import ExperiencesList from "@/components/booking/ExperiencesList";
 
 export const metadata: Metadata = {
   title: "Experiences — tours and activities",
@@ -59,6 +60,18 @@ export default function ExperiencesPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-16 border-t border-ink-200 pt-12">
+        <p className="bk-eyebrow">Browse</p>
+        <h2 className="bk-heading mt-3">Tours you can book now</h2>
+        <p className="bk-lede">
+          Live availability from the Experiences API — filter by city or date on
+          the search page.
+        </p>
+        <div className="mt-8">
+          <ExperiencesList />
+        </div>
       </div>
 
       <div className="mt-12 rounded-2xl border border-ink-200 bg-white p-8 text-center">

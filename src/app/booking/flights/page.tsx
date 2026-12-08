@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Plane } from "lucide-react";
+import FlightsDirectory from "@/components/booking/FlightsDirectory";
 
 export const metadata: Metadata = {
   title: "Flights — live fares and instant confirmation",
@@ -60,6 +61,18 @@ export default function FlightsPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-16 border-t border-ink-200 pt-12">
+        <p className="bk-eyebrow">Reference data</p>
+        <h2 className="bk-heading mt-3">Where we fly from</h2>
+        <p className="bk-lede">
+          Airports and airlines served by the Flights API — live from the
+          reference endpoints.
+        </p>
+        <div className="mt-8">
+          <FlightsDirectory />
+        </div>
       </div>
 
       <div className="mt-12 rounded-2xl border border-ink-200 bg-white p-8 text-center">
