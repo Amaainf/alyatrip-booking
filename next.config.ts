@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Hostinger's Node.js hosting expects a standalone server in .next.
   output: "standalone",
+  experimental: {
+    // Hostinger's build sandbox blocks the loopback TCP connection that
+    // Turbopack's worker processes use to talk to the main process:
+    //   "Node.js worker processes could not connect to Turbopack ...
+    //    connect ECONNREFUSED 127.0.0.1:26749"
+    // Worker threads avoid that socket entirely.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   turbopack: {
     rules: {
       "*.css": {
