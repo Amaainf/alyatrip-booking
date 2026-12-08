@@ -2008,6 +2008,7 @@ export type PrebookSessionCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many PrebookSessions.
    */
   data: Prisma.PrebookSessionCreateManyInput | Prisma.PrebookSessionCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -2026,6 +2027,7 @@ export type PrebookSessionCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many PrebookSessions.
    */
   data: Prisma.PrebookSessionCreateManyInput | Prisma.PrebookSessionCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

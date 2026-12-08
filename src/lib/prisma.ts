@@ -8,13 +8,16 @@ function createClient() {
   const connectionString =
     process.env.DATABASE_URL ?? "postgresql://localhost:5432/booking";
 
-  const log = process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"];
+  const log =
+    process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"];
 
+  // The adapter must match the datasource provider in prisma/schema.prisma.
   // SQLite for local development, Postgres in production.
   if (connectionString.startsWith("file:")) {
-    const dbPath = connectionString.replace(/^file:/, "");
     return new PrismaClient({
-      adapter: new PrismaBetterSqlite3({ url: dbPath }),
+      adapter: new PrismaBetterSqlite3({
+        url: connectionString.replace(/^file:/, ""),
+      }),
       log,
     } as ConstructorParameters<typeof PrismaClient>[0]);
   }

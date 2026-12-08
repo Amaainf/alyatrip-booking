@@ -1401,6 +1401,7 @@ export type HotelCacheCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many HotelCaches.
    */
   data: Prisma.HotelCacheCreateManyInput | Prisma.HotelCacheCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1419,6 +1420,7 @@ export type HotelCacheCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many HotelCaches.
    */
   data: Prisma.HotelCacheCreateManyInput | Prisma.HotelCacheCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

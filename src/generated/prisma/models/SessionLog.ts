@@ -672,6 +672,7 @@ export type SessionLogCreateOrConnectWithoutPrebookInput = {
 
 export type SessionLogCreateManyPrebookInputEnvelope = {
   data: Prisma.SessionLogCreateManyPrebookInput | Prisma.SessionLogCreateManyPrebookInput[]
+  skipDuplicates?: boolean
 }
 
 export type SessionLogUpsertWithWhereUniqueWithoutPrebookInput = {
@@ -746,6 +747,7 @@ export type SessionLogCreateOrConnectWithoutBookingInput = {
 
 export type SessionLogCreateManyBookingInputEnvelope = {
   data: Prisma.SessionLogCreateManyBookingInput | Prisma.SessionLogCreateManyBookingInput[]
+  skipDuplicates?: boolean
 }
 
 export type SessionLogUpsertWithWhereUniqueWithoutBookingInput = {
@@ -1662,6 +1664,7 @@ export type SessionLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many SessionLogs.
    */
   data: Prisma.SessionLogCreateManyInput | Prisma.SessionLogCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1680,6 +1683,7 @@ export type SessionLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many SessionLogs.
    */
   data: Prisma.SessionLogCreateManyInput | Prisma.SessionLogCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

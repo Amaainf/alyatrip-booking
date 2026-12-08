@@ -550,6 +550,7 @@ export type VoucherCreateOrConnectWithoutCustomerInput = {
 
 export type VoucherCreateManyCustomerInputEnvelope = {
   data: Prisma.VoucherCreateManyCustomerInput | Prisma.VoucherCreateManyCustomerInput[]
+  skipDuplicates?: boolean
 }
 
 export type VoucherUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -1384,6 +1385,7 @@ export type VoucherCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * The data used to create many Vouchers.
    */
   data: Prisma.VoucherCreateManyInput | Prisma.VoucherCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1402,6 +1404,7 @@ export type VoucherCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * The data used to create many Vouchers.
    */
   data: Prisma.VoucherCreateManyInput | Prisma.VoucherCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */
