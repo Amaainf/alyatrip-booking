@@ -190,6 +190,11 @@ function stripHtml(value: string): string {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    // The API mixes HTML and Markdown in the same fields — `**bold**` and
+    // `*italic*` were reaching the page as raw text.
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
@@ -661,7 +666,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
                       <p className="mt-2 text-[12px] text-ink-400">
                         {r.roomAmenities
                           .slice(0, 8)
-                          .map((a) => a.name)
+                          .map((a) => stripHtml(a.name ?? ""))
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
