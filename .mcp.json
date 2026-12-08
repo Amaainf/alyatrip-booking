@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "nuitee-connect-knowledge": {
+      "url": "https://mcp.connect.nuitee.com/api/knowledge"
+    },
+    "nuitee-connect": {
+      "url": "https://mcp.liteapi.travel/api/mcp",
+      "headers": {
+        "X-API-Key": "${env:LITEAPI_API_KEY}"
+      }
+    }
+  }
+}

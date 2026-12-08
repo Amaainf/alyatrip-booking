@@ -1,0 +1,9 @@
+[
+ {
+  "index": 0,
+  "html": "<div class=\"nc-faq-hero\" role=\"img\" aria-label=\"Questions and answers\">\n  <svg viewBox=\"0 0 320 140\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"20\" y=\"28\" width=\"130\" height=\"72\" rx=\"16\" fill=\"#E7E0FF\"></rect>\n    <circle cx=\"48\" cy=\"56\" r=\"12\" fill=\"#505AAC\"></circle>\n    <text x=\"44\" y=\"61\" fill=\"#fff\" font-size=\"14\" font-family=\"system-ui,sans-serif\" font-weight=\"700\">?</text>\n    <rect x=\"68\" y=\"48\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"></rect>\n    <rect x=\"68\" y=\"64\" width=\"48\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"></rect>\n    <path class=\"nc-faq-dash\" d=\"M160 64h40\" stroke=\"#806CFA\" stroke-width=\"3\"></path>\n    <rect x=\"210\" y=\"28\" width=\"90\" height=\"72\" rx=\"16\" fill=\"#1C0847\"></rect>\n    <rect x=\"226\" y=\"48\" width=\"58\" height=\"8\" rx=\"4\" fill=\"#806CFA\"></rect>\n    <rect x=\"226\" y=\"64\" width=\"42\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"></rect>\n    <circle cx=\"255\" cy=\"92\" r=\"8\" fill=\"#505AAC\"></circle>\n    <path d=\"M251 92l3 3 6-6\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n  </svg>\n</div>",
+  "video": null,
+  "image": null,
+  "hasSvg": true
+ }
+]

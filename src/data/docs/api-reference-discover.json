@@ -1,0 +1,258 @@
+{
+ "id": "api-reference-discover",
+ "label": "API Reference: DISCOVER",
+ "pages": [
+  {
+   "url": "https://docs.nuitee.com/reference/workflow",
+   "slug": "reference__workflow",
+   "title": "Hotel Booking workflow",
+   "bytes": 963,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Hotel Booking workflow"
+    },
+    {
+     "level": 3,
+     "text": "Build a fully-fledged web application to book hotels"
+    }
+   ],
+   "body": "# Hotel Booking workflow\n\nThe Nuitee Connect product streamlines the process of fetching and booking hotel accommodations through a series of well-defined steps. Have a read at the flow chart below to understand how you should be interacting with our API endpoints when building your application.\n\n{{MEDIA:0}}\n\n***\n\n### Build a fully-fledged web application to book hotels\n\nWe have created an [open-source example web app](https://github.com/liteapi-travel/build-website-example) using the Nuitee Connect Node.js SDK, available on GitHub. This example demonstrates the complete process of building a hotel booking website, including checkout, payment, and booking confirmation. Explore the source code here: <https://github.com/liteapi-travel/build-website-example>",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/218fc5869dcc0923c9aa27eee353036ef96366aec140fadaae92e46c01c1120a-image.png",
+     "index": 298,
+     "i": 0
+    }
+   ],
+   "group": "API Reference: DISCOVER",
+   "order": 89
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/api-endpoints-overview",
+   "slug": "reference__api-endpoints-overview",
+   "title": "Endpoints overview",
+   "bytes": 2845,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Endpoints overview"
+    },
+    {
+     "level": 2,
+     "text": "Endpoints breakdown for the main endpoints"
+    }
+   ],
+   "body": "# Endpoints overview\n\nThe provided diagram visually outlines the API endpoints available in Nuitee Connect v3, categorized into four main sections: Hotel Data API, Search API, and Booking API, Loyalty API.\n\n{{MEDIA:0}}\n\n***\n\n## Endpoints breakdown for the main endpoints\n\n**Hotel Data API**:\n\n* **Hotels**:\n  * `GET /data/hotels`: Retrieve a list of hotels.\n  * `GET /data/hotel`: Get detailed information about a specific hotel.\n  * `GET /data/reviews`: Access reviews for a specific hotel.\n* **Cities**:\n  * `GET /data/cities`: Fetch a list of cities within a specified country.\n* **Countries**:\n  * `GET /data/countries`: Obtain a list of all countries.\n* **Currencies**:\n  * `GET /data/currencies`: Retrieve a list of supported currencies.\n* **IATA codes**:\n  * `GET /data/iataCodes`: Get IATA codes for airports and cities.\n* **Hotel Facilities**\n  * `GET /data/facilities`: List the Hotel facilities\n* **Hotel Types**\n  * `GET /data/hotelTypes`: List of the Hotel types\n* **Hotel Chains**\n  * `GET /data/chains`: List of Hotel chains\n\n**Search API**:\n\n* **Room Rates**:\n  * `POST /hotels/rates`: Request room rates for a list of hotel IDs.\n\n**Booking API**:\n\n* **Create Checkout Session**:\n  * `POST /rates/prebook`: Initiate a prebooking session and obtain a transaction ID.\n* **Confirm Booking**:\n  * `POST /rates/book`: Confirm a booking with the transaction ID.\n* **List Bookings**:\n  * `GET /bookings`: Retrieve a list of all bookings.\n* **Retrieve a Booking**:\n  * `GET /bookings/{bookingId}`: Get details of a specific booking.\n* **Cancel a Booking**:\n  * `PUT /bookings/{bookingId}`: Cancel a specific booking.\n\n**Loyalty API**:\n\n* **Fetch all guests**\n  * `GET /guests`: Fetches a list of all guests along with their loyalty program information, including accumulated points and booking history.\n* **Fetch a specific guest**\n  * `GET /guests/{guestId}`: Fetches detailed information about a guest, including personal data, loyalty points, and booking history.\n* **Fetch all guest's bookings**\n  * `GET /guests/{guestId}/bookings`: Retrieves a list of all bookings associated with a specific guest, including details about the points earned and cashback applied for each booking.\n* **Enable the loyalty program**\n  * `POST /loyalties`: Enables or disables the loyalty program with the specified cashback rate (e.g. use “0.03” for 3% cashback).\n* **Update the loyalty program**\n  * `PUT /loyalties`: Updates the loyalty program settings, including status and cashback rates.\n* **Get the loyalty program settings**\n  * `GET /loyalties`: Retrieves information about current loyalty program settings, including status and cashback rates.",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/f135a0ba475a2e202db81a259461ec011127f21d98950e19182e23f6a76ee8bd-image.png",
+     "index": 207,
+     "i": 0
+    }
+   ],
+   "group": "API Reference: DISCOVER",
+   "order": 90
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/openapi-specifications",
+   "slug": "reference__openapi-specifications",
+   "title": "OpenAPI Specifications",
+   "bytes": 10235,
+   "headings": [
+    {
+     "level": 1,
+     "text": "OpenAPI Specifications"
+    },
+    {
+     "level": 1,
+     "text": "What are OpenAPI Specifications?"
+    },
+    {
+     "level": 1,
+     "text": "OpenAPI Specifications for Nuitee Connect"
+    },
+    {
+     "level": 1,
+     "text": "Why OpenAPI docs are useful"
+    },
+    {
+     "level": 2,
+     "text": "1. A single source of truth"
+    },
+    {
+     "level": 2,
+     "text": "2. Faster, safer integrations"
+    },
+    {
+     "level": 2,
+     "text": "3. Interactive exploration"
+    },
+    {
+     "level": 2,
+     "text": "4. Auto-generated SDKs and clients"
+    },
+    {
+     "level": 2,
+     "text": "5. Better testing and validation"
+    }
+   ],
+   "body": "# OpenAPI Specifications\n\nThis page collects the OpenAPI specifications for all Nuitee Connect services. Use the links below to explore endpoints, schemas, and examples for each API domain. These specs are the source of truth for integration, testing, and client generation.\n\n# What are OpenAPI Specifications?\n\nOpenAPI Specifications (often shortened to “OpenAPI docs” or “OAS”) are a standard, machine-readable way to describe a REST API. They define what endpoints exist, how to call them, and what you can expect back.\n\nAn OpenAPI spec typically includes:\n\n* **Endpoints** and methods (e.g., GET /hotels/search)\n* **Parameters** (path, query, headers, body)\n* **Authentication** schemes (API keys, OAuth, etc.)\n* **Request** and **response** schemas (data models, field types, required vs optional)\n* **Error** formats\n* Examples for common use cases\n\nBecause it’s standardized, the same OpenAPI file can power interactive docs, code generators, test tools, and more.\n\n# OpenAPI Specifications for Nuitee Connect\n\n\n{{BLOCK:0}}\n\n\n***\n\n# Why OpenAPI docs are useful\n\n## 1. A single source of truth\n\nInstead of relying on scattered README notes or outdated wiki pages, **OpenAPI specs act as the contract between Nuitee Connect and integrators**. If the spec says something is supported, it is. If it changes, the contract changes with it.\n\n***\n\n## 2. Faster, safer integrations\n\nDevelopers can quickly answer:\n\n* Which endpoint should I use?\n* What parameters are required?\n* What does the response look like?\n* What errors should I handle?\n\nThat cuts down on guesswork, support tickets, and integration bugs.\n\n***\n\n## 3. Interactive exploration\n\nMost OpenAPI specs can be opened in tools like Swagger UI or Redoc, giving a “try it now” experience:\n\n* Send requests in the browser\n* See real responses\n* Inspect schemas without digging through code\n\nThis is especially helpful when you’re learning the API or debugging an integration.\n\n***\n\n## 4. Auto-generated SDKs and clients\n\nBecause OpenAPI is machine readable, you can generate client libraries in many languages:\n\n* TypeScript / JavaScript\n* Python\n* Go\n* Java / Kotlin\n* C#\n* …and more.\n\nThis means less manual boilerplate and fewer integration mistakes.\n\n***\n\n## 5. Better testing and validation\n\nOpenAPI specs enable:\n\n* Contract testing (is your client matching the API?)\n* Mock servers (simulate Nuitee Connect responses)\n* Automated validation of requests/responses\n\nIt becomes much easier to catch breaking changes early.",
+   "media": [],
+   "group": "API Reference: DISCOVER",
+   "order": 91
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/payments",
+   "slug": "reference__payments",
+   "title": "Payments & Revenue",
+   "bytes": 310,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Payments & Revenue"
+    }
+   ],
+   "body": "# Payments & Revenue\n\n[Implementing Payment](https://docs.liteapi.travel/docs/implementing-payment)\n\n[Revenue Management and Commission](https://docs.liteapi.travel/docs/revenue-management-and-commission)",
+   "media": [],
+   "group": "API Reference: DISCOVER",
+   "order": 92
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/google-hotel-center-integration",
+   "slug": "reference__google-hotel-center-integration",
+   "title": "Google Hotel Center integration",
+   "bytes": 31565,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Google Hotel Center integration"
+    },
+    {
+     "level": 1,
+     "text": "Integrating Nuitee Connect with Google Hotel Center"
+    },
+    {
+     "level": 2,
+     "text": "Overview"
+    },
+    {
+     "level": 2,
+     "text": "Prerequisites"
+    },
+    {
+     "level": 2,
+     "text": "Architecture"
+    },
+    {
+     "level": 3,
+     "text": "Why one URL for everything"
+    },
+    {
+     "level": 2,
+     "text": "How Google's pull model works"
+    },
+    {
+     "level": 3,
+     "text": "Deadlines are wall-clock"
+    },
+    {
+     "level": 2,
+     "text": "Step 1 — Publish a property feed"
+    },
+    {
+     "level": 2,
+     "text": "Step 2 — Stand up the endpoint"
+    },
+    {
+     "level": 2,
+     "text": "The pricing-query lifecycle"
+    },
+    {
+     "level": 3,
+     "text": "1. Parse the GHC query"
+    },
+    {
+     "level": 3,
+     "text": "2. Build the Nuitee Connect request"
+    },
+    {
+     "level": 3,
+     "text": "3. Pick a rate per property and apply business rules"
+    },
+    {
+     "level": 3,
+     "text": "4. Enrich with room metadata"
+    },
+    {
+     "level": 3,
+     "text": "5. Build the XML response"
+    },
+    {
+     "level": 2,
+     "text": "The metadata-query lifecycle"
+    },
+    {
+     "level": 2,
+     "text": "Field mapping (Nuitee Connect JSON → Google Hotel Center XML)"
+    },
+    {
+     "level": 2,
+     "text": "Refundability rules"
+    },
+    {
+     "level": 2,
+     "text": "Unavailability"
+    },
+    {
+     "level": 2,
+     "text": "Operational concerns"
+    },
+    {
+     "level": 3,
+     "text": "Honour the deadline ruthlessly"
+    },
+    {
+     "level": 3,
+     "text": "Persist what you quote"
+    },
+    {
+     "level": 3,
+     "text": "Caching"
+    },
+    {
+     "level": 3,
+     "text": "Monitoring"
+    },
+    {
+     "level": 3,
+     "text": "Currency"
+    },
+    {
+     "level": 3,
+     "text": "Occupancy"
+    },
+    {
+     "level": 2,
+     "text": "Common pitfalls"
+    },
+    {
+     "level": 2,
+     "text": "End-to-end skeleton"
+    },
+    {
+     "level": 2,
+     "text": "Reference links"
+    }
+   ],
+   "body": "# Google Hotel Center integration\n\n\n# Integrating Nuitee Connect with Google Hotel Center\n\nA practical guide for engineers building a price-pull bridge between **Nuitee Connect** (the rate supplier) and **Google Hotel Center** (the metasearch destination). It walks through the architecture you'll need, the JSON → XML mapping, the business rules that keep your inventory eligible, and the gotchas that bite first.\n\nThe guide is implementation-agnostic. Examples are in Node.js because the XML protocol is verbose enough to benefit from a real syntax, but nothing here is Node-specific.\n\n***\n\n## Overview\n\nGoogle Hotel Center (GHC) does not accept pushed inventory. Instead, it **polls** an HTTPS endpoint you operate, sending XML queries and expecting XML responses within a tight deadline (commonly 3–6 seconds). Your job is to translate those queries into supplier calls, select a rate per property, and shape the response into GHC's schema.\n\nYou'll need to build and operate four things:\n\n1. A **property feed** uploaded to GHC, which declares the hotels Google is allowed to ask about.\n2. An **HTTPS endpoint** (one URL, multiple query shapes) that receives Google's XML and responds with XML.\n3. An **adapter** that translates GHC pricing queries into Nuitee Connect `POST /hotels/rates` calls and the JSON response back into GHC XML.\n4. A **metadata responder** that returns room/photo/capacity data when Google asks for it.\n\nEverything else — caching, persistence, monitoring, multi-currency — is an optimization on top of these four pieces.\n\n***\n\n## Prerequisites\n\nBefore any of this matters:\n\n* A **Nuitee Connect account** with an API key authorized for `POST /hotels/rates` against the property IDs you intend to publish.\n* A **Google Hotel Center account** with the Pricing API enabled. Get this through your Google partner contact.\n* A list of **property IDs that exist in both systems**. The cleanest setup is to use the Nuitee Connect hotel ID as your GHC property ID — they pass through unchanged, and there's nothing to translate at runtime.\n* A **public HTTPS endpoint** with a valid TLS certificate. Google will refuse to poll a self-signed or HTTP endpoint.\n* A **datastore** for static hotel/room metadata (names, photos, capacity). Nuitee Connect returns rates but not the rich room descriptions GHC wants to render. You'll need somewhere to hold this — Postgres, MongoDB, a flat JSON file refreshed nightly, whatever fits.\n\n***\n\n## Architecture\n\n```\n                              ┌──────────────────────────┐\n   Google Hotel Center ──XML──▶│   POST /query            │\n                              │   (your HTTPS endpoint)  │\n                              └────────────┬─────────────┘\n                                           │\n                ┌──────────────────────────┼──────────────────────────┐\n                ▼                          ▼                          ▼\n       Pricing query?             Metadata query?              Neither\n       <Checkin> present       <HotelInfoProperties>         → 400 / 501\n                │                          │\n                ▼                          ▼\n   Translate to Nuitee Connect         Read rooms from your\n   POST /hotels/rates           static hotel datastore\n                │                          │\n                ▼                          ▼\n   Apply business rules:        Build <Transaction>\n   • Filter rates                with <PropertyDataSet>\n   • Pick a rate per hotel               │\n   • apture offerId for booking          │\n   • Enrich rooms                        │\n                │                        │\n                ▼                        │\n   Build <Transaction>                   │\n   with <Result> per property            │\n                │                        │\n                └──────────┬─────────────┘\n                           ▼\n                XML response (application/xml)\n                  inside Google's deadline\n```\n\n### Why one URL for everything\n\nGHC's contract sends three different XML shapes to a single configured URL. The shape of the body — not the path — tells you what kind of query it is. Trying to split this across multiple URLs will fight the schema; just dispatch internally.\n\n***\n\n## How Google's pull model works\n\nGoogle sends three distinct query shapes. Dispatch on which elements appear inside `<Query>`:\n\n| Query type           | Trigger element(s)                                      | Purpose                                        | Typical deadline |\n| -------------------- | ------------------------------------------------------- | ---------------------------------------------- | ---------------- |\n| **Pricing (cached)** | `<Checkin>`, `<Nights>`, `<PropertyList>`               | Bulk price pull for many hotels and dates.     | 6 s              |\n| **Pricing (live)**   | Same, plus `latencySensitive=\"true\"` and `<DeadlineMs>` | Real-time price for a user actively searching. | 3 s              |\n| **Metadata**         | `<HotelInfoProperties>`                                 | One-off pull of room metadata.                 | Lax.             |\n\nA representative pricing query Google will send you:\n\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Query latencySensitive=\"true\">\n  <Checkin>2026-07-01</Checkin>\n  <Nights>2</Nights>\n  <DeadlineMs>3000</DeadlineMs>\n  <PropertyList>\n    <Property>lp10249d</Property>\n    <Property>lp1af45</Property>\n  </PropertyList>\n  <Context>\n    <Occupancy>2</Occupancy>\n    <OccupancyDetails>\n      <NumAdults>2</NumAdults>\n    </OccupancyDetails>\n    <UserCountry>US</UserCountry>\n    <UserDevice>mobile</UserDevice>\n  </Context>\n</Query>\n```\n\nAnd a representative metadata query:\n\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Query>\n  <HotelInfoProperties>\n    <Property>lp10249d</Property>\n    <Property>lp1af45</Property>\n  </HotelInfoProperties>\n</Query>\n```\n\n### Deadlines are wall-clock\n\n`<DeadlineMs>` is the time by which Google must have **received** your response. Network RTT eats into that budget. If you have 3000 ms and \\~200 ms RTT each way, you have \\~2600 ms to compute + serialize. Forward the deadline to Nuitee Connect as its `timeout`, in seconds, and never block the response on anything that isn't on the critical path (logging, analytics writes, cache fills — all fire-and-forget).\n\n***\n\n## Step 1 — Publish a property feed\n\nGoogle can only pull prices for properties you've **previously declared** in a feed. Upload a CSV with at minimum:\n\n| Column                                                | Notes                                                                                                |\n| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |\n| `id`                                                  | Becomes the `<Property>` value Google sends back to your endpoint. Use your Nuitee Connect hotel ID. |\n| `name`                                                | Hotel display name.                                                                                  |\n| `addr1`, `city`, `province`, `postal_code`, `country` | Address fields.                                                                                      |\n| `latitude`, `longitude`                               | Required and must match Google's geocoding within tolerance.                                         |\n| `phone`                                               | E.164 preferred.                                                                                     |\n| `category`                                            | Usually `hotel`.                                                                                     |\n| `star_rating`                                         | Integer 1–5. Don't send 0.                                                                           |\n\nIf a property is not in the feed, Google will simply never query it. If you change the `id`, all of Google's cached prices for that property become orphans.\n\n***\n\n## Step 2 — Stand up the endpoint\n\nTwo non-obvious requirements:\n\n1. **Accept `application/xml` as plain text** and parse it yourself. Many web frameworks default to JSON middleware and will silently drop the body.\n2. **Do not emit an `<?xml ... ?>` declaration** in your responses unless GHC explicitly requires it. The reference fixtures omit it and Google's parser is fine either way; omitting it avoids a category of formatting bugs.\n\nSkeleton:\n\n```js\nimport express from 'express';\nimport bodyParser from 'body-parser';\nimport xml2js from 'xml2js';\n\nconst app = express();\napp.use(bodyParser.text({ type: 'application/xml' }));\n\napp.post('/query', async (req, res) => {\n  const body = await xml2js.parseStringPromise(req.body);\n  if (!body.Query) return res.status(400).send('Invalid request');\n\n  if (body.Query.Checkin) {\n    const xml = await handlePricingQuery(body);\n    res.set('Content-Type', 'application/xml').send(xml);\n    return;\n  }\n\n  if (body.Query.HotelInfoProperties) {\n    const xml = await handleMetadataQuery(body);\n    res.set('Content-Type', 'application/xml').send(xml);\n    return;\n  }\n\n  res.status(501).send('Not implemented');\n});\n```\n\nAlso expose a health-check route (`GET /`) that exercises your datastore. Wire it into your load balancer or container health check so you don't keep a broken instance serving Google.\n\n***\n\n## The pricing-query lifecycle\n\n### 1. Parse the GHC query\n\nYou need: the checkin date, number of nights, list of property IDs, optional latency-sensitive flag, optional deadline. Compute `checkout = checkin + nights` (use a date library — month boundaries will bite you).\n\nYou can also harvest `<Context>` if you want occupancy-aware pricing, but be aware that GHC won't always send it, and many integrations choose to quote a standard \"2 adults\" rate regardless. Pick a policy and stick with it.\n\n### 2. Build the Nuitee Connect request\n\nNuitee Connect's `POST https://api.liteapi.travel/v3.0/hotels/rates` takes JSON:\n\n```js\nconst liteApiRequest = {\n  hotelIds: propertyList,          // pass through from <PropertyList>\n  occupancies: [{ adults: 2 }],    // or derive from <OccupancyDetails>\n  currency: 'USD',                 // see \"Currency\" below\n  guestNationality: 'US',\n  checkin: '2026-07-01',\n  checkout: '2026-07-03',\n  maxRatesPerHotel: 100,           // ask for many; filter to one\n  roomMapping: true,               // returns mappedRoomId for room enrichment\n  timeout: Math.round(deadlineMs / 1000),\n};\n```\n\nTwo flags are load-bearing:\n\n* **`roomMapping: true`** — without it, Nuitee Connect returns supplier room IDs that don't join cleanly to your static room data. You'll lose `<RoomData>` enrichment.\n* **`maxRatesPerHotel: 100`** — you want headroom so your filter stage has options. Asking for one rate and getting one you have to drop is a self-inflicted unavailability.\n\nCall it with your API key in the `X-API-Key` header. Treat error code `2001` (\"no rates\") as an empty array, not a failure. Anything else, throw.\n\n### 3. Pick a rate per property and apply business rules\n\nNuitee Connect returns an array of `Rate` objects, each with `roomTypes[]`, each with `rates[]`. The rates inside a `roomType` are different cancellation/board-type variants of the same room.\n\nA defensible default policy:\n\n1. **Drop rates with no `taxesAndFees`.** You cannot reliably split base vs. tax for Google without them.\n2. **Pick `roomTypes[0].rates[0]` after filtering.** Nuitee Connect's ordering is intentional; don't try to be clever unless you have a specific commercial rule.\n3. **Apply a per-night price ceiling** (e.g. `total / nights > 10,000 USD` → drop). Google de-ranks suppliers that consistently quote garbage prices.\n4. **Apply a tax-sanity check** (e.g. excluded taxes ≥ 30% of total → drop). This pattern almost always means a supplier data bug.\n5. **Compute refundability** from `cancellationPolicies.refundableTag === 'RFN'`. See [Refundability rules](#refundability-rules) below — there are several edge cases.\n6. **Set an expiration** (commonly 3 hours from now) and surface it as `<ExpirationTime>` so Google knows how long to trust the quote.\n\nIf a property survives all checks, emit a priced `<Result>`. If not, emit `<Result>` with `<Baserate>-1</Baserate>` and one of the `<Unavailable>` reasons (see [Unavailability](#unavailability)).\n\n### 4. Enrich with room metadata\n\nNuitee Connect's `mappedRoomId` is the join key into your static room data. The metadata you want to surface in `<RoomData>`:\n\n* `RoomID` — your internal room identifier (string).\n* `Name` — English label, e.g. \"Deluxe Queen Room - Non-Smoking\".\n* `Capacity` — max occupancy. Floor this to 2 — Google rejects/de-prioritizes 1-pax rooms in many markets.\n* `PhotoURL.URL` — one absolute https URL.\n\nIf the join misses (no row), still emit the priced `<RoomBundle>` but omit `<RoomData>`. The rate is still valid; you just lose the room rendering.\n\n### 5. Build the XML response\n\nThe response wraps one `<Result>` per property Google asked about, in any order, inside a single `<Transaction>`:\n\n```xml\n<Transaction timestamp=\"2026-05-28T13:30:00.000Z\">\n  <Result>\n    <Property>lp10249d</Property>\n    <Checkin>2026-07-01</Checkin>\n    <Nights>2</Nights>\n    <ExpirationTime>2026-05-28T16:30:00.000Z</ExpirationTime>\n    <Baserate currency=\"USD\">312.50</Baserate>\n    <Tax currency=\"USD\">41.20</Tax>\n    <Refundable available=\"1\"\n                refundable_until_days=\"5\"\n                refundable_until_time=\"18:00:00\"/>\n    <BreakfastIncluded>1</BreakfastIncluded>\n    <RoomBundle>\n      <RoomData>\n        <RoomID>060773</RoomID>\n        <Name><Text language=\"en\">Deluxe Queen Room</Text></Name>\n        <Capacity>2</Capacity>\n        <PhotoURL><URL>https://example.com/r/060773.jpg</URL></PhotoURL>\n      </RoomData>\n    </RoomBundle>\n    <PackageData>\n      <PackageID>LITEAPI-OFFER-ID</PackageID>\n      <Name><Text language=\"en\">Best Available Rate</Text></Name>\n    </PackageData>\n  </Result>\n\n  <Result>\n    <Property>lp1af45</Property>\n    <Checkin>2026-07-01</Checkin>\n    <Nights>2</Nights>\n    <Baserate>-1</Baserate>\n    <Unavailable><NoVacancy/></Unavailable>\n  </Result>\n</Transaction>\n```\n\nBuild it with whatever XML builder you trust — most will accept a JS object tree that maps element/attribute structure 1:1.\n\n***\n\n## The metadata-query lifecycle\n\nWhen Google sends `<HotelInfoProperties>`, return one `<PropertyDataSet>` per requested hotel, populated from your static datastore. No Nuitee Connect call is involved.\n\n```xml\n<Transaction timestamp=\"2026-05-28T13:30:00.000Z\">\n  <PropertyDataSet>\n    <Property>lp10249d</Property>\n    <RoomData>\n      <RoomID>060773</RoomID>\n      <Name><Text language=\"en\">Deluxe Queen Room</Text></Name>\n      <Capacity>2</Capacity>\n      <PhotoURL><URL>https://example.com/r/060773.jpg</URL></PhotoURL>\n    </RoomData>\n    <RoomData>...</RoomData>\n  </PropertyDataSet>\n</Transaction>\n```\n\nGoogle may poll this on a fixed cadence (often daily). It's cheap to serve — a single read against your static data — so don't bother caching it.\n\n***\n\n## Field mapping (Nuitee Connect JSON → Google Hotel Center XML)\n\nThe single most useful table in this guide. Source paths are JSONPath-style against the Nuitee Connect `data[]` array returned by `POST /hotels/rates`.\n\n| GHC XML element                            | Nuitee Connect source                                                                                   | Notes                                                                                                  |\n| ------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |\n| `Transaction/@timestamp`                   | Server time                                                                                             | ISO 8601, UTC.                                                                                         |\n| `Result/Property`                          | `[].hotelId`                                                                                            | Same ID Google sent back.                                                                              |\n| `Result/Checkin`, `Result/Nights`          | Echoed from request                                                                                     | —                                                                                                      |\n| `Result/ExpirationTime`                    | `now + N hours`                                                                                         | Tell Google how long the quote is valid. 1–6 hours is typical; 3 is a good default.                    |\n| `Result/Baserate` (`@currency`)            | `[].roomTypes[0].offerRetailRate.amount`                                                                | **Total stay price**, not nightly. Google handles per-night display.                                   |\n| `Result/Tax` (`@currency`)                 | Sum of `[].roomTypes[0].rates[0].retailRate.taxesAndFees[]` where `included === false`, rounded to 2 dp | Excluded taxes only. Included taxes are already inside `Baserate`.                                     |\n| `Result/Refundable/@available`             | `[].roomTypes[0].rates[0].cancellationPolicies.refundableTag === 'RFN'`                                 | `\"1\"` or `\"0\"`.                                                                                        |\n| `Result/Refundable/@refundable_until_days` | `floor(cancelPolicyInfos[0].cancelTime - today)` in days                                                | Required when `available=\"1\"`. Default to `1` if missing; flip to non-refundable if it would be `< 1`. |\n| `Result/Refundable/@refundable_until_time` | Time portion of `cancelTime`, or `00:00:00`                                                             | `HH:MM:SS`.                                                                                            |\n| `Result/BreakfastIncluded`                 | `boardType === 'BI'` ? `\"1\"` : (omit)                                                                   | —                                                                                                      |\n| `Result/RoomBundle/RoomData/RoomID`        | Your static room ID joined via `[].roomTypes[0].rates[0].mappedRoomId`                                  | Omit `<RoomData>` entirely if the join misses.                                                         |\n| `Result/RoomBundle/RoomData/Name/Text`     | Your room name, `language=\"en\"`                                                                         | —                                                                                                      |\n| `Result/RoomBundle/RoomData/Capacity`      | Your room occupancy, floored to `2`                                                                     | Don't quote `1`.                                                                                       |\n| `Result/RoomBundle/RoomData/PhotoURL/URL`  | One absolute https URL                                                                                  | Optional but improves CTR.                                                                             |\n| `Result/PackageData/PackageID`             | Double-Base32-decoded `[].roomTypes[0].rates[0].rateId` (first `\\|`-segment)                            | Used to deep-link to the bookable rate.                                                                |\n| `Result/PackageData/Name/Text`             | `[].roomTypes[0].rates[0].name`, with the leading \"Room name - \" prefix stripped if present             | —                                                                                                      |\n| `Result/Unavailable/NoVacancy`             | No rate from Nuitee Connect for this property                                                           | Pair with `Baserate = -1`.                                                                             |\n| `Result/Unavailable/PriceIssue`            | Rate filtered by your business rules (price cap, tax %, decode failure)                                 | Pair with `Baserate = -1`.                                                                             |\n\n***\n\n## Refundability rules\n\nThe `<Refundable>` element is where most integrations get rejected. Two unforced errors to avoid:\n\n1. **`available=\"1\"` requires both `refundable_until_days` AND `refundable_until_time`.** If Nuitee Connect returns a refundable rate without a `cancelTime`, default to `refundable_until_days=\"1\"` and `refundable_until_time=\"00:00:00\"`. Sending `available=\"1\"` without these is invalid.\n2. **`refundable_until_days < 1` should flip to non-refundable.** If the cancellation window has effectively passed by the time you respond, mark the rate as non-refundable. Sending `0` confuses Google's display and frustrates users.\n\nPseudocode:\n\n```js\nlet refundable = rate.cancellationPolicies?.refundableTag === 'RFN';\nlet untilDays;\nlet untilTime;\n\nconst cancelTime = rate.cancellationPolicies?.cancelPolicyInfos?.[0]?.cancelTime;\nif (refundable && cancelTime) {\n  const [date, time] = cancelTime.split(' ');\n  untilDays = Math.round(luxon.DateTime.fromFormat(date, 'yyyy-MM-dd').diff(now, 'days').days);\n  untilTime = time || '00:00:00';\n}\n\nif (refundable && untilDays == null) {\n  untilDays = 1;\n  untilTime = '00:00:00';\n}\n\nif (refundable && untilDays < 1) {\n  refundable = false;\n}\n```\n\n***\n\n## Unavailability\n\nAlways emit a `<Result>` for every property Google asked about. There are two unavailability shapes:\n\n| Shape                                      | Use when                                                                                               |\n| ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |\n| `<Unavailable><NoVacancy/></Unavailable>`  | Nuitee Connect returned no rate (genuinely sold out, or no supplier responded in time).                |\n| `<Unavailable><PriceIssue/></Unavailable>` | Your business rules dropped the rate (over the price cap, tax % too high, rateId decode failed, etc.). |\n\nPair both with `<Baserate>-1</Baserate>`. The `-1` is required by the schema and tells Google \"we know about this property, but there's nothing to show.\"\n\nSilently omitting properties from the response is also accepted by some implementations but it's lossy — Google can't distinguish \"no data\" from \"the integration broke\" — so always emit a `<Result>`.\n\n***\n\n## Operational concerns\n\n### Honour the deadline ruthlessly\n\nThe two rules:\n\n1. Pass `Math.round(deadlineMs / 1000)` to Nuitee Connect as `timeout`.\n2. Anything that isn't on the critical path — analytics writes, cache fills, audit logging — must be fire-and-forget. Use `void promise.catch(log)`, not `await`.\n\nIf you blow the deadline, Google treats every property in that batch as unavailable. Repeated breaches will get your endpoint throttled.\n\n### Persist what you quote\n\nPick a table (`quoted_rates` or similar) and append a row per priced `<Result>` with at least: hotel ID, room ID, checkin, nights, total amount, tax amount, refundable flag, board type, supplier rate ID, timestamp. You will be asked \"why did we show $X for this hotel three weeks ago?\" and without this you cannot answer.\n\nThis write should be fire-and-forget — do not let the database slow Google's deadline.\n\n### Caching\n\nNuitee Connect API calls are not free, and Google often re-queries the same property/date combinations. A simple keyed cache (e.g. `sha1(checkin + checkout + hotelId)`) with a TTL that matches or undershoots your `<ExpirationTime>` works well. Two cautions:\n\n* **Don't cache `latencySensitive=\"true\"` queries**, or cache them with a much shorter TTL. They are triggered by a live user search; a stale price defeats the point.\n* **Never cache past your `<ExpirationTime>`.** Google trusts that timestamp.\n\n### Monitoring\n\nThe metrics worth tracking from day one:\n\n* **`/query` p50/p95/p99 latency**, broken out by `latencySensitive`.\n* **Nuitee Connect call duration and timeout rate.**\n* **% of `<Result>` that are `<Unavailable>`**, broken out by reason (`NoVacancy` vs `PriceIssue`).\n* **% of `PriceIssue` by sub-reason** (price cap, tax sanity, decode failure). A sudden spike in any one of these is almost always a supplier-data regression.\n* **Property feed staleness** — last time you uploaded the CSV, and the diff in property count.\n\nCapture exceptions to whatever your error reporter is (Sentry, Datadog APM, etc.) with the full request body attached — XML reproduction is the fastest way to debug a one-off failure.\n\n### Currency\n\nNuitee Connect takes a `currency` in the request; GHC takes a `@currency` attribute on `<Baserate>` and `<Tax>`. These must match. Google does not send currency in the pricing query — currency is configured per-feed on the GHC side. If you operate in multiple currencies, you'll need one feed per currency and a way to route Google's query to the right one (typically by giving each feed its own polling URL).\n\n### Occupancy\n\nGoogle sends `<Context><OccupancyDetails>` on live queries. You have two reasonable policies:\n\n* **Always quote a standard 2-adult double.** Simpler, faster, gives Google a stable price to display. Trade-off: families and groups see a price that may differ from what they'd actually pay.\n* **Quote the occupancy Google asks for.** Higher accuracy, but you must validate that Nuitee Connect returns rates for that occupancy and you must handle the children-with-ages case.\n\nPick one and document it.\n\n***\n\n## Common pitfalls\n\nA non-exhaustive list of things that have burned real integrations:\n\n1. **Sending `Baserate` per-night.** It must be the total stay price.\n2. **Including taxes in `Baserate` AND `Tax`.** `Tax` is `included === false` taxes only.\n3. **Forgetting `Baserate=-1` on `Unavailable`.** Schema requires it.\n4. **Quoting `Capacity=1`.** Google de-prioritizes single-occupancy rooms in many markets. Floor to 2.\n5. **Returning refundable rates without `refundable_until_days`.** Invalid. Default to 1.\n6. **Using non-decoded `rateId` as `PackageID`.** Landing-page deep links break and bookings fail.\n7. **Awaiting the analytics write before responding.** Eats into Google's deadline; first thing to drop under load.\n8. **Caching `latencySensitive` queries with a long TTL.** Defeats the point of live pricing.\n9. **Returning `<?xml ?>` declarations inconsistently.** Pick a style and stick to it. Headless (no declaration) is the safest default.\n10. **Not publishing every property you intend to quote.** Google only polls IDs in the feed.\n\n***\n\n## End-to-end skeleton\n\nGlue code for a minimal Node.js implementation. Not production-ready (no caching, no persistence, no observability), but it shows the shape:\n\n```js\nimport express from 'express';\nimport bodyParser from 'body-parser';\nimport xml2js from 'xml2js';\nimport { DateTime } from 'luxon';\n\nconst LITEAPI_KEY = process.env.LITEAPI_KEY;\nconst MAX_PER_NIGHT_USD = 10000;\nconst EXPIRATION_HOURS = 3;\nconst TAX_SANITY_RATIO = 0.30;\n\nconst app = express();\napp.use(bodyParser.text({ type: 'application/xml' }));\n\napp.post('/query', async (req, res) => {\n  try {\n    const body = await xml2js.parseStringPromise(req.body);\n    if (!body.Query) return res.status(400).send('Invalid request');\n\n    if (body.Query.Checkin) {\n      return res.set('Content-Type', 'application/xml').send(await handlePricing(body));\n    }\n    if (body.Query.HotelInfoProperties) {\n      return res.set('Content-Type', 'application/xml').send(await handleMetadata(body));\n    }\n    return res.status(501).send('Not implemented');\n  } catch (err) {\n    console.error(err);\n    res.status(500).send('Internal error');\n  }\n});\n\nasync function handlePricing(body) {\n  const checkin = body.Query.Checkin[0];\n  const nights = parseInt(body.Query.Nights[0], 10);\n  const deadlineMs = parseInt(body.Query.DeadlineMs?.[0] || '6000', 10);\n  const hotelIds = body.Query.PropertyList[0].Property;\n  const checkout = DateTime.fromFormat(checkin, 'yyyy-MM-dd').plus({ days: nights }).toFormat('yyyy-MM-dd');\n\n  const rates = await fetchLiteApiRates({\n    hotelIds,\n    occupancies: [{ adults: 2 }],\n    currency: 'USD',\n    guestNationality: 'US',\n    checkin,\n    checkout,\n    maxRatesPerHotel: 100,\n    roomMapping: true,\n    timeout: Math.round(deadlineMs / 1000),\n  });\n\n  const rooms = await loadRoomMetadata(rates);\n  const now = DateTime.now();\n\n  const results = hotelIds.map((hotelId) =>\n    buildResult({ hotelId, rates, rooms, checkin, nights, now })\n  );\n\n  return new xml2js.Builder({ headless: true }).buildObject({\n    Transaction: { $: { timestamp: now.toISO() }, Result: results },\n  });\n}\n\nfunction buildResult({ hotelId, rates, rooms, checkin, nights, now }) {\n  const hotel = rates.find((r) => r.hotelId === hotelId);\n  const rate = hotel?.roomTypes?.[0]?.rates?.[0];\n  if (!rate) return unavailable(hotelId, checkin, nights, 'NoVacancy');\n\n  const total = hotel.roomTypes[0].offerRetailRate.amount;\n  const excludedTax = round2((rate.retailRate.taxesAndFees ?? [])\n    .filter((t) => !t.included)\n    .reduce((acc, t) => acc + t.amount, 0));\n\n  if (total / nights > MAX_PER_NIGHT_USD) return unavailable(hotelId, checkin, nights, 'PriceIssue');\n  if (excludedTax / total >= TAX_SANITY_RATIO) return unavailable(hotelId, checkin, nights, 'PriceIssue');\n\n  const { refundable, untilDays, untilTime } = computeRefundability(rate, now);\n  const room = rooms.get(`${hotelId}:${rate.mappedRoomId}`);\n  const packageId = safeDecodeRateId(rate.rateId);\n  if (!packageId) return unavailable(hotelId, checkin, nights, 'PriceIssue');\n\n  return {\n    Property: hotelId,\n    Checkin: checkin,\n    Nights: String(nights),\n    ExpirationTime: now.plus({ hours: EXPIRATION_HOURS }).toISO(),\n    Baserate: { $: { currency: 'USD' }, _: total },\n    Tax: { $: { currency: 'USD' }, _: excludedTax },\n    Refundable: {\n      $: {\n        available: refundable ? '1' : '0',\n        ...(refundable ? { refundable_until_days: untilDays, refundable_until_time: untilTime } : {}),\n      },\n    },\n    ...(rate.boardType === 'BI' ? { BreakfastIncluded: '1' } : {}),\n    RoomBundle: room ? { RoomData: roomToXml(room) } : {},\n    PackageData: {\n      PackageID: packageId,\n      Name: { Text: [{ $: { language: 'en' }, _: cleanPackageName(rate.name) }] },\n    },\n  };\n}\n\nfunction unavailable(hotelId, checkin, nights, reason) {\n  return {\n    Property: hotelId,\n    Checkin: checkin,\n    Nights: String(nights),\n    Baserate: -1,\n    Unavailable: { [reason]: undefined },\n  };\n}\n```\n\nThe helper functions (`fetchLiteApiRates`, `loadRoomMetadata`, `computeRefundability`, `safeDecodeRateId`, `cleanPackageName`, `roomToXml`, `round2`) are the obvious shapes implied by everything above; fill them in to taste.\n\n***\n\n## Reference links\n\n* [Google Hotel Prices API documentation](https://developers.google.com/hotels/hotel-prices/)\n* [Google Hotel Pricing pull mechanism overview](https://support.google.com/hotelprices/answer/9435269?hl=en)\n* [Nuitee Connect documentation](https://docs.liteapi.travel/)\n*",
+   "media": [],
+   "group": "API Reference: DISCOVER",
+   "order": 93
+  }
+ ]
+}

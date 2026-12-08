@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "docs__docs",
+  "file": "docs__docs.json",
+  "count": 3
+ },
+ {
+  "slug": "docs__faq",
+  "file": "docs__faq.json",
+  "count": 1
+ },
+ {
+  "slug": "docs__mcp-for-ai-agents",
+  "file": "docs__mcp-for-ai-agents.json",
+  "count": 1
+ },
+ {
+  "slug": "docs__service-availability-uptime-commitment",
+  "file": "docs__service-availability-uptime-commitment.json",
+  "count": 1
+ },
+ {
+  "slug": "reference__overview",
+  "file": "reference__overview.json",
+  "count": 4
+ },
+ {
+  "slug": "reference__getting-started-1",
+  "file": "reference__getting-started-1.json",
+  "count": 1
+ },
+ {
+  "slug": "reference__api-pricing-usage-costs",
+  "file": "reference__api-pricing-usage-costs.json",
+  "count": 1
+ },
+ {
+  "slug": "reference__openapi-specifications",
+  "file": "reference__openapi-specifications.json",
+  "count": 1
+ },
+ {
+  "slug": "reference__sdks",
+  "file": "reference__sdks.json",
+  "count": 1
+ }
+]

@@ -1,0 +1,1430 @@
+{
+ "id": "guides-pre-built-booking-site",
+ "label": "Guides: Pre-built Booking Site",
+ "pages": [
+  {
+   "url": "https://docs.nuitee.com/docs/whitelabel-booking-site",
+   "slug": "docs__whitelabel-booking-site",
+   "title": "Whitelabel Booking Site",
+   "bytes": 3049,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Whitelabel Booking Site"
+    },
+    {
+     "level": 2,
+     "text": "🌐 Welcome to Nuitee Connect’s Free Whitelabel Hotel Booking Site"
+    },
+    {
+     "level": 3,
+     "text": "✨ What Is It?"
+    },
+    {
+     "level": 3,
+     "text": "💸 How Earnings Work'"
+    },
+    {
+     "level": 3,
+     "text": "🛠️ Easy Setup & Branding"
+    },
+    {
+     "level": 3,
+     "text": "🔗 How It Connects to Nuitee Connect"
+    },
+    {
+     "level": 3,
+     "text": "🔄 Combine with Widgets or API"
+    },
+    {
+     "level": 3,
+     "text": "☎️ Support Options"
+    },
+    {
+     "level": 2,
+     "text": "🎬 Ready to Launch?"
+    },
+    {
+     "level": 3,
+     "text": "⚙️Manage Your Whitelabel"
+    }
+   ],
+   "body": "# Whitelabel Booking Site\n\n## 🌐 Welcome to Nuitee Connect’s Free Whitelabel Hotel Booking Site\n\nWhether you’re launching a travel brand, extending your services, or just testing the waters, Nuitee Connect’s Whitelabel Booking Site gives you a ready-to-use, fully-hosted hotel booking platform — all with zero code required.\n\n### ✨ What Is It?\n\nThe Whitelabel is a customizable, no-code booking site that lets you offer real-time hotel search and reservations under your brand. Think of it as your very own OTA (Online Travel Agency), powered by our hotel inventory and infrastructure — but with your name, your commission, and your domain.\n\nUse it as:\n\n* A turnkey hotel booking business (SaaS-style OTA)\n* A branded companion to your app, blog, or social platform\n* A working example of how Nuitee Connect endpoints function in practice\n\n### 💸 How Earnings Work'\n\n* You choose your commission rate\n* Nuitee Connect (via Nuitee) handles guest payments and booking logistics\n* Your earnings are split into two categories:\n  * **Upcoming**: Bookings that haven’t yet checked in\n  * **Available**: Bookings where the guest has checked in\n* Payouts: Every Monday, funds in the “Available” category are sent to your connected account.\n\n### 🛠️ Easy Setup & Branding\n\n* Start instantly on a Nuitee Connect subdomain (e.g., yourbrand.liteapi.travel)\n* Or, connect your own domain or subdomain (e.g., book.yoursite.com)\n* Your Whitelabel dashboard provides the exact DNS settings to update with your domain registrar\n* Customize your site with your logo, colors, contact info, and more\n\n### 🔗 How It Connects to Nuitee Connect\n\n* All Whitelabel activity is tied to your Nuitee Connect account\n* Bookings made via your Whitelabel are visible in your Nuitee Connect reporting\n* However, bookings made directly via the API (not through the Whitelabel) will not appear in your Whitelabel dashboard\n\n### 🔄 Combine with Widgets or API\n\nUse your Whitelabel standalone or in tandem with:\n\n* Nuitee Connect’s low-code widgets to add booking search to other sites or apps\n* Your own Nuitee Connect integrations that push users to the Whitelabel for conversion\n\n### ☎️ Support Options\n\nBy default, Nuitee provides customer support for your guests after booking. Prefer to run support yourself? Swap in your own support number or contact options from the dashboard.\n\n⸻\n\n## 🎬 Ready to Launch?\n\nSpin up your Whitelabel in minutes via your Nuitee Connect dashboard. No coding. No hosting. Just bookings — your way.\n\n<Image align=\"center\" className=\"border\" border={true} src=\"https://files.readme.io/3f8ad141e4342c806499f439386f8cae119038fa8921a194d8f55c581edb1a78-SCR-20250626-uqvp.png\" />\n\n\n### ⚙️Manage Your Whitelabel\n\n[Whitelabel Appearance Options](https://docs.liteapi.travel/docs/customizing-appearance)\n\nCustomization: [Whitelabel Customization Options](https://docs.liteapi.travel/docs/configuring-your-liteapi-powered-white-label-booking-site)",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 40
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/customizing-appearance",
+   "slug": "docs__customizing-appearance",
+   "title": "Whitelabel Appearance",
+   "bytes": 4095,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Whitelabel Appearance"
+    },
+    {
+     "level": 2,
+     "text": "Content"
+    },
+    {
+     "level": 2,
+     "text": "Colors & Style"
+    },
+    {
+     "level": 2,
+     "text": "Images"
+    },
+    {
+     "level": 2,
+     "text": "Final Step: Save Your Appearance Configuration"
+    },
+    {
+     "level": 2,
+     "text": "Review Your Changes:"
+    }
+   ],
+   "body": "# Whitelabel Appearance\n\nConfiguring the Appearance of Your White Label Booking Site\n\nThis guide will walk you through the Appearance tab in your White Label configuration. This section allows you to tailor the look and feel of your booking site, ensuring it reflects your brand’s identity and vision.\n\n<Image align=\"center\" src=\"https://files.readme.io/8960ef59f9fa514ca0eaa8e91b4d5385e05fb99e852edec54fe9038c1f2a39b9-Screenshot_2024-12-08_at_12.57.28_PM.png\" />\n\n## Content\n\n**Hero Heading**\\\nThis is the large, bold headline on your homepage hero image (e.g., “Incredible Hotel Deals” in the example below). Enter the text that will serve as the primary message for your visitors. Keep it short and impactful.\n\n**Hero Subtitle**\\\nThis is the smaller text that appears below the hero title, providing a more detailed message or value proposition (e.g., “Discover hotels, vacation homes, and more” in the example below). Enter the supporting message for your hero title, ideally keeping it concise but informative.\n\n## Colors & Style\n\nIn this section, you can customize the overall aesthetic of your site, including the primary color, button design, and font selection.\n\n**Primary Color**\\\nThis is the main color used throughout your site for buttons, links, and other key elements. Select a color using the color picker or enter the hex/rgb code for your desired primary color.\n\n**Button Radius**\\\nThis setting allows you to control how rounded your buttons are. A higher number will result in more rounded buttons, giving a softer, modern appearance. Use the + or - buttons to adjust the corner radius of buttons. Set the radius to your desired appearance (e.g., 0px for sharp corners, 10px for slightly rounded, etc.).\n\n**Font**\\\nThis font is used for your site. The right font can enhance readability and set the tone for your brand.\n\n**Theme**\\\nThis feature is still in development at the time of this writing, but soon you will be able to choose themes that will help define the look and feel of your booking site..\n\n## Images\n\nHere, you upload the essential visuals that define your brand’s identity. Make sure your assets (logos, hero images, etc.) are high-quality and within the size limits specified. For each of these options Click the + icon to upload your image in SVG, PNG, JPG, or WEBP format (max size: 5MB).\n\n**Color Logo**\\\nThis primary logo should use color and will appear on light backgrounds across the site. Recommended size: 360 px wide (SVG preferred for best scaling).\n\n**White Logo**\\\nThis white version of your logo will be used when it needs to appear on dark backgrounds. Recommended size: 360 px wide (SVG preferred for best scaling).\n\n**Hero Image**\\\nThis is the primary visual that users will see on your homepage, displayed prominently behind the search bar. Recommended size: 1200 × 600 px (landscape orientation).\n\n**Favicon**\\\nThe favicon is the small icon that appears in browser tabs alongside the page title. This should be a smaller version of your logo or another recognizable symbol of your brand. Common sizes: 16 × 16 px, 32 × 32 px, or 48 × 48 px (ICO or PNG format recommended).\n\n## Final Step: Save Your Appearance Configuration\n\nOnce you’ve made all your adjustments, click the Save button in the top right to apply the changes to your site. The updates will be reflected immediately on your white label booking platform, ensuring a cohesive and professional look that aligns with your brand.\n\n## Review Your Changes:\n\nAfter saving, visit the front end of your site to review how the adjustments to images, style, and text appear to your users. Fine-tune these settings as necessary to achieve your desired appearance.\n\n<Image alt=\"See your changes reflected immediately on your White Label site.\" align=\"center\" src=\"https://files.readme.io/1aa7580f7404d7f312d107b783ff8fe69b0acb56703486316a277c44382647ef-Screenshot_2024-10-05_at_12.26.34_AM.png\">\n  See your changes reflected immediately on your White Label site after saving.\n</Image>",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 41
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/configuring-your-liteapi-powered-white-label-booking-site",
+   "slug": "docs__configuring-your-liteapi-powered-white-label-booking-site",
+   "title": "Whitelabel Configuration",
+   "bytes": 4888,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Whitelabel Configuration"
+    }
+   ],
+   "body": "# Whitelabel Configuration\n\nConfiguring Your Nuitee Connect-Powered White Label Booking Site\n\nEvery Nuitee Connect account comes with an attached White Label booking site. If you are building your own online travel agency (OTA), then this site can be a helpful reference for implementing the many available data points. If, instead, you are looking for a low-code, or no-code solution, this site can be used to collect customer bookings.\n\nOnce you log in to the White Label back office, you can access the configuration page.\n\n**Configuration Options**\n\n1. Company Name\n\n   This field controls the name of the booking site. Usually, this will be your company or brand name. If no logo is added, this name will display as the site tile at the top left of the site.\n\n2. Domain Name\n\n   This is the subdomain that will be used for your white label site. It will be followed by .nuitee.link in the final URL. Enter your desired subdomain. For example, if you set the domain name to liteapi-demo, your site URL will be liteapi-demo.nuitee.link.\\\n   ⭐️ Note: You can also map your site to a domain or subdomain that you own. Contact our team, and we will happily walk you through the process.\n\n3. Require Login (Optional)\n\n   Toggle this option to require users to log in before accessing your booking platform. If you want users to log in, switch the toggle to On. Otherwise, leave it off for open access.\n\n4. Enable Advanced Accessibility Option\n\n   If enabled, search results will only display hotels with accessibility features for disabled guests. Only about 10% of hotels currently support this extra information, so it does drastically decrease supply.\n\n5. Enable Guest Prices Markup\n\n   Applies a 10% price increase for guests without an account while highlighting potential savings to encourage registration.\n\n6. Google Tag Manager ID (Optional)\n\n   Integrate Google Tag Manager to track your White Label site's events, user behavior, and analytics. The Google Tag Manager ID is usually in this format `GTM-XXXXXX`. This ID allows you to manage your tags and monitor site performance.\n\n7. Google Site Verification ID (Optional)\n\n   This field is used to verify your site's ownership with Google. It is typically used when setting up Google Search Console to improve SEO performance. Enter your Google Site Verification ID, if applicable.\n\n**Support Contact Information**\\\nWe provide 24/7 customer support for our White Label bookings, and by default, we have our team's contact information listed. Some partners wish to provide support as the first line of customer contact. Perhaps you need a language we dont cover, or you want to add a level of personalization. You can customize the following three fields to define what is listed when a user clicks \"contact us\" on your White Label site. Even if you are the contact, you should always feel free to contact our support team at any time to assist you with any issues that might arise.\n\n<Image align=\"center\" className=\"border\" border={true} src=\"https://files.readme.io/baf7d6eda2a220f96dae4aeb86066ace11927d176e8aab67852ed912ffaa7825-Screenshot_2024-12-12_at_6.13.17_AM.png\" />\n\n1. Contact Email (Support)\n\n   Provide the primary email address where users and partners can reach your customer support team. Enter the Contact Email for customer inquiries. By deafult, the email is set to <vip.support@nuitee.com.>\n\n2. Contact Phone 1 (Support)\n\n   This is the primary phone number that customers can use to reach your support team. Enter the primary contact phone number. By default, the number is set to +1 866 338 3099.\n\n3. Contact Phone 2 (Support)\n\n   You can add a secondary contact phone number if you have multiple customer service lines or offices in different regions. By default, this number is set to +44 330 818 4701.\n\n**Markup**\n\nThis value defines the markup the site adds to the hotel rates. Since this markup is your source of revenue, it's important to find the right amount that works for your audience.\\\n⭐️ Note: If you are using an attached Nuitee Connect account, the value will be the same for both so changing it in either spot changes it in both. Our [revenue and commission guide](https://docs.liteapi.travel/docs/revenue-management-and-commission) provides more details on markup and how this can interact with Nuitee Connect.\n\n**Final Step: Save Your Configuration**\n\nOnce you’ve entered all the necessary details, click the Save button at the top right of the screen to finalize your configuration. This will activate the settings for your White Label site, making it ready for customer use.\n\n**Troubleshooting**\n\nIf you encounter any issues or need help with the setup, you can report a bug or issue by clicking the Report a Bug button located at the bottom right corner of the configuration page.",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 42
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/deeplinking-to-whitelabel",
+   "slug": "docs__deeplinking-to-whitelabel",
+   "title": "Deeplinking to Whitelabel",
+   "bytes": 37013,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Deeplinking to Whitelabel"
+    },
+    {
+     "level": 1,
+     "text": "1. Hotel Listing Page"
+    },
+    {
+     "level": 3,
+     "text": "Example Full URL"
+    },
+    {
+     "level": 1,
+     "text": "2. Hotel Details Page"
+    },
+    {
+     "level": 3,
+     "text": "Supported Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Example URL"
+    },
+    {
+     "level": 1,
+     "text": "3. Hotel Checkout Page"
+    },
+    {
+     "level": 2,
+     "text": "How It Works"
+    },
+    {
+     "level": 2,
+     "text": "When to Use Which?"
+    },
+    {
+     "level": 3,
+     "text": "**✔ Option 1 — offerId (Recommended for simplicity)**"
+    },
+    {
+     "level": 3,
+     "text": "**✔ Option 2 — prebookId (Advanced / Full control)**"
+    },
+    {
+     "level": 2,
+     "text": "Example URLs"
+    },
+    {
+     "level": 3,
+     "text": "**Checkout using offerId**"
+    },
+    {
+     "level": 3,
+     "text": "**Checkout using prebookId**"
+    },
+    {
+     "level": 2,
+     "text": "Notes & Best Practices"
+    },
+    {
+     "level": 2,
+     "text": "Quick Summary"
+    },
+    {
+     "level": 1,
+     "text": "4. Hotel Manage Booking Page"
+    },
+    {
+     "level": 3,
+     "text": "Supported Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Example URL"
+    },
+    {
+     "level": 3,
+     "text": "Notes"
+    },
+    {
+     "level": 1,
+     "text": "5. Flight Search & Results Page"
+    },
+    {
+     "level": 3,
+     "text": "Trip & Route Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Passenger Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Cabin, Stops & Sorting"
+    },
+    {
+     "level": 3,
+     "text": "Other Filters"
+    },
+    {
+     "level": 3,
+     "text": "Opening a Specific Offer"
+    },
+    {
+     "level": 3,
+     "text": "Example Full URL"
+    },
+    {
+     "level": 1,
+     "text": "6. Flight Checkout Page"
+    },
+    {
+     "level": 1,
+     "text": "7. Experiences Listing Page"
+    },
+    {
+     "level": 3,
+     "text": "Filter & Sort Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Other Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Example Full URL"
+    },
+    {
+     "level": 1,
+     "text": "8. Experiences Tour Detail Page"
+    },
+    {
+     "level": 3,
+     "text": "Example URL"
+    },
+    {
+     "level": 1,
+     "text": "9. Experiences Checkout Page"
+    },
+    {
+     "level": 3,
+     "text": "Required Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Optional Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Gaps vs. Hotels and Flights (documented so nobody assumes parity)"
+    },
+    {
+     "level": 3,
+     "text": "Example Full URL"
+    },
+    {
+     "level": 1,
+     "text": "10. Experiences Manage Booking Page"
+    },
+    {
+     "level": 3,
+     "text": "Supported Parameters"
+    },
+    {
+     "level": 3,
+     "text": "Example URL"
+    },
+    {
+     "level": 1,
+     "text": "11. Generic Parameters"
+    },
+    {
+     "level": 2,
+     "text": "Custom Tags"
+    },
+    {
+     "level": 3,
+     "text": "Example"
+    },
+    {
+     "level": 3,
+     "text": "Rules"
+    },
+    {
+     "level": 3,
+     "text": "Behavior"
+    },
+    {
+     "level": 3,
+     "text": "Where Tags Appear"
+    },
+    {
+     "level": 2,
+     "text": "Any Route with xData"
+    },
+    {
+     "level": 3,
+     "text": "How `xData` Works"
+    },
+    {
+     "level": 3,
+     "text": "Encoding Example (JavaScript)"
+    },
+    {
+     "level": 3,
+     "text": "Example Usage"
+    },
+    {
+     "level": 3,
+     "text": "Supported `xData` Fields"
+    },
+    {
+     "level": 3,
+     "text": "Important Rules"
+    },
+    {
+     "level": 3,
+     "text": "Scenario Examples"
+    },
+    {
+     "level": 3,
+     "text": "Notes"
+    },
+    {
+     "level": 3,
+     "text": "Quick Summary"
+    },
+    {
+     "level": 2,
+     "text": "Client Reference"
+    },
+    {
+     "level": 2,
+     "text": "Language and Currency"
+    },
+    {
+     "level": 3,
+     "text": "Language"
+    },
+    {
+     "level": 3,
+     "text": "Currency"
+    }
+   ],
+   "body": "# Deeplinking to Whitelabel\n\nThis guide explains how to use URL parameters to deep link to the Hotel, Flight, and Experiences booking flows (listing/search, details, checkout, and manage booking) with pre-filled data. It includes parameter descriptions, values, and examples for easy implementation.\n\n# 1. Hotel Listing Page\n\n**Example URL:**\n`http://wl-domain/hotels`\n\nUse the parameters below to customize the hotel search results:\n\n| **Parameter**                                         | **Description**                       | **Example Value**                                            | **Example Usage**                                                                                                                                                                                                                                                    |\n| ----------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `placeId`                                             | Google Place ID for the destination   | `ChIJgUbEo8cfqokR5lP9_Wh_DaM`                                | `?placeId=ChIJgUbEo8cfqokR5lP9_Wh_DaM`                                                                                                                                                                                                                               |\n| `checkin`                                             | Check-in date (YYYY-MM-DD)            | `2024-09-15`                                                 | `&checkin=2024-09-15`                                                                                                                                                                                                                                                |\n| `checkout`                                            | Checkout date (YYYY-MM-DD)            | `2024-09-20`                                                 | `&checkout=2024-09-20`                                                                                                                                                                                                                                               |\n| `occupancies`                                         | Guest & room configuration (base64)   | `btoa(JSON.stringify([{ \"adults\": 2, \"children\": [8,6] }]))` | `&occupancies=encodedStringHere`                                                                                                                                                                                                                                     |\n| `stars`                                               | Star ratings (comma-separated)        | `4,5`                                                        | `&stars=4,5` \n**Possible Values:** \n`5.0` – 5 stars \n`4.0` – 4 stars \n`3.0` – 3 stars \n`2.0` – 2 stars \n`1.0` – 1 star \n`0` – Unrated                                                                                             |\n| `ratings`                                             | Guest ratings (comma-separated)       | `8,9`                                                        | `&ratings=8,9` \n**Possible Values:** \n`9` – Wonderful \n`8` – Very Good \n`7` – Good \n`6` – Pleasant                                                                                                                                          |\n| `facilities`, `roomAmenities`, `chains`, `hotelTypes` | Feature filter (IDs, comma-separated) | `5,12`                                                       | `&facilities=5,12`                                                                                                                                                                                                                                                   |\n| `suburbs`                                             | Suburbs (comma-separated)             | `manhattan,brooklyn`                                         | `&suburbs=manhattan,brooklyn`                                                                                                                                                                                                                                        |\n| `mealPlans`                                           | Meal plans                            | `AI,HB`                                                      | `&mealPlans=AI,HB` \n**Possible Values:** \n`BI` – Breakfast Included \n`LI` – Lunch Included \n`DI` – Dinner Included \n`HB` – Half Board \n`FB` – Full Board \n`AI` – All Inclusive                                                    |\n| `freeCancellation`                                    | Show only free cancellation options   | `1` (all), `2` (only free cancellation)                      | `&freeCancellation=2`                                                                                                                                                                                                                                                |\n| `min_price`                                           | Minimum price filter                  | `100`                                                        | `&min_price=100`                                                                                                                                                                                                                                                     |\n| `max_price`                                           | Maximum price filter                  | `500`                                                        | `&max_price=500`                                                                                                                                                                                                                                                     |\n| `sorting`                                             | Sorting options                       | `1`                                                          | `&sorting=1` \n**Possible Values:** \n`1` – Our Top Picks \n`2` – Price Low to High \n`3` – Price High to Low \n`4` – Stars Low to High \n`5` – Stars High to Low \n`6` – Distance from City Center \n`7` – Guest Rating High to Low |\n\n\n### Example Full URL\n\n```\nhttp://wl-domain/hotels?placeId=ChIJgUbEo8cfqokR5lP9_Wh_DaM&checkin=2024-09-15&checkout=2024-09-20&occupancies=W3siYWR1bHRzIjoyLCJjaGlsZHJlbiI6W119LHsiYWR1bHRzIjoxLCJjaGlsZHJlbiI6W119XQ==&stars=4,5&mealPlans=BI&freeCancellation=1\n```\n\n# 2. Hotel Details Page\n\n**URL Format:**\n`https://wl-domain/hotels/{hotelId}`\n**Example:**\n`https://wl-domain/hotels/lp4aa75`\n\n### Supported Parameters\n\n| **Parameter**          | **Description**                | **Example**                                                  |\n| ---------------------- | ------------------------------ | ------------------------------------------------------------ |\n| `placeId`              | Google Place ID                | `ChIJgUbEo8cfqokR5lP9_Wh_DaM`                                |\n| `checkin`              | Check-in date                  | `2024-09-15`                                                 |\n| `checkout`             | Checkout date                  | `2024-09-20`                                                 |\n| `occupancies`          | Room and guest config (base64) | `btoa(JSON.stringify([{ \"adults\": 2, \"children\": [8,6] }]))` |\n| `needFreeCancellation` | Only show free cancellation    | `1`                                                          |\n| `needBreakfast`        | Filter for breakfast           | `1`                                                          |\n| `needHalfBoard`        | Filter for half board          | `1`                                                          |\n| `needFullBoard`        | Filter for full board          | `1`                                                          |\n| `needAllInclusive`     | Filter for all inclusive       | `1`                                                          |\n| `needDinnerIncluded`   | Filter for dinner              | `1`                                                          |\n| `needLunchIncluded`    | Filter for lunch               | `1`                                                          |\n\n### Example URL\n\n```\nhttps://wl-domain/hotels/lp4aa75?placeId=ChIJgUbEo8cfqokR5lP9_Wh_DaM&checkin=2024-09-15&checkout=2024-09-20&occupancies=eyJhZHVsdHMiOjIsImNoaWxkcmVuIjpbOCw2XX0=&needAllInclusive=1&needBreakfast=1\n```\n\n# 3. Hotel Checkout Page\n\nThe checkout page supports **dynamic deep linking**, allowing you to send a user directly into the checkout flow by providing either a **prebookId** or an **offerId**.\n\nThis is especially useful when you already know which rate the user wants to book or when your system has performed prebooking in advance.\n\n## How It Works\n\nYou can open the checkout page using one of the following parameters:\n\n<Table>\n  <thead>\n    <tr>\n      <th>\n        Parameter\n      </th>\n\n      <th>\n        Source / Where It Comes From\n      </th>\n\n      <th>\n        Meaning\n      </th>\n    </tr>\n  </thead>\n\n  <tbody>\n    <tr>\n      <td>\n        **offerId**\n      </td>\n\n      <td>\n        From the hotel rates API:\n• `/hotels/rates`\n• `/hotels/min-rates`\n\n        [https://docs.liteapi.travel/reference/post_hotels-rates](https://docs.liteapi.travel/reference/post_hotels-rates)\n[https://docs.liteapi.travel/reference/post_hotels-min-rates](https://docs.liteapi.travel/reference/post_hotels-min-rates)\n      </td>\n\n      <td>\n        Direct rate identifier. The WL system will automatically perform prebooking before checkout.\n      </td>\n    </tr>\n\n    <tr>\n      <td>\n        **prebookId**\n      </td>\n\n      <td>\n        From the `/rates/prebook` API\n[https://docs.liteapi.travel/reference/post_rates-prebook](https://docs.liteapi.travel/reference/post_rates-prebook)\n      </td>\n\n      <td>\n        A prebook token you created yourself by calling the prebook endpoint.\n      </td>\n    </tr>\n  </tbody>\n</Table>\n\n## When to Use Which?\n\n### **✔ Option 1 — offerId (Recommended for simplicity)**\n\n* **Best option if you don't want to call prebook yourself.**\n* The **offerId** represents an actual rate returned by the system.\n* When the user lands on the checkout page with `offerId`, the White Label will:\n\n  * Fetch the rate\n  * Automatically perform the prebook step\n  * Load the checkout page with all details ready\n\n**Pros:**\n\n* Less work for you\n* No need to call `/rates/prebook` on your side\n* Any pricing updates or conditions are confirmed automatically\n\n### **✔ Option 2 — prebookId (Advanced / Full control)**\n\n* Use this if **you** want to perform the prebook on your backend first.\n* After calling the `/rates/prebook` endpoint, you receive a `prebookId`.\n* Pass that ID into the booking page, and the WL will skip prebooking and go directly to checkout.\n\n**Pros:**\n\n* Your system controls the prebook\n* Ideal for custom workflows requiring checks before letting users pay\n\n## Example URLs\n\n### **Checkout using offerId**\n\n```\nhttps://wl-domain/booking?offerId=abc123xyz\n```\n\n### **Checkout using prebookId**\n\n```\nhttps://wl-domain/booking?prebookId=pq98lm45\n```\n\nBoth will load the checkout page with the selected rate and room information.\n\n## Notes & Best Practices\n\n* You may **still append global parameters** such as\n`language`, `currency`, `clientReference`, or `xData` to enhance the checkout experience.\n* `xData` can pre-fill customer information, discount codes, and guest/holder data.\n* When using **offerId**, you do not need to send any room or date parameters — the WL already knows them from the rate.\n* When using **prebookId**, make sure the prebook response hasn’t expired (prebook validity is limited).\n\n## Quick Summary\n\n| Method        | What You Provide | Who Handles Prebook | Recommended For                       |\n| ------------- | ---------------- | ------------------- | ------------------------------------- |\n| **offerId**   | Rate offer ID    | **WL system**       | Fastest setup, simplest integration   |\n| **prebookId** | Prebook token    | **Your backend**    | Advanced workflows, extra validations |\n\n# 4. Hotel Manage Booking Page\n\nThe manage booking page supports **deep linking** so you can send users directly to a specific booking using the **booking ID** (numeric).\n\n**URL Format:**\n`https://wl-domain/manage-bookings/{bookingId}`\n\n### Supported Parameters\n\n| **Parameter** | **Description**                                      | **Example**         |\n| ------------- | ---------------------------------------------------- | ------------------- |\n| `email`       | Guest/holder email (for verification). **Required.** | `guest@example.com` |\n\n### Example URL\n\n```\nhttps://wl-domain/manage-bookings/12345678?email=guest@example.com\n```\n\n### Notes\n\n* The `email` query parameter is **required** to verify access to the booking.\n* Generic parameters such as `language` and `currency` can be appended to the URL.\n\n***\n\n# 5. Flight Search & Results Page\n\n**Search page URL:** `https://wl-domain/flights`\n\n**Results / journeys page URL:** `https://wl-domain/flights/journeys`\n\nThe flight search page accepts the same style of deep-linking as hotel listing: a full set of query parameters that prefill origin, destination, dates, passengers, cabin class, and filters.\n\n### Trip & Route Parameters\n\n| **Parameter**        | **Description**                          | **Example**                               |\n| -------------------- | ---------------------------------------- | ----------------------------------------- |\n| `tripType`           | Trip shape                               | `round-trip` \\| `one-way` \\| `multi-city` |\n| `outOrigin`          | Outbound origin airport/location code    | `JFK`                                     |\n| `outOriginName`      | Outbound origin display name (optional)  | `New York (JFK)`                          |\n| `outDestination`     | Outbound destination code                | `LHR`                                     |\n| `outDestinationName` | Outbound destination display name        | `London (LHR)`                            |\n| `outDate`            | Outbound date (YYYY-MM-DD)               | `2027-03-10`                              |\n| `inOrigin`           | Return leg origin (round-trip only)      | `LHR`                                     |\n| `inOriginName`       | Return leg origin display name           | `London (LHR)`                            |\n| `inDestination`      | Return leg destination (round-trip only) | `JFK`                                     |\n| `inDestinationName`  | Return leg destination display name      | `New York (JFK)`                          |\n| `inDate`             | Return date (round-trip only)            | `2027-03-17`                              |\n\nFor `tripType=multi-city`, use indexed leg parameters instead of `outOrigin`/`inOrigin`:\n\n| **Parameter**           | **Description**                    |\n| ----------------------- | ---------------------------------- |\n| `leg{N}Origin`          | Origin for leg N (0-indexed)       |\n| `leg{N}OriginName`      | Origin display name for leg N      |\n| `leg{N}Destination`     | Destination for leg N              |\n| `leg{N}DestinationName` | Destination display name for leg N |\n| `leg{N}Date`            | Date for leg N                     |\n\nExample: `leg0Origin=JFK&leg0Destination=LHR&leg0Date=2027-03-10&leg1Origin=LHR&leg1Destination=CDG&leg1Date=2027-03-14`\n\n### Passenger Parameters\n\n| **Parameter**  | **Description**                      | **Example** |\n| -------------- | ------------------------------------ | ----------- |\n| `adults`       | Number of adult passengers           | `2`         |\n| `children`     | Number of child passengers           | `1`         |\n| `childrenAges` | Comma-separated ages for each child  | `8`         |\n| `infants`      | Number of infant passengers          | `1`         |\n| `infantAges`   | Comma-separated ages for each infant | `1`         |\n\n### Cabin, Stops & Sorting\n\n| **Parameter**     | **Description**                                  | **Possible Values**                                                                                                            |\n| ----------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |\n| `cabinClass`      | Cabin class                                      | `Economy` \\| `Business` \\| `First`                                                                                             |\n| `cabinClassMatch` | Whether cabin must match exactly or be a minimum | `exactly` \\| `at_least`                                                                                                        |\n| `maxStops`        | Maximum number of stops                          | `-1` \\| `0` \\| `1` \\| `2`                                                                                                      |\n| `sortBy`          | Result sort field                                | `best` \\| `price` \\| `duration` \\| `departure` \\| `arrival` \\| `stops` \\| `price_economy` \\| `price_business` \\| `price_first` |\n| `sortOrder`       | Sort direction                                   | `asc` \\| `desc`                                                                                                                |\n\n### Other Filters\n\n| **Parameter**                       | **Description**                                         |\n| ----------------------------------- | ------------------------------------------------------- |\n| `minPrice`, `maxPrice`              | Price range filter                                      |\n| `maxDuration`                       | Maximum total trip duration (minutes)                   |\n| `outboundDepartureTimeAfter/Before` | Outbound departure time window                          |\n| `outboundArrivalTimeAfter/Before`   | Outbound arrival time window                            |\n| `inboundDepartureTimeAfter/Before`  | Return departure time window                            |\n| `inboundArrivalTimeAfter/Before`    | Return arrival time window                              |\n| `includesCarryOnBag`                | Only show fares including carry-on bag (`1`)            |\n| `includesCheckedBag`                | Only show fares including checked bag (`1`)             |\n| `refundableOnly`                    | Only show refundable fares (`1`)                        |\n| `changeableOnly`                    | Only show changeable fares (`1`)                        |\n| `excludeOvernight`                  | Exclude overnight connections (`1`)                     |\n| `showCheapestOfferOnly`             | Collapse to cheapest offer per journey (`1`)            |\n| `excludeConnectionAirports`         | Comma-separated airport codes to exclude as connections |\n| `flightNumbers`                     | Comma-separated flight numbers to filter by             |\n| `flightNumbersMatch`                | `any` \\| `all` — match logic for `flightNumbers`        |\n\n### Opening a Specific Offer\n\nAppend `offerId` to the **results/journeys page** to open directly to a specific priced itinerary (auto-scrolls to and expands the matching card):\n\n```\nhttps://wl-domain/flights/journeys?offerId=abc123xyz\n```\n\n### Example Full URL\n\n```\nhttps://wl-domain/flights?tripType=round-trip&outOrigin=JFK&outDestination=LHR&outDate=2027-03-10&inOrigin=LHR&inDestination=JFK&inDate=2027-03-17&adults=2&children=1&childrenAges=8&cabinClass=Economy&sortBy=price&sortOrder=asc\n```\n\n# 6. Flight Checkout Page\n\n**URL:** `https://wl-domain/flights/booking`\n\nLike hotel checkout, flight checkout supports opening directly to a specific offer via `offerId`:\n\n```\nhttps://wl-domain/flights/booking?offerId=abc123xyz\n```\n\nThe White Label will fetch and verify the offer and load checkout with pricing confirmed. There is currently no flights equivalent of hotel's `prebookId` deep link — only `offerId` is supported.\n\n***\n\n# 7. Experiences Listing Page\n\n**Example URL:** `https://wl-domain/experiences/tours?textSearch=Rome`\n\n`textSearch` is **required** for a deep link into results: if it's missing or blank, the page redirects to `https://wl-domain/experiences` and drops any other query params. Always include `textSearch` when deep-linking into tour results.\n\n### Filter & Sort Parameters\n\n| **Parameter**      | **Description**                                                                     | **Example**           |\n| ------------------ | ----------------------------------------------------------------------------------- | --------------------- |\n| `categoryIds`      | Comma-separated category IDs                                                        | `12,45`               |\n| `categoryLabels`   | Display labels for the selected categories (JSON, display-only — not an API filter) | `{\"12\":\"Food Tours\"}` |\n| `dateFrom`         | Availability date range start (YYYY-MM-DD)                                          | `2027-04-01`          |\n| `dateTo`           | Availability date range end (YYYY-MM-DD)                                            | `2027-04-10`          |\n| `languages`        | Comma-separated guide language codes                                                | `en,it`               |\n| `priceMin`         | Minimum price filter                                                                | `20`                  |\n| `priceMax`         | Maximum price filter                                                                | `150`                 |\n| `minRating`        | Minimum rating (0–5)                                                                | `4`                   |\n| `durationOptionId` | Duration bucket — see possible values below                                         | `duration-3-5`        |\n| `flags`            | Comma-separated feature flags — see possible values below                           | `private,skip-line`   |\n| `sort`             | Sort order — see possible values below                                              | `price-asc`           |\n\n**Possible values for `durationOptionId`:** `duration-0-3` | `duration-3-5` | `duration-5-7` | `duration-7-plus` | `duration-2-days` | `duration-3-days` | `duration-4-days` | `duration-5-plus-days`\n\n**Possible values for `flags`:** `private` | `wheelchair` | `skip-line` | `pick-up`\n\n**Possible values for `sort`:** `popularity` (default) | `price-asc` | `price-desc` | `rating-desc` | `duration-asc` | `duration-desc`\n\n### Other Parameters\n\n| **Parameter**     | **Description**                             |\n| ----------------- | ------------------------------------------- |\n| `language`        | Same generic param as elsewhere in this doc |\n| `currency`        | Same generic param as elsewhere in this doc |\n| `clientReference` | Same generic param as elsewhere in this doc |\n| `nationality`     | Carried through search → detail → checkout. |\n\n### Example Full URL\n\n```\nhttps://wl-domain/experiences/tours?textSearch=Rome&categoryIds=12&dateFrom=2027-04-01&dateTo=2027-04-10&priceMax=150&minRating=4&sort=price-asc\n```\n\n# 8. Experiences Tour Detail Page\n\n**URL Format:** `https://wl-domain/experiences/tours/{tourId}`\n**Example:** `https://wl-domain/experiences/tours/48291`\n\nAccepts the same `language`, `currency`, `clientReference`, `nationality`, and `textSearch` (used to build the \"back to results\" link) as the listing page. It also accepts two of the checkout page's parameters to preselect a date and participant count directly on the detail page:\n\n| **Parameter**         | **Description**                                                               | **Example**                             |\n| --------------------- | ----------------------------------------------------------------------------- | --------------------------------------- |\n| `bookingDate`         | Preselected date (YYYY-MM-DD)                                                 | `2027-04-05`                            |\n| `bookingParticipants` | Preselected participant counts (URL-encoded JSON, ticket category → quantity) | `%7B%22adult%22%3A2%7D` (`{\"adult\":2}`) |\n\n### Example URL\n\n```\nhttps://wl-domain/experiences/tours/48291?currency=EUR&bookingDate=2027-04-05&bookingParticipants=%7B%22adult%22%3A2%7D\n```\n\n# 9. Experiences Checkout Page\n\n**URL Format:** `https://wl-domain/experiences/tours/{tourId}/book`\n**Example:** `https://wl-domain/experiences/tours/48291/book`\n\n> **Important — no offerId/prebookId equivalent.** Unlike hotels and flights, experiences checkout has no single opaque ID you can deep-link with. The full selection (option, date, time, participants) must be passed as explicit query parameters, and the prebook hold itself only happens after the page loads — the resulting hold is cached in `sessionStorage`, not behind a shareable ID or URL. A link you send someone re-runs the prebook; it does not resume one you already made.\n\n### Required Parameters\n\n| **Parameter**         | **Description**                                                                                    | **Example**                             |\n| --------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------- |\n| `bookingOptionId`     | The selected tour option ID (positive integer)                                                     | `9831`                                  |\n| `bookingDate`         | Booking date (YYYY-MM-DD)                                                                          | `2027-04-05`                            |\n| `bookingTime`         | Booking time slot (`HH:MM`, `HH:MM:SS`, optionally with milliseconds and/or a `Z`/`±HH:MM` offset) | `14:30`                                 |\n| `bookingParticipants` | Participant counts, URL-encoded JSON mapping ticket category → quantity                            | `%7B%22adult%22%3A2%7D` (`{\"adult\":2}`) |\n\nAll four are required together — if any is missing or fails validation, the selection is treated as empty and the guest has to pick again on the page; the deep link does not partially prefill.\n\n### Optional Parameters\n\n| **Parameter**          | **Description**                                                                                                           |\n| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |\n| `bookingGuideLanguage` | Preferred guide language code                                                                                             |\n| `clientReference`      | Same generic param as elsewhere in this doc — persisted via cookie across the whole site, not just read once on this page |\n\n### Gaps vs. Hotels and Flights (documented so nobody assumes parity)\n\n* **No passenger/contact prefill.** There is no `xData`-equivalent mechanism for experiences today — no way to deep-link a guest's name, email, or phone into the checkout form.\n* **No deep-link promo auto-apply.** Hotels auto-applies a voucher from `xData.discount.code`. Experiences has a voucher code field in the UI, but nothing wires a URL parameter into it automatically — the guest has to type it in at checkout.\n\n### Example Full URL\n\n```\nhttps://wl-domain/experiences/tours/48291/book?bookingOptionId=9831&bookingDate=2027-04-05&bookingTime=14:30&bookingParticipants=%7B%22adult%22%3A2%7D&bookingGuideLanguage=en\n```\n\n# 10. Experiences Manage Booking Page\n\n**URL Format:** `https://wl-domain/manage-bookings/experiences/{bookingId}`\n\nNote the path differs from hotels — experiences bookings live under `/manage-bookings/experiences/{bookingId}`, not `/manage-bookings/{bookingId}`.\n\n### Supported Parameters\n\n| **Parameter** | **Description**                                      | **Example**         |\n| ------------- | ---------------------------------------------------- | ------------------- |\n| `email`       | Guest/holder email (for verification). **Required.** | `guest@example.com` |\n\n### Example URL\n\n```\nhttps://wl-domain/manage-bookings/experiences/12345678?email=guest@example.com\n```\n\n***\n\n# 11. Generic Parameters\n\n## Custom Tags\n\nUse the optional `customTags` query parameter to attach partner labels to bookings. It works across Hotels (Stays), Flights, and Experiences. Supply a URL-encoded JSON object with string key/value pairs.\n\n### Example\n\n**Raw JSON:**\n\n```\n{\"CLICK_ID\":\"abc123\",\"CAMPAIGN\":\"summer_promo\"}\n```\n\n**Hotels:**\n\n```\nhttps://wl-domain/hotels?customTags=%7B%22CLICK_ID%22%3A%22abc123%22%2C%22CAMPAIGN%22%3A%22summer_promo%22%7D\n```\n\n**Flights:**\n\n```\nhttps://wl-domain/flights?customTags=%7B%22CLICK_ID%22%3A%22abc123%22%2C%22CAMPAIGN%22%3A%22summer_promo%22%7D\n```\n\n**Experiences:**\n\n```\nhttps://wl-domain/experiences/tours?textSearch=Rome&customTags=%7B%22CLICK_ID%22%3A%22abc123%22%2C%22CAMPAIGN%22%3A%22summer_promo%22%7D\n```\n\n### Rules\n\n| **Rule**      | **Detail**                                                                                                             |\n| ------------- | ---------------------------------------------------------------------------------------------------------------------- |\n| Tag limit     | Up to **7** custom tags per deep link. The first 7 valid pairs (in the order supplied) are kept; the rest are dropped. |\n| Key format    | Must match `^[A-Z0-9_-]+$` (uppercase letters, digits, hyphens, underscores).                                          |\n| Value length  | At most **255 bytes** when encoded as UTF-8. Non-ASCII characters consume more than one byte.                          |\n| Reserved keys | `PLATFORM`, `WHITELABEL_DOMAIN`, `WHITELABEL_PROJECT_ID`, `AUDIENCE`. These keys cannot be set via deep link.          |\n\n### Behavior\n\n* **Invalid tags are silently dropped** and never block the booking flow. If the JSON cannot be parsed, the entire parameter is ignored.\n* **Session persistence:** Tags persist for the browser tab session. A later valid deep link in the same tab replaces the stored tags for future bookings; it does not affect bookings already completed.\n* **Applied at prebook:** The booking captures whichever tags are present at the moment the prebook call is made.\n\n### Where Tags Appear\n\nCustom tags are stored on the liteAPI booking record. You can:\n\n* View them in the booking response payload (`customTags` object).\n* Filter bookings via the list endpoint using `customTags=KEY:VALUE,KEY2:VALUE2`.\n\n## Any Route with xData\n\n<Callout icon=\"⚠️\" theme=\"warn\">\n  ### Note: The Checkout page **must be accessed via the Hotel Details page**, as it depends on session data from prebooking.\n</Callout>\n\n### How `xData` Works\n\n`xData` allows you to pre-populate the checkout page with booking details. It can be appended to any route on the website and will persist throughout the user's journey, ensuring the data is retained until checkout.\n\n> **Note:** `xData` is the hotels prefill mechanism. Flights and experiences checkout do not currently support an equivalent signed prefill parameter.\n\n**Steps:**\n\n1. **Serialization** — Convert your JSON data into a string.\n2. **Compression** — Gzip compress the string.\n3. **Encoding** — Base64 encode the compressed data.\n\nThen, pass the result as a URL parameter `xData`.\n\n### Encoding Example (JavaScript)\n\n```ts\nimport pako from 'pako';\n\nexport const encodeXdata = (data: any): string => {\n  const jsonString = JSON.stringify(data);\n  const compressedData = pako.gzip(jsonString);\n  const base64String = btoa(String.fromCharCode(...compressedData));\n  return base64String;\n};\n```\n\n***\n\n### Example Usage\n\n```url\nhttps://test.nuitee.link?xData=H4sIAAAAAA...\n```\n\nWhen the user lands on this URL:\n\n* `xData` is decoded and stored automatically.\n* Checkout will pre-fill guest, holder, and discount information.\n\n### Supported `xData` Fields\n\n```\n{\n  \"guests\": [\n    {\n      \"firstName\": \"Guest1FirstName\",\n      \"lastName\": \"Guest1LastName\",\n      \"email\": \"guest1@example.com\"\n    },\n    {\n      \"firstName\": \"Guest2FirstName\",\n      \"lastName\": \"Guest2LastName\",\n      \"email\": \"guest2@example.com\"\n    }\n  ],\n  \"discount\": {\n    \"code\": \"WEDDING10\",\n\t\t\"id\": 1,\n  },\n  \"holder\": {\n    \"firstName\": \"HolderFirstName\",\n    \"lastName\": \"HolderLastName\",\n    \"email\": \"holder@example.com\"\n  }\n}\n```\n\n| **Field**  | **Type** | **Required**                     | **Description**                     |\n| ---------- | -------- | -------------------------------- | ----------------------------------- |\n| `holder`   | Object   | Required (if guest details used) | Main holder responsible for booking |\n| `guests`   | Array    | Optional                         | Guest info for each room            |\n| `discount` | Object   | Optional                         | Promo code to apply automatically   |\n\n### Important Rules\n\n* **Discount** can be passed independently (without guests/holder).\n* **Holder** is required to proceed with booking.\n* If **1 room** and **no guests**: ➜ holder will be used.\n* If **multiple rooms**:\n\n  * Equal guests ➜ Each fills one room.\n  * Fewer guests ➜ First room uses holder, others use guests, then placeholders.\n\n### Scenario Examples\n\n| Selected Rooms | Provided Guests | Final Room Assignment                           |\n| -------------- | --------------- | ----------------------------------------------- |\n| 1              | 0               | Holder details used as guest                    |\n| 2              | 2               | Guest 1 ➜ Room 1, Guest 2 ➜ Room 2              |\n| 2              | 1               | Holder ➜ Room 1, Guest 1 ➜ Room 2               |\n| 3              | 0               | Holder ➜ Room 1, Room 2 ➜ Empty, Room 3 ➜ Empty |\n\n### Notes\n\n* Emails must be valid (used for confirmation).\n* Discount codes are auto-validated during checkout.\n* Missing or empty `xData` will NOT break the flow — will load a fresh page.\n\n### Quick Summary\n\n| **What You Must Do**         | **Why**                         |\n| ---------------------------- | ------------------------------- |\n| Always pass a valid `holder` | Required for booking to proceed |\n| Optionally pass `guests`     | To pre-fill room guest names    |\n| Optionally pass `discount`   | To auto-apply promotions        |\n| Encode the `xData` properly  | To avoid payload issue          |\n\n## Client Reference\n\n**Parameter:** `clientReference`\n**Type:** `String`\n**Optional**\n\nA custom identifier to tag the booking flow with your internal reference (e.g., guest ID, cart ID, session ID). Useful for tracking, analytics, and mapping bookings to your system.\n\n**Example:**\n\n```url\nhttps://wl-domain/hotels?clientReference=guest_12345\n```\n\n✔️ Works across listing, details, and checkout pages — including flights search, results, and checkout.\n\n## Language and Currency\n\nThese parameters can be appended to **any route**, including flights, and influence the site behavior globally.\n\n### Language\n\n**Parameter:** `language`\n**Default:** `en`\n**Supported Languages:**\n\n* `en` – English\n* `fr` – French\n* `ru` – Russian\n* `it` – Italian\n* `nl` – Dutch\n* `es` – Spanish\n* `tr` – Turkish\n* `de` – German\n* `ar` – Arabic\n* `pt` – Portuguese\n* `el` – Greek\n* `ro` – Romanian\n\n### Currency\n\n**Parameter:** `currency`\n**Default:** `USD`\n**Supported Currencies:**\n\n* `AED` – UAE Dirham\n* `AUD` – Australian Dollar\n* `BRL` – Brazilian Real\n* `CAD` – Canadian Dollar\n* `CNY` – Yuan Renminbi\n* `EGP` – Egyptian Pounds\n* `EUR` – Euro\n* `FJD` – Fiji Dollar\n* `GBP` – Pound Sterling\n* `HKD` – Hong Kong Dollar\n* `IDR` – Rupiah\n* `INR` – Indian Rupee\n* `JPY` – Yen\n* `LKR` – Sri Lanka Rupee\n* `MAD` – Moroccan Dirham\n* `MNT` – Tugrik\n* `MUR` – Mauritius Rupee\n* `MXN` – Mexican Peso\n* `MYR` – Malaysian Ringgit\n* `PHP` – Philippine Peso\n* `RUB` – Russian Ruble\n* `SAR` – Saudi Riyal\n* `SGD` – Singapore Dollar\n* `THB` – Baht\n* `TWD` – New Taiwan Dollar\n* `USD` – US Dollar\n* `ZAR` – Rand\n* `RON` – Romanian Leu\n\nThat’s it!\nFollow this guide to wire deep linking across the site — hotel search and details through checkout and manage booking, and flights search, results, and checkout — so guests land on the right page with the right context.",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 43
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/single-sign-on-deep-link-guide",
+   "slug": "docs__single-sign-on-deep-link-guide",
+   "title": "Single Sign-On Deep Link",
+   "bytes": 24919,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Single Sign-On Deep Link"
+    },
+    {
+     "level": 2,
+     "text": "**1. Before You Start — Required PBO Settings**"
+    },
+    {
+     "level": 2,
+     "text": "**2. How the SSO Flow Works**"
+    },
+    {
+     "level": 2,
+     "text": "**3. Step-by-Step Workflow for Integration**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 1 — Your backend calls our API**"
+    },
+    {
+     "level": 3,
+     "text": "**Request Body Fields**"
+    },
+    {
+     "level": 3,
+     "text": "**Supported Country Codes**"
+    },
+    {
+     "level": 3,
+     "text": "**Supported Language Codes**"
+    },
+    {
+     "level": 3,
+     "text": "**Supported Currency Codes**"
+    },
+    {
+     "level": 3,
+     "text": "**Signup vs Login Behavior**"
+    },
+    {
+     "level": 3,
+     "text": "**Request Body Examples**"
+    },
+    {
+     "level": 4,
+     "text": "**Email-Only Authentication (Signup or Login)**"
+    },
+    {
+     "level": 4,
+     "text": "**Phone-Only Authentication (Signup or Login)**"
+    },
+    {
+     "level": 4,
+     "text": "**Email + Phone Authentication (Signup or Login)**"
+    },
+    {
+     "level": 4,
+     "text": "**Authentication Without LastName (Optional)**"
+    },
+    {
+     "level": 3,
+     "text": "**Required Headers**"
+    },
+    {
+     "level": 3,
+     "text": "**Signature Creation**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 2 — We return a Magic Login URL**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 3 — Redirect the User to`loginUrl`**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 4 — User Logs In and Gets Forwarded**"
+    },
+    {
+     "level": 2,
+     "text": "**4. Complete Examples (Start → End)**"
+    },
+    {
+     "level": 3,
+     "text": "**Example 1: Email-Only Authentication (New User - Signup)**"
+    },
+    {
+     "level": 4,
+     "text": "**Your Request**"
+    },
+    {
+     "level": 4,
+     "text": "**Our Response**"
+    },
+    {
+     "level": 4,
+     "text": "**Browser Redirect**"
+    },
+    {
+     "level": 4,
+     "text": "**Final Landing Page**"
+    },
+    {
+     "level": 3,
+     "text": "**Example 2: Phone-Only Authentication (Existing User - Login)**"
+    },
+    {
+     "level": 4,
+     "text": "**Your Request**"
+    },
+    {
+     "level": 4,
+     "text": "**Our Response**"
+    },
+    {
+     "level": 3,
+     "text": "**Example 3: Email + Phone Authentication (New User - Signup)**"
+    },
+    {
+     "level": 4,
+     "text": "**Your Request**"
+    },
+    {
+     "level": 2,
+     "text": "**5. Common Errors**"
+    },
+    {
+     "level": 2,
+     "text": "**6. Magic Login Link Behavior**"
+    },
+    {
+     "level": 2,
+     "text": "**7. Setup Checklist**"
+    },
+    {
+     "level": 2,
+     "text": "**8. Testing Tips**"
+    },
+    {
+     "level": 3,
+     "text": "**Shell Example: Email-Only**"
+    },
+    {
+     "level": 3,
+     "text": "**Shell Example: Phone-Only**"
+    },
+    {
+     "level": 3,
+     "text": "**Shell Example: Email + Phone**"
+    },
+    {
+     "level": 2,
+     "text": "**9. Troubleshooting**"
+    },
+    {
+     "level": 2,
+     "text": "**10. Postman Collection**"
+    },
+    {
+     "level": 3,
+     "text": "**JSON**"
+    },
+    {
+     "level": 2,
+     "text": "**How to Use the Collection**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 1 — Save**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 2 — Import**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 3 — Update Required Variables**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 4 — How the Pre-Request Script Works**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 5 — Send the Request**"
+    },
+    {
+     "level": 3,
+     "text": "**Step 6 — Test Login Link**"
+    }
+   ],
+   "body": "# Single Sign-On Deep Link\n\nThis guide explains how to integrate External Auth SSO into your whitelabel project. Your backend requests a one-time magic login link from our API using a signed payload. When the user is redirected to that link, they are instantly authenticated and sent to your chosen destination page. The document covers required setup, request/response formats, signature generation, common errors, testing steps, and a ready-to-use Postman collection.\n\n## **1. Before You Start — Required PBO Settings**\n\nEnable SSO in your PBO dashboard:\n\n1. Go to **Configuration**\n2. Enable **Customer Login**\n3. Enable **SSO**\n4. Add your **SSO Redirect URL** (this is the fallback page for expired or invalid magic links)\n\n> Your SSO flow will *not* work without these settings.\n\n***\n\n## **2. How the SSO Flow Works**\n\nThe flow is simple and handles both signup and login automatically:\n\n1. Your system requests a **magic login link** from our API with user information.\n2. We check if the user exists:\n   * **New user**: Creates account automatically\n   * **Existing user**: Authenticates and updates profile if needed\n3. We return a magic login link.\n4. You redirect the user to it.\n5. The user is automatically logged in and sent to your chosen page.\n\n**No separate signup/login endpoints needed** - the same request works for both scenarios!\n\n***\n\n## **3. Step-by-Step Workflow for Integration**\n\n### **Step 1 — Your backend calls our API**\n\n```\nPOST https://{wl.domain.com}/v1/guest/auth/external-auth\n```\n\n### **Request Body Fields**\n\n**Required Fields:**\n\n* `firstName` (string): User's first name\n* `externalUserId` (string): Your internal user identifier\n* `timestamp` (integer): Unix timestamp (seconds)\n* `signature` (string): HMAC-SHA256 signature\n\n**Optional Fields:**\n\n* `lastName` (string): User's last name\n\n**Identifier Fields (at least one required):**\n\n* `email` (string, optional): User's email address (must be valid email if provided)\n* `phoneNo` (string, optional): User's phone number with country code (e.g., \"+1234567890\")\n\n**Optional Fields:**\n\n* `redirectUrl` (string): Destination URL after login\n* `country` (string): User's country code (see supported countries below)\n* `language` (string): User's preferred language code (see supported languages below)\n* `currency` (string): User's preferred currency code (see supported currencies below)\n\n### **Supported Country Codes**\n\nThe following ISO 3166-1 alpha-2 country codes are supported:\n\n`AD`, `AE`, `AF`, `AG`, `AI`, `AL`, `AM`, `AO`, `AQ`, `AR`, `AS`, `AT`, `AU`, `AW`, `AX`, `AZ`, `BA`, `BB`, `BD`, `BE`, `BF`, `BG`, `BH`, `BI`, `BJ`, `BL`, `BM`, `BN`, `BO`, `BQ`, `BR`, `BS`, `BT`, `BV`, `BW`, `BY`, `BZ`, `CA`, `CC`, `CD`, `CF`, `CG`, `CH`, `CI`, `CK`, `CL`, `CM`, `CN`, `CO`, `CR`, `CU`, `CV`, `CW`, `CX`, `CY`, `CZ`, `DE`, `DJ`, `DK`, `DM`, `DO`, `DZ`, `EC`, `EE`, `EG`, `EH`, `ER`, `ES`, `ET`, `FI`, `FJ`, `FK`, `FM`, `FO`, `FR`, `GA`, `GB`, `GD`, `GE`, `GF`, `GG`, `GH`, `GI`, `GL`, `GM`, `GN`, `GP`, `GQ`, `GR`, `GS`, `GT`, `GU`, `GW`, `GY`, `HK`, `HM`, `HN`, `HR`, `HT`, `HU`, `ID`, `IE`, `IL`, `IM`, `IN`, `IO`, `IQ`, `IR`, `IS`, `IT`, `JE`, `JM`, `JO`, `JP`, `KE`, `KG`, `KH`, `KI`, `KM`, `KN`, `KP`, `KR`, `KW`, `KY`, `KZ`, `LA`, `LB`, `LC`, `LI`, `LK`, `LR`, `LS`, `LT`, `LU`, `LV`, `LY`, `MA`, `MC`, `MD`, `ME`, `MF`, `MG`, `MH`, `MK`, `ML`, `MM`, `MN`, `MO`, `MP`, `MQ`, `MR`, `MS`, `MT`, `MU`, `MV`, `MW`, `MX`, `MY`, `MZ`, `NA`, `NC`, `NE`, `NF`, `NG`, `NI`, `NL`, `NO`, `NP`, `NR`, `NU`, `NZ`, `OM`, `PA`, `PE`, `PF`, `PG`, `PH`, `PK`, `PL`, `PM`, `PN`, `PR`, `PS`, `PT`, `PW`, `PY`, `QA`, `RE`, `RO`, `RS`, `RU`, `RW`, `SA`, `SB`, `SC`, `SD`, `SE`, `SG`, `SH`, `SI`, `SJ`, `SK`, `SL`, `SM`, `SN`, `SO`, `SR`, `SS`, `ST`, `SV`, `SX`, `SY`, `SZ`, `TC`, `TD`, `TF`, `TG`, `TH`, `TJ`, `TK`, `TL`, `TM`, `TN`, `TO`, `TR`, `TT`, `TV`, `TW`, `TZ`, `UA`, `UG`, `UM`, `US`, `UY`, `UZ`, `VA`, `VC`, `VE`, `VG`, `VI`, `VN`, `VU`, `WF`, `WS`, `YE`, `YT`, `ZA`, `ZM`, `ZW`\n\n**Examples:**\n\n* `US` - United States\n* `GB` - United Kingdom\n* `IN` - India\n* `CA` - Canada\n* `AU` - Australia\n* `DE` - Germany\n* `FR` - France\n* `JP` - Japan\n* `CN` - China\n* `AE` - United Arab Emirates\n\n### **Supported Language Codes**\n\nThe following language codes are supported:\n\n`en`, `fr`, `ru`, `it`, `nl`, `es`, `tr`, `de`, `ar`, `pt`, `el`, `ro`, `pl`, `cs`, `hu`, `lv`, `ja`, `da`, `nb`, `lt`, `sk`, `hr`, `sv`, `bg`, `et`, `ca`, `fi`, `sl`, `zh`, `uk`, `ko`, `ms`\n\n**Examples:**\n\n* `en` - English\n* `es` - Spanish\n* `fr` - French\n* `de` - German\n* `ar` - Arabic\n* `zh` - Chinese\n* `ja` - Japanese\n\n### **Supported Currency Codes**\n\nThe following currency codes are supported:\n\n`AED`, `AMD`, `ARS`, `AUD`, `AZN`, `BGN`, `BHD`, `BRL`, `CAD`, `CHF`, `CLP`, `CNY`, `COP`, `CVE`, `CZK`, `DKK`, `DOP`, `EGP`, `EUR`, `FJD`, `GBP`, `GEL`, `GHS`, `HKD`, `HUF`, `IDR`, `ILS`, `INR`, `ISK`, `JOD`, `JPY`, `KRW`, `KWD`, `KZT`, `LKR`, `MAD`, `MNT`, `MUR`, `MXN`, `MYR`, `NGN`, `NOK`, `NZD`, `OMR`, `PEN`, `PHP`, `PKR`, `PLN`, `QAR`, `RON`, `RUB`, `SAR`, `SEK`, `SGD`, `THB`, `TRY`, `TWD`, `UAH`, `USD`, `VND`, `XOF`, `XPF`, `ZAR`\n\n**Examples:**\n\n* `USD` - US Dollar\n* `EUR` - Euro\n* `GBP` - Pound Sterling\n* `INR` - Indian Rupee\n* `JPY` - Japanese Yen\n* `CNY` - Chinese Yuan\n* `AED` - UAE Dirham\n\n### **Signup vs Login Behavior**\n\nThe endpoint automatically handles both scenarios:\n\n* **New User (Signup)**:\n  * User doesn't exist in the system\n  * Creates new account with provided information\n  * Returns magic login link\n\n* **Existing User (Login)**:\n  * User found by email or phoneNo\n  * Updates profile information if provided\n  * Returns magic login link\n\nYou don't need to check if the user exists - just send the request and the endpoint handles it!\n\n### **Request Body Examples**\n\n#### **Email-Only Authentication (Signup or Login)**\n\n```\n{\n  \"email\": \"user@example.com\",\n  \"firstName\": \"First\",\n  \"lastName\": \"Last\",\n  \"externalUserId\": \"CLIENT-123\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"HMAC_SIGNATURE_HERE\",\n  \"redirectUrl\": \"/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n#### **Phone-Only Authentication (Signup or Login)**\n\n```\n{\n  \"phoneNo\": \"+1234567890\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"externalUserId\": \"CLIENT-456\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"HMAC_SIGNATURE_HERE\",\n  \"redirectUrl\": \"/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n#### **Email + Phone Authentication (Signup or Login)**\n\n```\n{\n  \"email\": \"user@example.com\",\n  \"phoneNo\": \"+1234567890\",\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Johnson\",\n  \"externalUserId\": \"CLIENT-789\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"HMAC_SIGNATURE_HERE\",\n  \"redirectUrl\": \"/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n#### **Authentication Without LastName (Optional)**\n\n```\n{\n  \"phoneNo\": \"+1234567890\",\n  \"firstName\": \"Alex\",\n  \"externalUserId\": \"CLIENT-999\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"HMAC_SIGNATURE_HERE\",\n  \"redirectUrl\": \"/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n> **Note:** `lastName` is optional. You can omit it if not available.\n\n### **Required Headers**\n\n```\nContent-Type: application/json\nX-Liteapi-Key: <your Nuitee Connect key>\n```\n\n### **Signature Creation**\n\nThe signature is created using either email or phoneNo as the identifier. If both are provided, **email takes precedence** for backward compatibility.\n\n**With Email:**\n\n```\nidentifier = email.toLowerCase()\npayload = identifier + \":\" + timestamp + \":\" + externalUserId\nsignature = HMAC_SHA256(liteApiKey, payload)\n```\n\n**With Phone Number Only:**\n\n```\nidentifier = phoneNo.trim()\npayload = identifier + \":\" + timestamp + \":\" + externalUserId\nsignature = HMAC_SHA256(liteApiKey, payload)\n```\n\n**Important Notes:**\n\n* The timestamp must be within **±5 minutes** of current time.\n* Email is automatically lowercased before signature generation.\n* Phone number should be trimmed (no leading/trailing spaces).\n* If both email and phoneNo are provided, use **email** for the signature.\n\n***\n\n### **Step 2 — We return a Magic Login URL**\n\nExample response:\n\n```\n{\n  \"loginUrl\": \"https://project-domain.example/auth/magic-login?token=ABC123&redirectUrl=https%3A%2F%2Fproject-domain.example%2Fhotels\"\n}\n```\n\nThe magic link:\n\n* Logs the user in immediately\n* Is valid **once only**\n* Expires in \\~30 minutes\n* Contains all necessary session context\n\n***\n\n### **Step 3 — Redirect the User to`loginUrl`**\n\nPerform a standard 302 redirect:\n\n```\n302 → https://project-domain.example/auth/magic-login?token=ABC123...\n```\n\nDo **not** modify the URL.\n\n***\n\n### **Step 4 — User Logs In and Gets Forwarded**\n\nAfter opening the magic link:\n\n* Token is validated\n* User is authenticated (created if new, logged in if existing)\n* User is forwarded to your original redirect URL\n\n> **Note:** The endpoint handles both signup and login automatically. You don't need separate endpoints or logic to check if a user exists.\n\n**Successful Redirect Example**\n\n```\nhttps://project-domain.example/hotels?token=<session>&magicLogin=true\n```\n\n**Invalid / Used Token Redirect Example**\n\n```\nhttps://your-site.example/sso-error?error=TOKEN_ALREADY_USED&magicLogin=true\n```\n\n***\n\n## **4. Complete Examples (Start → End)**\n\nThe endpoint automatically handles both signup and login. The same request format works for both scenarios.\n\n### **Example 1: Email-Only Authentication (New User - Signup)**\n\n#### **Your Request**\n\n```\n{\n  \"email\": \"sarah@example.com\",\n  \"firstName\": \"Sarah\",\n  \"lastName\": \"Smith\",\n  \"externalUserId\": \"USER-001\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"ab28fd91c0...\",\n  \"redirectUrl\": \"https://travel-brand.example/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n#### **Our Response**\n\n```\n{\n  \"loginUrl\": \"https://travel-brand.example/auth/magic-login?token=Zxcv098765...\"\n}\n```\n\n#### **Browser Redirect**\n\n```\nhttps://travel-brand.example/auth/magic-login?token=Zxcv098765...\n```\n\n#### **Final Landing Page**\n\n```\nhttps://travel-brand.example/hotels?token=<session>&magicLogin=true\n```\n\n### **Example 2: Phone-Only Authentication (Existing User - Login)**\n\n#### **Your Request**\n\n```\n{\n  \"phoneNo\": \"+14155551234\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"externalUserId\": \"USER-002\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"cd39ef02d1...\",\n  \"redirectUrl\": \"https://travel-brand.example/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n#### **Our Response**\n\n```\n{\n  \"loginUrl\": \"https://travel-brand.example/auth/magic-login?token=Yxcv098765...\"\n}\n```\n\n### **Example 3: Email + Phone Authentication (New User - Signup)**\n\n#### **Your Request**\n\n```\n{\n  \"email\": \"bob@example.com\",\n  \"phoneNo\": \"+14155555678\",\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Johnson\",\n  \"externalUserId\": \"USER-003\",\n  \"timestamp\": 1763466236,\n  \"signature\": \"ef40fg13e2...\",\n  \"redirectUrl\": \"https://travel-brand.example/hotels\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"currency\": \"USD\"\n}\n```\n\n> **Note:** When both email and phoneNo are provided, use **email** for signature generation.\n\n**Signup/Login Behavior:**\n\n* The endpoint automatically handles both new users (signup) and existing users (login)\n* Same request format works for both scenarios - no need to check if user exists\n* New users: Account is created automatically\n* Existing users: Authenticated and profile updated if needed\n\n***\n\n## **5. Common Errors**\n\n| Error                    | Meaning                          | Fix                                                                                                                               |\n| ------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |\n| **INVALID\\_SIGNATURE**   | Signature doesn't match          | Ensure payload is exactly `{identifier}:{timestamp}:{externalUserId}` where identifier is email (lowercased) or phoneNo (trimmed) |\n| **EXPIRED\\_REQUEST**     | Timestamp older than 5 min       | Create new timestamp + signature                                                                                                  |\n| **INVALID\\_INPUT**       | Missing or invalid values        | Check spelling and required fields. Ensure at least email or phoneNo is provided                                                  |\n| **TOKEN\\_ALREADY\\_USED** | Magic link opened twice          | Generate a fresh link                                                                                                             |\n| **Missing SSO settings** | SSO disabled or fallback missing | Confirm PBO settings                                                                                                              |\n\n***\n\n## **6. Magic Login Link Behavior**\n\nWhen visiting `loginUrl`:\n\n* Token is validated\n* User logs into the whitelabel project\n* User is redirected to:\n\n```\n{redirectUrl}?token=<session>&magicLogin=true\n```\n\nIf token is invalid or reused, user is redirected to:\n\n```\n{ssoReturnUrl}?error=...&magicLogin=true\n```\n\n> **ssoReturnUrl must be an HTTPS URL that you control.**\n\n***\n\n## **7. Setup Checklist**\n\n* Nuitee Connect key (used in header + HMAC secret)\n* Enable SSO\n* Set Fallback redirect URL (e.g., `https://your-site.example/sso-error`)\n* Allowed domains configured\n* HTTPS used everywhere\n\n***\n\n## **8. Testing Tips**\n\n### **Shell Example: Email-Only**\n\n```\nts=$(date +%s)\nEMAIL=\"user@example.com\"\nIDENTIFIER=$(echo \"$EMAIL\" | tr '[:upper:]' '[:lower:]')\npayload=\"${IDENTIFIER}:${ts}:CLIENT-123\"\nsignature=$(printf '%s' \"$payload\" | openssl dgst -sha256 -hmac \"$LITEAPI_KEY\" | awk '{print $2}')\n\ncurl -X POST \"https://{wl.domain.com}/v1/guest/auth/external-auth\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"X-Liteapi-Key: $LITEAPI_KEY\" \\\n  -d \"{\\\"email\\\":\\\"$EMAIL\\\",\\\"firstName\\\":\\\"First\\\",\\\"lastName\\\":\\\"Last\\\",\\\"externalUserId\\\":\\\"CLIENT-123\\\",\\\"timestamp\\\":${ts},\\\"signature\\\":\\\"${signature}\\\",\\\"redirectUrl\\\":\\\"https://project-domain.example/hotels\\\",\\\"country\\\":\\\"US\\\",\\\"language\\\":\\\"en\\\",\\\"currency\\\":\\\"USD\\\"}\"\n```\n\n### **Shell Example: Phone-Only**\n\n```\nts=$(date +%s)\nPHONE=\"+1234567890\"\nIDENTIFIER=$(echo \"$PHONE\" | xargs)  # trim whitespace\npayload=\"${IDENTIFIER}:${ts}:CLIENT-456\"\nsignature=$(printf '%s' \"$payload\" | openssl dgst -sha256 -hmac \"$LITEAPI_KEY\" | awk '{print $2}')\n\ncurl -X POST \"https://{wl.domain.com}/v1/guest/auth/external-auth\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"X-Liteapi-Key: $LITEAPI_KEY\" \\\n  -d \"{\\\"phoneNo\\\":\\\"$PHONE\\\",\\\"firstName\\\":\\\"Jane\\\",\\\"lastName\\\":\\\"Smith\\\",\\\"externalUserId\\\":\\\"CLIENT-456\\\",\\\"timestamp\\\":${ts},\\\"signature\\\":\\\"${signature}\\\",\\\"redirectUrl\\\":\\\"https://project-domain.example/hotels\\\",\\\"country\\\":\\\"US\\\",\\\"language\\\":\\\"en\\\",\\\"currency\\\":\\\"USD\\\"}\"\n```\n\n### **Shell Example: Email + Phone**\n\n```\nts=$(date +%s)\nEMAIL=\"user@example.com\"\nPHONE=\"+1234567890\"\n# Use email for signature when both are provided\nIDENTIFIER=$(echo \"$EMAIL\" | tr '[:upper:]' '[:lower:]')\npayload=\"${IDENTIFIER}:${ts}:CLIENT-789\"\nsignature=$(printf '%s' \"$payload\" | openssl dgst -sha256 -hmac \"$LITEAPI_KEY\" | awk '{print $2}')\n\ncurl -X POST \"https://{wl.domain.com}/v1/guest/auth/external-auth\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"X-Liteapi-Key: $LITEAPI_KEY\" \\\n  -d \"{\\\"email\\\":\\\"$EMAIL\\\",\\\"phoneNo\\\":\\\"$PHONE\\\",\\\"firstName\\\":\\\"Bob\\\",\\\"lastName\\\":\\\"Johnson\\\",\\\"externalUserId\\\":\\\"CLIENT-789\\\",\\\"timestamp\\\":${ts},\\\"signature\\\":\\\"${signature}\\\",\\\"redirectUrl\\\":\\\"https://project-domain.example/hotels\\\",\\\"country\\\":\\\"US\\\",\\\"language\\\":\\\"en\\\",\\\"currency\\\":\\\"USD\\\"}\"\n```\n\nOpen the `loginUrl` returned in the response.\n\nTo test an error:\\\nOpen the same link twice → should redirect with `TOKEN_ALREADY_USED`.\n\n***\n\n## **9. Troubleshooting**\n\n* **JSON response instead of redirect**\\\n  Likely accessing the magic link at the **API host** instead of **project domain**.\\\n  Also ensure `isSsoActive` + `ssoReturnUrl` are set.\n\n* **Signature mismatch**\n  * Remove stray spaces; ensure email is lowercased and phoneNo is trimmed\n  * Verify you're using the correct identifier (email or phoneNo) in the payload\n  * If both email and phoneNo are provided, use **email** for signature generation\n  * Ensure timestamp matches exactly between request and signature generation\n\n* **Token already used**\\\n  Request a new magic link.\n\nFor help, contact integrations support with:\n\n* timestamp\n* email (if used)\n* phoneNo (if used)\n* project domain\n\n***\n\n## **10. Postman Collection**\n\n### **JSON**\n\n```\n{\n  \"info\": {\n    \"_postman_id\": \"2858d35b-3368-4c81-8c8c-33f282a6a2e1\",\n    \"name\": \"External Auth SSO\",\n    \"description\": \"Sample requests for the /guest/auth/external-auth flow.\",\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\",\n    \"_exporter_id\": \"31030075\"\n  },\n  \"item\": [\n    {\n      \"name\": \"Create Magic Login Link\",\n      \"request\": {\n        \"method\": \"POST\",\n        \"header\": [\n          { \"key\": \"Content-Type\", \"value\": \"application/json\" },\n          { \"key\": \"X-Liteapi-Key\", \"value\": \"{{liteApiKey}}\" }\n        ],\n        \"body\": {\n          \"mode\": \"raw\",\n          \"raw\": \"{\\n  \\\"email\\\": \\\"{{email}}\\\",\\n  \\\"phoneNo\\\": \\\"{{phoneNo}}\\\",\\n  \\\"firstName\\\": \\\"{{firstName}}\\\",\\n  \\\"lastName\\\": \\\"{{lastName}}\\\",\\n  \\\"externalUserId\\\": \\\"{{externalUserId}}\\\",\\n  \\\"timestamp\\\": {{timestamp}},\\n  \\\"signature\\\": \\\"{{signature}}\\\",\\n  \\\"redirectUrl\\\": \\\"{{redirectUrl}}\\\",\\n  \\\"country\\\": \\\"{{country}}\\\",\\n  \\\"language\\\": \\\"{{language}}\\\",\\n  \\\"currency\\\": \\\"{{currency}}\\\"\\n}\"\n        },\n        \"url\": {\n          \"raw\": \"{{apiBaseUrl}}/guest/auth/external-auth\",\n          \"host\": [\"{{apiBaseUrl}}\"],\n          \"path\": [\"guest\", \"auth\", \"external-auth\"]\n        },\n        \"description\": \"Calls the external-auth endpoint to obtain a magic-login URL.\"\n      },\n      \"response\": []\n    }\n  ],\n  \"event\": [\n    {\n      \"listen\": \"prerequest\",\n      \"script\": {\n        \"type\": \"text/javascript\",\n        \"exec\": [\n          \"// Get variables (Postman returns undefined if not set, or empty string if set to empty)\",\n          \"const email = pm.collectionVariables.get('email');\",\n          \"const phoneNo = pm.collectionVariables.get('phoneNo');\",\n          \"const timestamp = Math.floor(Date.now() / 1000);\",\n          \"const externalUserId = pm.collectionVariables.get('externalUserId');\",\n          \"const liteApiKey = pm.collectionVariables.get('liteApiKey');\",\n          \"\",\n          \"// Validate required fields\",\n          \"if (!externalUserId) {\",\n          \"  throw new Error('externalUserId is required');\",\n          \"}\",\n          \"if (!liteApiKey) {\",\n          \"  throw new Error('liteApiKey is required');\",\n          \"}\",\n          \"\",\n          \"// Determine identifier: email takes precedence if both are provided (for backward compatibility)\",\n          \"// Handle empty strings by checking if trimmed value exists\",\n          \"let identifier = '';\",\n          \"if (email && email.trim()) {\",\n          \"  identifier = email.trim().toLowerCase();\",\n          \"} else if (phoneNo && phoneNo.trim()) {\",\n          \"  identifier = phoneNo.trim();\",\n          \"} else {\",\n          \"  throw new Error('Either email or phoneNo must be provided (and not empty)');\",\n          \"}\",\n          \"\",\n          \"// Build payload exactly as server expects: identifier:timestamp:externalUserId\",\n          \"const payload = `${identifier}:${timestamp}:${externalUserId}`;\",\n          \"\",\n          \"// Generate signature using CryptoJS (same as Node.js crypto)\",\n          \"const signature = CryptoJS.HmacSHA256(payload, liteApiKey).toString();\",\n          \"\",\n          \"// Store values for use in request\",\n          \"pm.collectionVariables.set('timestamp', timestamp);\",\n          \"pm.collectionVariables.set('signature', signature);\",\n          \"\",\n          \"// Optional: Log for debugging (remove in production)\",\n          \"console.log('Signature Generation:');\",\n          \"console.log('  Identifier:', identifier);\",\n          \"console.log('  Payload:', payload);\",\n          \"console.log('  Signature:', signature);\",\n          \"console.log('  Timestamp:', timestamp);\"\n        ]\n      }\n    },\n    { \"listen\": \"test\", \"script\": { \"type\": \"text/javascript\", \"exec\": [\"\"] } }\n  ],\n  \"variable\": [\n    { \"key\": \"apiBaseUrl\", \"value\": \"http://site.wlbl.local/v1\" },\n    { \"key\": \"liteApiKey\", \"value\": \"\" },\n    { \"key\": \"email\", \"value\": \"user@example.com\" },\n    { \"key\": \"phoneNo\", \"value\": \"\" },\n    { \"key\": \"firstName\", \"value\": \"First\" },\n    { \"key\": \"lastName\", \"value\": \"Last\" },\n    { \"key\": \"externalUserId\", \"value\": \"CLIENT-123\" },\n    { \"key\": \"timestamp\", \"value\": \"1763466236\" },\n    { \"key\": \"signature\", \"value\": \"\" },\n    { \"key\": \"redirectUrl\", \"value\": \"https://project-domain.example/hotels\" },\n    { \"key\": \"country\", \"value\": \"US\" },\n    { \"key\": \"language\", \"value\": \"en\" },\n    { \"key\": \"currency\", \"value\": \"USD\" }\n  ]\n}\n```\n\n***\n\n## **How to Use the Collection**\n\n### **Step 1 — Save**\n\nSave the JSON as:\n\n```\nexternal-auth-sso.postman_collection.json\n```\n\n### **Step 2 — Import**\n\n* Open Postman\n* Click **Import**\n* Select the file\n\nIt will appear as **External Auth SSO**.\n\n### **Step 3 — Update Required Variables**\n\n| Variable           | Description                                        | Required |\n| ------------------ | -------------------------------------------------- | -------- |\n| **apiBaseUrl**     | Your API base (e.g., `https://wl.domain.com/v1`)   | Yes      |\n| **liteApiKey**     | Your Nuitee Connect key                            | Yes      |\n| **email**          | User email (at least one of email/phoneNo)         | No\\*     |\n| **phoneNo**        | User phone with country code (e.g., \"+1234567890\") | No\\*     |\n| **firstName**      | User first name                                    | Yes      |\n| **lastName**       | User last name                                     | Yes      |\n| **externalUserId** | Your internal user ID                              | Yes      |\n| **redirectUrl**    | User destination after login                       | No       |\n| **country**        | User's country code (e.g., \"US\", \"GB\")             | No       |\n| **language**       | User's preferred language (e.g., \"en\", \"es\")       | No       |\n| **currency**       | User's preferred currency (e.g., \"USD\", \"EUR\")     | No       |\n\n\\* At least one of `email` or `phoneNo` must be provided\n\nDo **not** update:\n\n* `timestamp`\n* `signature`\n\nThese are auto-generated.\n\n### **Step 4 — How the Pre-Request Script Works**\n\n```js\n// Get variables (Postman returns undefined if not set, or empty string if set to empty)\nconst email = pm.collectionVariables.get('email');\nconst phoneNo = pm.collectionVariables.get('phoneNo');\nconst timestamp = Math.floor(Date.now() / 1000);\nconst externalUserId = pm.collectionVariables.get('externalUserId');\nconst liteApiKey = pm.collectionVariables.get('liteApiKey');\n\n// Validate required fields\nif (!externalUserId) {\n  throw new Error('externalUserId is required');\n}\nif (!liteApiKey) {\n  throw new Error('liteApiKey is required');\n}\n\n// Determine identifier: email takes precedence if both are provided (for backward compatibility)\n// Handle empty strings by checking if trimmed value exists\nlet identifier = '';\nif (email && email.trim()) {\n  identifier = email.trim().toLowerCase();\n} else if (phoneNo && phoneNo.trim()) {\n  identifier = phoneNo.trim();\n} else {\n  throw new Error('Either email or phoneNo must be provided (and not empty)');\n}\n\n// Build payload exactly as server expects: identifier:timestamp:externalUserId\nconst payload = `${identifier}:${timestamp}:${externalUserId}`;\n\n// Generate signature using CryptoJS (same as Node.js crypto)\nconst signature = CryptoJS.HmacSHA256(payload, liteApiKey).toString();\n\n// Store values for use in request\npm.collectionVariables.set('timestamp', timestamp);\npm.collectionVariables.set('signature', signature);\n\n// Optional: Log for debugging (remove in production)\nconsole.log('Signature Generation:');\nconsole.log('  Identifier:', identifier);\nconsole.log('  Payload:', payload);\nconsole.log('  Signature:', signature);\nconsole.log('  Timestamp:', timestamp);\n```\n\nIt:\n\n* Creates a new timestamp\n* Determines the identifier (email takes precedence if both are provided)\n* Builds the payload using the identifier\n* Generates the HMAC signature\n* Stores both automatically\n\n### **Step 5 — Send the Request**\n\nOpen **Create Magic Login Link** → click **Send**.\n\nLook for the field:\n\n```\nloginUrl\n```\n\n### **Step 6 — Test Login Link**\n\nOpen the `loginUrl` in a browser → should auto-log in.\n\nTo test an error:\\\nOpen the link again → you should see:\n\n```\nTOKEN_ALREADY_USED\n```",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 44
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/password-protected-site-access-id-sig",
+   "slug": "docs__password-protected-site-access-id-sig",
+   "title": "Password-Protected Site Access (`id` + `sig`)",
+   "bytes": 4566,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Password-Protected Site Access (`id` + `sig`)"
+    },
+    {
+     "level": 2,
+     "text": "Prerequisites"
+    },
+    {
+     "level": 2,
+     "text": "Parameters"
+    },
+    {
+     "level": 2,
+     "text": "How to generate `sig`"
+    },
+    {
+     "level": 3,
+     "text": "Algorithm"
+    },
+    {
+     "level": 3,
+     "text": "Node.js"
+    },
+    {
+     "level": 3,
+     "text": "OpenSSL (shell)"
+    },
+    {
+     "level": 2,
+     "text": "Example URLs"
+    },
+    {
+     "level": 3,
+     "text": "Home / entry"
+    },
+    {
+     "level": 3,
+     "text": "Hotel listing"
+    },
+    {
+     "level": 3,
+     "text": "Hotel details"
+    },
+    {
+     "level": 3,
+     "text": "Checkout"
+    },
+    {
+     "level": 2,
+     "text": "What happens on a valid link"
+    },
+    {
+     "level": 2,
+     "text": "Notes & best practices"
+    }
+   ],
+   "body": "# Password-Protected Site Access (`id` + `sig`)\n\nIf your Whitelabel site is **password-protected**, visitors normally see a login screen before they can browse. You can skip that screen by appending signed query parameters (`id` and `sig`) to any deep link.\n\nThis is useful when you want to send this to closed user group and want to send them straight into hotel search, hotel details, checkout, or another Whitelabel page.\n\n> **Note:** This unlocks the **site password** only. It is not guest SSO / customer account login. For guest SSO, follow this guide - [https://docs.liteapi.travel/update/docs/single-sign-on-deep-link-guide](https://docs.liteapi.travel/update/docs/single-sign-on-deep-link-guide \"https://docs.liteapi.travel/update/docs/single-sign-on-deep-link-guide\")\n\n***\n\n## Prerequisites\n\n1. Enable **password protection** for the Whitelabel in Backoffice.\n2. Use the project’s **LiteAPI key** as the HMAC secret when generating `sig`.\n\nWithout password protection enabled, `id` and `sig` are ignored and the page loads normally.\n\n***\n\n## Parameters\n\n| **Parameter** | **Description**                                                                                                                      | **Example**          |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |\n| `id`          | Arbitrary string you choose (for example a session id, timestamp, or partner reference). This value is the message that gets signed. | `partner-1735680000` |\n| `sig`         | HMAC-SHA256 of `id`, using your LiteAPI key as the secret, encoded as a lowercase hex string.                                        | `a3f2c9e1…`          |\n\nBoth parameters must be present and valid. An invalid `sig` returns **401 Unauthorized**.\n\n***\n\n## How to generate `sig`\n\n### Algorithm\n\n```\nsig = HMAC-SHA256(key = LITEAPI_KEY, message = id) → hex digest\n```\n\n### Node.js\n\n```js\nconst crypto = require('crypto');\n\nconst liteApiKey = process.env.LITEAPI_KEY; // your project LiteAPI key\nconst id = `partner-${Date.now()}`; // any unique string you choose\n\nconst sig = crypto\n  .createHmac('sha256', liteApiKey)\n  .update(id)\n  .digest('hex');\n\nconst url = `https://wl-domain/hotels?id=${encodeURIComponent(id)}&sig=${sig}`;\nconsole.log(url);\n```\n\n### OpenSSL (shell)\n\n```\nID=\"partner-$(date +%s)\"\nSIG=$(printf '%s' \"$ID\" | openssl dgst -sha256 -hmac \"$LITEAPI_KEY\" | awk '{print $2}')\n\necho \"https://wl-domain/hotels?id=${ID}&sig=${SIG}\"\n```\n\n***\n\n## Example URLs\n\nYou can add `id` and `sig` to any supported deep-link URL. Keep your existing search, hotel, or checkout parameters and append the signed pair.\n\n### Home / entry\n\n```\nhttps://wl-domain/?id=partner-1735680000&sig=YOUR_HEX_SIGNATURE\n```\n\n### Hotel listing\n\n```\nhttps://wl-domain/hotels?placeId=ChIJgUbEo8cfqokR5lP9_Wh_DaM&checkin=2024-09-15&checkout=2024-09-20&id=partner-1735680000&sig=YOUR_HEX_SIGNATURE\n```\n\n### Hotel details\n\n```\nhttps://wl-domain/hotels/lp4aa75?checkin=2024-09-15&checkout=2024-09-20&id=partner-1735680000&sig=YOUR_HEX_SIGNATURE\n```\n\n### Checkout\n\n```\nhttps://wl-domain/booking?offerId=abc123xyz&id=partner-1735680000&sig=YOUR_HEX_SIGNATURE\n```\n\n***\n\n## What happens on a valid link\n\n1. The user opens the URL with `id` and `sig`.\n2. The Whitelabel verifies that `sig` matches `HMAC-SHA256(LiteAPI key, id)`.\n3. On success, the site marks the browser as authenticated for password-protected access.\n4. The browser is redirected to the **same path** with `id` and `sig` removed from the query string (other parameters such as `placeId`, `checkin`, `offerId`, `language`, and `currency` remain).\n5. The user continues into the deep-linked page without seeing the site password screen.\n\n***\n\n## Notes & best practices\n\n* Treat your **LiteAPI key** as a secret. Anyone who can generate a valid `sig` can bypass the site password.\n* Prefer a **unique&#x20;**`id`**&#x20;per link** (timestamp, UUID, or partner session reference), even though the server only checks that `sig` matches `id`.\n* Do **not** log or store full signed URLs in analytics, support tickets, or client-side code that is publicly visible.\n* You can still append generic deep-link parameters such as `language`, `currency`, `clientReference`, and `xData`.\n* Invalid or tampered `sig` values return **401**.\n* If password protection is disabled on the project, `id` / `sig` have no effect.",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 45
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/custom-domain-guide",
+   "slug": "docs__custom-domain-guide",
+   "title": "Custom Domain Guide",
+   "bytes": 7425,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Custom Domain Guide"
+    },
+    {
+     "level": 2,
+     "text": "🔐 Access Domain Settings"
+    },
+    {
+     "level": 2,
+     "text": "Two Options"
+    },
+    {
+     "level": 3,
+     "text": "Option 1: Use Nuitee's Domain"
+    },
+    {
+     "level": 3,
+     "text": "Option 2: Use Custom Domain"
+    },
+    {
+     "level": 2,
+     "text": "🌍 Setting Up a Custom Domain"
+    },
+    {
+     "level": 3,
+     "text": "Step 1: Enter Your Domain"
+    },
+    {
+     "level": 3,
+     "text": "Step 2: Add DNS Records"
+    },
+    {
+     "level": 3,
+     "text": "Step 3: Verify"
+    },
+    {
+     "level": 2,
+     "text": "📋 Example DNS Records"
+    },
+    {
+     "level": 3,
+     "text": "For Subdomain (e.g., `www.mysaasplatform.com`)"
+    },
+    {
+     "level": 3,
+     "text": "For Root Domain (e.g., `mysaasplatform.com`)"
+    },
+    {
+     "level": 2,
+     "text": "⚠️ Getting Records Right"
+    },
+    {
+     "level": 3,
+     "text": "Host Name Format"
+    },
+    {
+     "level": 3,
+     "text": "CNAME Trailing Dots"
+    },
+    {
+     "level": 3,
+     "text": "Cloudflare Users"
+    },
+    {
+     "level": 2,
+     "text": "Root Domain Setup"
+    },
+    {
+     "level": 2,
+     "text": "🔐 CAA Record Errors"
+    },
+    {
+     "level": 2,
+     "text": "Refreshing Records"
+    },
+    {
+     "level": 2,
+     "text": "Disconnecting"
+    },
+    {
+     "level": 2,
+     "text": "✅ Validation Tips"
+    },
+    {
+     "level": 2,
+     "text": "🛠️ Troubleshooting"
+    },
+    {
+     "level": 2,
+     "text": "🎉 You're Done!"
+    }
+   ],
+   "body": "# Custom Domain Guide\n\nThis guide walks you through the entire process of configuring your domain to point to your website hosted on our platform.\n\nYour website is hosted and ready to go — now it's time to connect your own custom domain!\n\nThis guide walks you through the entire process of configuring your domain to point to your website hosted on our platform.\n\n## 🔐 Access Domain Settings\n\n1. Log in to your account at: <https://partners.wlbl.cloud/>\n2. Navigate to: **Settings → Domains**\n3. You'll see two options:\n\n{{MEDIA:0}}\n\n## Two Options\n\n### Option 1: Use Nuitee's Domain\n\nThe quickest option — no setup required!\n\nYour portal is instantly available at a subdomain like `yourcompany.nuitee.link`.\n\n* ✅ No DNS configuration needed\n* ✅ Edit the subdomain name anytime (hover and click the pencil icon)\n* ✅ Always secure with HTTPS\n* ✅ Ready to use immediately\n\n{{MEDIA:1}}\n\n\n### Option 2: Use Custom Domain\n\nUse your own domain for a fully branded experience (e.g., `www.mysaasplatform.com` or `booking.yourcompany.com`).\n\n* Requires adding DNS records to your domain provider\n* SSL certificate is automatically provisioned\n\n## 🌍 Setting Up a Custom Domain\n\n### Step 1: Enter Your Domain\n\n1. Select the **Use Custom Domain** card\n2. Enter your domain (e.g., `mysaasplatform.com` or `www.mysaasplatform.com`)\n3. Click **Next**\n\nAfter saving, the DNS Configuration section will appear with the records you need to add.\n\n{{MEDIA:2}}\n\n\n### Step 2: Add DNS Records\n\nExpand the **DNS Configuration** section to see your records.\n\n**2a. Log in to your domain provider**\n\nSign in to your domain registrar (GoDaddy, Namecheap, Cloudflare, etc.) and open the DNS Management panel for your domain.\n\n**2b. Add the records shown**\n\nCopy each record **exactly** as displayed:\n\n| What to Copy       | Where to Put It                                 |\n| ------------------ | ----------------------------------------------- |\n| **Name / Host**    | The \"Host\" or \"Name\" field in your DNS provider |\n| **Value / Target** | The \"Value\", \"Points to\", or \"Target\" field     |\n\n<Callout icon=\"💡\" theme=\"default\">\n  ### **Tip:** Use the copy button next to each value to avoid typos.\n</Callout>\n\n### Step 3: Verify\n\nAfter adding all records:\n\n1. Click the **Verify** button\n2. Wait for confirmation\n\nIf records aren't found yet, DNS propagation may take 15 minutes to 48 hours. You can safely leave the page — we'll continue checking in the background.\n\n## 📋 Example DNS Records\n\n### For Subdomain (e.g., `www.mysaasplatform.com`)\n\n| Type  | Name              | Value                                         |\n| ----- | ----------------- | --------------------------------------------- |\n| CNAME | `_abc1234sub.www` | `_val1234sub.xlfgrmvvlj.acm-validations.aws.` |\n| CNAME | `_xyz789sub`      | `_val789sub.xlfgrmvvlj.acm-validations.aws.`  |\n| CNAME | `www`             | `d123example.cloudfront.net`                  |\n\n<Callout icon=\"💡\" theme=\"default\">\n  ### **Note:** Subdomains only require CNAME records.\n</Callout>\n\n### For Root Domain (e.g., `mysaasplatform.com`)\n\n| Type  | Name              | Value                                          |\n| ----- | ----------------- | ---------------------------------------------- |\n| CNAME | `_abc1234root`    | `_val1234root.xlfgrmvvlj.acm-validations.aws.` |\n| CNAME | `_xyz789root.www` | `_val789root.xlfgrmvvlj.acm-validations.aws.`  |\n| A     | `@`               | `192.0.2.10`                                   |\n| A     | `@`               | `192.0.2.20`                                   |\n| A     | `@`               | `192.0.2.30`                                   |\n| A     | `@`               | `192.0.2.40`                                   |\n\n<Callout icon=\"💡\" theme=\"default\">\n  ### **Note:** Root domains include CNAME records for SSL validation + 4 A records for routing.\n</Callout>\n\n## ⚠️ Getting Records Right\n\n### Host Name Format\n\nYour DNS provider usually appends your domain automatically:\n\n| You Enter | Provider Creates          |\n| --------- | ------------------------- |\n| `booking` | `booking.yourcompany.com` |\n| `@`       | `yourcompany.com`         |\n| `_abc123` | `_abc123.yourcompany.com` |\n\n❌ **Don't** enter the full domain in the host field — it may duplicate.\n\n### CNAME Trailing Dots\n\nSome providers require a trailing dot on CNAME values to mark them as fully qualified domain names (FQDNs):\n\n| Without Dot                    | With Dot                        |\n| ------------------------------ | ------------------------------- |\n| `d123example.cloudfront.net`   | `d123example.cloudfront.net.`   |\n| `_val1234.acm-validations.aws` | `_val1234.acm-validations.aws.` |\n\nIf verification fails, try adding the trailing dot.\n\n### Cloudflare Users\n\nSet records to **DNS only** (gray cloud icon), **not** Proxied (orange cloud icon).\n\n## Root Domain Setup\n\nIf using a root domain (e.g., `yourcompany.com` instead of `www.yourcompany.com`):\n\n* You'll see **A records** (4 IP addresses) in addition to CNAME records\n* Add all 4 A records with host `@`\n* Use the **Include www** checkbox to also support `www.yourcompany.com`\n\n## 🔐 CAA Record Errors\n\nIf you see a CAA error, your domain has a DNS setting that blocks our SSL certificates.\n\n**Fix:** Add these CAA records to your DNS:\n\n| Type | Name | Value               |\n| ---- | ---- | ------------------- |\n| CAA  | `@`  | `\"amazon.com\"`      |\n| CAA  | `@`  | `\"amazontrust.com\"` |\n| CAA  | `@`  | `\"awstrust.com\"`    |\n| CAA  | `@`  | `\"amazonaws.com\"`   |\n\nThen:\n\n1. Disconnect your domain (click trash icon)\n2. Re-add the domain\n3. Add the new validation records that appear\n\n## Refreshing Records\n\nIf you need updated DNS records:\n\n1. Expand the **DNS Configuration** section\n2. Click the **Refresh** button\n3. Add any new records that appear\n\n## Disconnecting\n\nTo remove a custom domain:\n\n1. Click the trash icon next to your domain\n2. Confirm in the dialog\n3. Your portal switches back to the Nuitee subdomain\n\n## ✅ Validation Tips\n\n* Use <https://dnschecker.org> to verify DNS visibility globally\n* DNS propagation may take **15 minutes to 24 hours**\n* Always use the copy button to avoid typos\n\n## 🛠️ Troubleshooting\n\n**Records not found?**\n\n* Wait 15-30 minutes and click Verify again\n* Check [dnschecker.org](https://dnschecker.org) to see propagation status\n* Double-check you copied values exactly (no extra spaces)\n\n**SSL certificate failed?**\n\n* Make sure all CNAME records are added\n* Check for CAA record issues (see above)\n* Try disconnecting and re-adding the domain\n\n**Verification keeps failing?**\n\n* Ensure CNAME values have trailing dots if required\n* Cloudflare users: disable proxy (use gray cloud)\n* Regenerate DNS records by removing and re-adding the domain\n\n**Still stuck?**\n\n* Contact support with your domain name and any error messages\n\n## 🎉 You're Done!\n\nOnce validation is complete:\n\n* Your domain is **live and secure with HTTPS**\n* Your site is now served via **your custom domain**\n* The navbar will update to show your new domain",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/f3de1a99f3a96b7cd8cf2f6c9274f11c24d910e6a608210d6c09b8760df95d80-image.png",
+     "index": 522,
+     "i": 0
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/a89611064f0e019577c2da83192bfcf9630176e102f7b3b8bb7bb986bd11d3ba-image.png",
+     "index": 964,
+     "i": 1
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/f99dfbd5a24aaf28b151945cea991c8beb78f50e9302bcbc27a79f4dbe66a9c4-Screenshot_2026-01-08_at_11.36.20AM.png",
+     "index": 1621,
+     "i": 2
+    }
+   ],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 46
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/loyalty-program-1",
+   "slug": "docs__loyalty-program-1",
+   "title": "Whitelabel - Loyalty Program",
+   "bytes": 12577,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Whitelabel - Loyalty Program"
+    },
+    {
+     "level": 2,
+     "text": "Key Features"
+    },
+    {
+     "level": 2,
+     "text": "How It Works"
+    },
+    {
+     "level": 2,
+     "text": "Validation Methods"
+    },
+    {
+     "level": 3,
+     "text": "1. No Validation Required"
+    },
+    {
+     "level": 3,
+     "text": "2. Membership Number Validation"
+    },
+    {
+     "level": 3,
+     "text": "3. Checkout Debit/Credit Card 🔒 Available on Request"
+    },
+    {
+     "level": 3,
+     "text": "4. Single Sign-On (SSO) 🔒 Available on Request"
+    },
+    {
+     "level": 2,
+     "text": "Program Configuration"
+    },
+    {
+     "level": 3,
+     "text": "Program Info"
+    },
+    {
+     "level": 3,
+     "text": "Appearance Settings"
+    },
+    {
+     "level": 3,
+     "text": "Homepage Banner (Optional)"
+    },
+    {
+     "level": 1,
+     "text": "Quick Start Guide – Create a Loyalty Program"
+    },
+    {
+     "level": 2,
+     "text": "Step 1: Open Loyalty Programs"
+    },
+    {
+     "level": 2,
+     "text": "Step 2: Select Validation Method"
+    },
+    {
+     "level": 2,
+     "text": "Step 3: Configure Program Info"
+    },
+    {
+     "level": 2,
+     "text": "Step 4 (Optional): Configure Tier System"
+    },
+    {
+     "level": 2,
+     "text": "Step 5: Configure Appearance"
+    },
+    {
+     "level": 2,
+     "text": "Step 6 (Optional): Add Homepage Banner"
+    },
+    {
+     "level": 2,
+     "text": "Step 7: Create and Publish"
+    },
+    {
+     "level": 2,
+     "text": "Step 8: Test the Program"
+    },
+    {
+     "level": 2,
+     "text": "What Customers See"
+    },
+    {
+     "level": 2,
+     "text": "Home page banner"
+    },
+    {
+     "level": 2,
+     "text": "Hotel Search Results"
+    },
+    {
+     "level": 2,
+     "text": "Hotel Details Page"
+    },
+    {
+     "level": 2,
+     "text": "Checkout Page"
+    },
+    {
+     "level": 2,
+     "text": "Documentation Index"
+    }
+   ],
+   "body": "# Whitelabel - Loyalty Program\n\nWire your existing loyalty and rewards program into the WhiteLabel hotel booking flow. Guests can earn points, see rewards, and track benefits during search and checkout.\n\n## Key Features\n\n| Feature                   | Description                                             |\n| ------------------------- | ------------------------------------------------------- |\n| **Points Display**        | Show potential points on hotel cards and checkout       |\n| **Membership Collection** | Capture customer loyalty IDs during booking             |\n| **Flexible Earn Rules**   | Configure multipliers, static points, or combined rules |\n| **Tier Support**          | Define multiple tiers with different earn rates         |\n| **Booking Records**       | Track loyalty data for every booking                    |\n| **Export & Reporting**    | Export bookings with loyalty data from PBO              |\n\n## How It Works\n\n```\n┌─────────────────────────────────────────────────────────────────────┐\n│                        LOYALTY FLOW                                  │\n├─────────────────────────────────────────────────────────────────────┤\n│                                                                      │\n│  1. SETUP                    2. DISPLAY                             │\n│  ┌──────────────────┐        ┌──────────────────┐                   │\n│  │ Partner Admin    │        │ Hotel Search     │                   │\n│  │ configures       │───────▶│ shows points     │                   │\n│  │ loyalty program  │        │ on each hotel    │                   │\n│  └──────────────────┘        └────────┬─────────┘                   │\n│                                       │                              │\n│  3. CHECKOUT                          ▼                              │\n│  ┌──────────────────┐        ┌──────────────────┐                   │\n│  │ Customer enters  │        │ Checkout shows   │                   │\n│  │ membership ID    │◀───────│ total points     │                   │\n│  │ (optional)       │        │ to earn          │                   │\n│  └────────┬─────────┘        └──────────────────┘                   │\n│           │                                                          │\n│           ▼                                                          │\n│  4. BOOKING                  5. EXPORT                              │\n│  ┌──────────────────┐        ┌──────────────────┐                   │\n│  │ Loyalty data     │        │ Partner exports  │                   │\n│  │ stored with      │───────▶│ bookings with    │                   │\n│  │ booking          │        │ membership data  │                   │\n│  └──────────────────┘        └──────────────────┘                   │\n│                                                                      │\n└─────────────────────────────────────────────────────────────────────┘\n```\n\n## Validation Methods\n\nWhiteLabel supports four methods for connecting your loyalty program:\n\n### 1. No Validation Required\n\nEnable generic loyalty messaging throughout the booking funnel without verifying the customer's loyalty status.\n\n| Pros                    | Cons                                   |\n| ----------------------- | -------------------------------------- |\n| Simplest to implement   | No customer identification             |\n| Zero integration needed | Cannot track individual members        |\n| Immediate activation    | No membership data captured            |\n| Works for any program   | Points display only (no earn tracking) |\n\n**Best for:** Partners who want to display loyalty benefits and encourage sign-ups without collecting membership data at checkout.\n\n📄 **[Detailed Documentation →](https://docs.liteapi.travel/docs/loyalty-program-no-validation-required)**\n\n### 2. Membership Number Validation\n\nCustomers manually enter their loyalty membership ID during checkout.\n\n| Pros                          | Cons                        |\n| ----------------------------- | --------------------------- |\n| Simple to implement           | No real-time validation     |\n| No integration required       | Customer must know their ID |\n| Works with any loyalty system | Manual verification needed  |\n| Captures membership data      |                             |\n\n**Best for:** Partners who want to collect membership IDs for post-booking processing without technical integration.\n\n📄 **[Detailed Documentation →](https://docs.liteapi.travel/docs/loyalty-program-membership-number-validation)**\n\n### 3. Checkout Debit/Credit Card 🔒 Available on Request\n\nCustomers verify their loyalty membership by paying with a registered card.\n\n| Pros                     | Cons                               |\n| ------------------------ | ---------------------------------- |\n| Automatic identification | Requires card-based loyalty system |\n| No manual entry needed   | More complex integration           |\n| Higher accuracy          | Limited to card-linked programs    |\n\n**Best for:** Partners with card-linked loyalty programs (airline cards, hotel cards, etc.)\n\n📄 **Documentation:** Contact support to enable this feature.\n\n### 4. Single Sign-On (SSO) 🔒 Available on Request\n\nCustomers authenticate via your loyalty provider's SSO system.\n\n| Pros                        | Cons                        |\n| --------------------------- | --------------------------- |\n| Full integration            | Requires SSO implementation |\n| Real-time tier detection    | Longer setup time           |\n| Automatic membership lookup | Technical resources needed  |\n| Loyalty in the booking UI   |                             |\n\n**Best for:** Partners with existing SSO infrastructure who want the most integrated experience.\n\n📄 **Documentation:** Contact support to enable this feature.\n\n## Program Configuration\n\n### Program Info\n\n| Field                   | Required | Description                              |\n| ----------------------- | -------- | ---------------------------------------- |\n| Program name            | ✅        | Display name (e.g., \"Rewards Plus\")      |\n| Reward type             | ✅        | Type of reward (e.g., \"points\", \"miles\") |\n| Value                   | ✅        | Currency amount per reward unit          |\n| Reward                  | ✅        | Points earned per value unit             |\n| Minimum transaction     | ✅        | Minimum booking amount to earn           |\n| Points accrual timeline | ✅        | When points are credited                 |\n\n**Points Calculation Formula:**\n\n```\nPoints = (Booking Amount ÷ Value) × Reward × Tier Multiplier\n```\n\n**Example:**\n\n* Value: USD 1, Reward: 10 points\n* Booking: $200, Tier: Gold (2x multiplier)\n* Points: ($200 ÷ 1) × 10 × 2 = 4,000 points\n\n### Appearance Settings\n\n| Field        | Required | Description                             |\n| ------------ | -------- | --------------------------------------- |\n| Label        | ✅        | Badge text (use `{points}` placeholder) |\n| Color        | ✅        | Brand color (hex code)                  |\n| Program logo | ✅        | Icon/logo image (42px height, max 1MB)  |\n\n**Label Examples:**\n\n* `\"Earn {points} points\"` → \"Earn 2,000 points\"\n* `\"Get {points} miles\"` → \"Get 2,000 miles\"\n* `\"{points} rewards on this stay\"` → \"2,000 rewards on this stay\"\n\n### Homepage Banner (Optional)\n\nPromote your loyalty program on the homepage:\n\n| Field            | Description                      |\n| ---------------- | -------------------------------- |\n| Title            | Banner headline                  |\n| Description      | Subtext (max 120 chars)          |\n| Background image | Hero image (1920×600px, max 2MB) |\n\n\n# Quick Start Guide – Create a Loyalty Program\n\nThis quick start walks you through creating and testing a loyalty program using the **Partner Back Office UI**.\n\n## Step 1: Open Loyalty Programs\n\n1. Log in to the Partner Back Office\n2. From the **left-side menu**, click **Loyalty Programs**\n\nYou will see the **Integrate a Loyalty Program** setup screen.\n\n## Step 2: Select Validation Method\n\nIn the **Program Connection** section at the top:\n\n1. Find **Validation options**\n2. Select any valid validation options that make sense to your appraoch\n3. Continue to the next section\n\n## Step 3: Configure Program Info\n\nIn the **Program Info** section, fill in the required fields:\n\n* **Program name**\\\n  Example: `My Rewards`\n\n* **Reward type**\\\n  Example: `Points`\n\n* **Value**\\\n  Example: `USD 1`\n\n* **Reward**\\\n  Example: `10 pts`\n\n* **Minimum transaction value**\\\n  Example: `0` (or your preferred minimum)\n\n* **Points accrual timeline**\\\n  Select: `After check-out`\n\n**Result:**\\\nCustomers earn **10 points for every USD 1 spent** on eligible bookings.\n\n## Step 4 (Optional): Configure Tier System\n\nIf you want different earn rates for loyal customers:\n\n1. Expand the **Tier System** section\n2. Open **First tier**\n3. Enter:\n\n   * **Tier name** (e.g. Silver)\n   * **Earn rate multiplier** (e.g. 1.5)\n4. Upload a tier icon (optional)\n5. Click **+ Add another tier** if needed\n\n> If no tiers are configured, all customers earn the base rate.\n\n## Step 5: Configure Appearance\n\nIn the **Appearance** section:\n\n1. Set **Label** to:\n\n   ```\n   Earn {points} points\n   ```\n2. Choose a **Color** that matches your brand\n3. Upload your **Program icon or logo**\n\nUse the **Preview** area to confirm how the loyalty badge appears:\n\n* As a component\n* On hotel cards\n\n## Step 6 (Optional): Add Homepage Banner\n\nTo promote your loyalty program on the homepage:\n\n1. Enter a **Title**\\\n   Example: `Points to earn`\n\n2. Add a **Description**\\\n   Example: `Earn rewards on every hotel booking`\n\n3. Upload a **Homepage banner image**\n\n4. Preview the banner in **Desktop** and **Mobile** views\n\n## Step 7: Create and Publish\n\n1. Review all sections\n2. Click **Create program**\n\nYour loyalty program is now live.\n\n## Step 8: Test the Program\n\nBefore sharing with customers, run a test booking:\n\n1. Search for any hotel\n2. Confirm loyalty points appear on hotel cards\n3. Open a hotel details page and verify points display\n4. Proceed to checkout\n5. Confirm:\n\n   * Points summary is visible\n   * Membership number input field is shown if membership validation has been selected\n6. Complete the booking\n7. Go to **Bookings** in PBO\n8. Verify loyalty data appears in booking details and exports\n\n## What Customers See\n\n## Home page banner\n\n{{MEDIA:0}}\n\n## Hotel Search Results\n\nCustomers see loyalty points messaging on hotel cards:\n\n{{MEDIA:1}}\n\n## Hotel Details Page\n\nLoyalty badge displayed near pricing:\n\n{{MEDIA:2}}\n\n## Checkout Page\n\nPoints summary displayed (no input fields required):\n\n{{MEDIA:3}}\n\n**Note:** No membership input field is shown. The messaging encourages customers to join your program.\n\n## Documentation Index\n\n| Document                                                                                                   | Description                                    |\n| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |\n| **[Loyalty Overview](https://docs.liteapi.travel/docs/loyalty-program-1)**                                 | This document - general overview               |\n| **[No Validation Required](https://docs.liteapi.travel/docs/loyalty-program-no-validation-required)**      | Generic loyalty messaging without verification |\n| **[Membership Validation](https://docs.liteapi.travel/docs/loyalty-program-membership-number-validation)** | Collect membership IDs at checkout             |\n| *Checkout Card Validation*                                                                                 | Coming soon (available on request)             |\n| *SSO Integration*                                                                                          | Coming soon (available on request)             |",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "Homepage banner promoting loyalty points",
+     "url": "https://files.readme.io/dfe2ff947a94d626e914dcf118529e90e11765b48f9c3ab1cd081122da3734da-image.png",
+     "index": 10381,
+     "i": 0
+    },
+    {
+     "kind": "image",
+     "alt": "Hotel search results showing loyalty points on hotel cards",
+     "url": "https://files.readme.io/17998d50545511df9e05c4723739af53603d12ddd12b4fad5a613accb345f2c1-image.png",
+     "index": 10607,
+     "i": 1
+    },
+    {
+     "kind": "image",
+     "alt": "Hotel details page with a loyalty badge displayed near pricing",
+     "url": "https://files.readme.io/661dc31c577138448bc1f00119c4dbe75b2caca7d4f29dc15bad5d316eda4682-image.png",
+     "index": 10832,
+     "i": 2
+    },
+    {
+     "kind": "image",
+     "alt": "Checkout page showing the loyalty points summary",
+     "url": "https://files.readme.io/cab67d64c595955f3a0d9a5609886fa9bfeff755077502929275b1a2819d50e7-image.png",
+     "index": 11071,
+     "i": 3
+    }
+   ],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 47
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/loyalty-program-no-validation-required",
+   "slug": "docs__loyalty-program-no-validation-required",
+   "title": "Loyalty Program - No Validation Required",
+   "bytes": 4006,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Loyalty Program - No Validation Required"
+    },
+    {
+     "level": 2,
+     "text": "Overview"
+    },
+    {
+     "level": 2,
+     "text": "When to Use This Method"
+    },
+    {
+     "level": 3,
+     "text": "✅ Ideal For:"
+    },
+    {
+     "level": 3,
+     "text": "❌ Not Suitable For:"
+    },
+    {
+     "level": 2,
+     "text": "Comparison with Other Methods"
+    },
+    {
+     "level": 2,
+     "text": "Use Cases"
+    },
+    {
+     "level": 3,
+     "text": "Use Case 1: New Loyalty Program Launch"
+    },
+    {
+     "level": 3,
+     "text": "Use Case 2: Partner White-Label Site"
+    },
+    {
+     "level": 3,
+     "text": "Use Case 3: Promotional Campaign"
+    },
+    {
+     "level": 2,
+     "text": "FAQ"
+    },
+    {
+     "level": 3,
+     "text": "Q: Are points actually credited to customers?"
+    },
+    {
+     "level": 3,
+     "text": "Q: Can I show different points for different tiers?"
+    },
+    {
+     "level": 3,
+     "text": "Q: What if a customer is already a loyalty member?"
+    },
+    {
+     "level": 3,
+     "text": "Q: Can I change validation methods later?"
+    },
+    {
+     "level": 3,
+     "text": "Q: Does this work with tiers?"
+    }
+   ],
+   "body": "# Loyalty Program - No Validation Required\n\nThis document covers the **No Validation Required** method in detail. For general loyalty program information, see the overview document.\n\n> **Parent Document:** [Loyalty Program Overview](https://docs.liteapi.travel/docs/loyalty-program-1)\n\n## Overview\n\nThe \"No Validation Required\" option enables generic loyalty messaging throughout the booking funnel without verifying or collecting customer loyalty information. This is the simplest way to promote your loyalty program on your WhiteLabel booking site.\n\n## When to Use This Method\n\n### ✅ Ideal For:\n\n* **Brand Awareness**: Display your loyalty program branding across the booking experience\n* **New Programs**: Launch loyalty visibility before full integration is ready\n* **Encouragement**: Motivate customers to join your loyalty program\n* **Simple Messaging**: Show potential points without tracking individual members\n* **Quick Deployment**: Go live immediately without any integration work\n\n### ❌ Not Suitable For:\n\n* Tracking individual member bookings\n* Collecting membership numbers for post-processing\n* Tier-based differentiated messaging\n* Partner API integration for point crediting\n\n## Comparison with Other Methods\n\n| Feature                 | No Validation | Membership Number |\n| ----------------------- | ------------- | ----------------- |\n| Points displayed        | ✅ Yes         | ✅ Yes             |\n| Membership collected    | ❌ No          | ✅ Yes             |\n| Checkout input field    | ❌ No          | ✅ Yes             |\n| BookingLoyaltyRecord    | ❌ Not created | ✅ Created         |\n| Export with member data | ❌ No          | ✅ Yes             |\n| Integration required    | ❌ None        | ❌ None            |\n| Implementation time     | ⚡ Immediate   | ⚡ Immediate       |\n\n## Use Cases\n\n### Use Case 1: New Loyalty Program Launch\n\n**Scenario:** You're launching a new loyalty program and want to build awareness before the full integration is ready.\n\n**Solution:**\n\n1. Set up \"No Validation Required\"\n2. Display points messaging across the booking funnel\n3. Include \"Join at example.com\" messaging\n4. Upgrade to \"Membership Number Validation\" when ready\n\n***\n\n### Use Case 2: Partner White-Label Site\n\n**Scenario:** You're a travel agency offering a partner's hotel inventory and want to display their loyalty program without managing membership data.\n\n**Solution:**\n\n1. Configure the partner's loyalty program branding\n2. Use \"No Validation Required\"\n3. Show points potential to encourage bookings\n4. Direct interested customers to the partner's loyalty sign-up\n\n***\n\n### Use Case 3: Promotional Campaign\n\n**Scenario:** Running a limited-time promotion highlighting loyalty benefits.\n\n**Solution:**\n\n1. Quick setup with \"No Validation Required\"\n2. Update label to: \"Earn DOUBLE points - \\{points} pts!\"\n3. Adjust multiplier in program settings\n4. Launch immediately\n\n## FAQ\n\n### Q: Are points actually credited to customers?\n\n**A:** No. Points are calculated and displayed for informational purposes only. To track and credit points, use \"Membership Number Validation\" or SSO integration.\n\n### Q: Can I show different points for different tiers?\n\n**A:** With \"No Validation Required\", all customers see the same base calculation. For tier-based messaging, upgrade to a validation method that identifies the customer.\n\n### Q: What if a customer is already a loyalty member?\n\n**A:** They'll see the points messaging but cannot enter their membership number. Consider upgrading to \"Membership Number Validation\" to capture their data.\n\n### Q: Can I change validation methods later?\n\n**A:** Yes, you can upgrade from \"No Validation Required\" to any other method at any time. Existing bookings won't be affected.\n\n### Q: Does this work with tiers?\n\n**A:** Tiers can be configured, but since customers aren't identified, the base tier calculation is always used for display.",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 48
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/loyalty-program-membership-number-validation",
+   "slug": "docs__loyalty-program-membership-number-validation",
+   "title": "Loyalty Program - Membership Number Validation",
+   "bytes": 3794,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Loyalty Program - Membership Number Validation"
+    },
+    {
+     "level": 2,
+     "text": "Overview"
+    },
+    {
+     "level": 2,
+     "text": "Customer Experience"
+    },
+    {
+     "level": 3,
+     "text": "Customer Actions"
+    },
+    {
+     "level": 2,
+     "text": "Partner back office (PBO)"
+    },
+    {
+     "level": 3,
+     "text": "Viewing Loyalty Data"
+    },
+    {
+     "level": 3,
+     "text": "Exporting Bookings"
+    },
+    {
+     "level": 2,
+     "text": "Tier Configuration (Optional)"
+    },
+    {
+     "level": 3,
+     "text": "Example Tier Setup"
+    },
+    {
+     "level": 3,
+     "text": "Calculation Example (Gold Tier – $200 Booking)"
+    },
+    {
+     "level": 2,
+     "text": "FAQ"
+    },
+    {
+     "level": 3,
+     "text": "Is the membership number required at checkout?"
+    },
+    {
+     "level": 3,
+     "text": "What happens if a customer enters an invalid membership number?"
+    },
+    {
+     "level": 3,
+     "text": "How do tiers work without automatic validation?"
+    },
+    {
+     "level": 3,
+     "text": "When are points awarded?"
+    }
+   ],
+   "body": "# Loyalty Program - Membership Number Validation\n\nThis document covers the **Membership Number Validation** method in detail. For general loyalty program information, see the overview document.\n\n> **Parent Document:** [Loyalty Program Overview](https://docs.liteapi.travel/docs/loyalty-program-1)\n\n## Overview\n\nThe **Membership Number Validation** feature enables partners to connect their existing loyalty programs with WhiteLabel. When this feature is enabled, customers can optionally enter their loyalty membership number during checkout. This information is then attached to the booking and made available for reporting and export.\n\n## Customer Experience\n\nIn addition to the standard loyalty program elements described in the [Loyalty Program Overview](https://docs.liteapi.travel/docs/loyalty-program-1#what-customers-see), customers will see an optional field to enter their membership number during checkout.\n\n### Customer Actions\n\n1. **Enter Membership Number** – Customers can input their loyalty program ID.\n2. **Skip** – The field is optional, and customers may proceed without entering a membership number.\n\n## Partner back office (PBO)\n\n### Viewing Loyalty Data\n\nIn the Partner Back Office, bookings that include loyalty information will display additional columns, such as:\n\n| Column              | Example        |\n| ------------------- | -------------- |\n| Booking ID          | BK-2024-001    |\n| Guest Name          | John Doe       |\n| Hotel               | Grand Hotel    |\n| Total               | $200.00        |\n| **Membership #**    | MEM-123456789  |\n| **Points Earned**   | 2,000          |\n| **Loyalty Program** | First Campaign |\n\n### Exporting Bookings\n\nPartners can use the booking export functionality to download loyalty-related data.\n\n> **Note:** Bookings without a membership number will have empty loyalty fields. However, potential points (if applicable) will still be shown.\n\n## Tier Configuration (Optional)\n\nIf your loyalty program supports multiple tiers (for example, Bronze, Silver, Gold), you can configure different point-earning rules for each tier.\n\n### Example Tier Setup\n\n| Tier     | Points Required | Earn Rule            | Effect                        |\n| -------- | --------------- | -------------------- | ----------------------------- |\n| Bronze   | 0               | Multiplier: 1.0x     | Base points                   |\n| Silver   | 1,000           | Multiplier: 1.5x     | 50% bonus                     |\n| Gold     | 5,000           | Multiplier: 2.0x     | 100% bonus                    |\n| Platinum | 15,000          | Combined: 2.5x + 200 | 150% bonus + 200 extra points |\n\n### Calculation Example (Gold Tier – $200 Booking)\n\n* Base points: $200 × 10 = 2,000 points\n* Gold multiplier (2.0x): 2,000 × 2.0 = 4,000 points\n\n## FAQ\n\n### Is the membership number required at checkout?\n\nNo. Entering a membership number is optional, and customers can complete their booking without it.\n\n### What happens if a customer enters an invalid membership number?\n\nWhiteLabel does not validate membership numbers against your loyalty system. The value is stored exactly as entered so your team can verify and process it later.\n\n### How do tiers work without automatic validation?\n\nWhen using Membership Number Validation, the customer’s tier must either be provided by your system or defaulted to the base tier. For automatic tier detection, consider using the SSO integration.\n\n### When are points awarded?\n\nPoints are calculated based on your configured **points accrual timeline**:\n\n* **After Check-out** – Points are calculated once the guest checks out.\n* **At Booking** – Points are calculated immediately after booking confirmation.",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 49
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/hotel-ranking-sorting-logic",
+   "slug": "docs__hotel-ranking-sorting-logic",
+   "title": "Hotel Ranking & Sorting Logic",
+   "bytes": 5037,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Hotel Ranking & Sorting Logic"
+    },
+    {
+     "level": 2,
+     "text": "Overview"
+    },
+    {
+     "level": 2,
+     "text": "Scoring Model"
+    },
+    {
+     "level": 3,
+     "text": "Base Scoring Formula (Conceptual)"
+    },
+    {
+     "level": 2,
+     "text": "Ranking Factors Explained"
+    },
+    {
+     "level": 3,
+     "text": "Distance"
+    },
+    {
+     "level": 3,
+     "text": "Price"
+    },
+    {
+     "level": 3,
+     "text": "Star Rating"
+    },
+    {
+     "level": 3,
+     "text": "Guest Rating & Reviews"
+    },
+    {
+     "level": 3,
+     "text": "Ranking"
+    },
+    {
+     "level": 2,
+     "text": "Weights: Regular Hotels"
+    },
+    {
+     "level": 2,
+     "text": "Best Seller Hotels"
+    },
+    {
+     "level": 3,
+     "text": "Key Differences"
+    },
+    {
+     "level": 3,
+     "text": "Weights: Best Seller Hotels"
+    },
+    {
+     "level": 2,
+     "text": "Best Seller Bonus"
+    },
+    {
+     "level": 2,
+     "text": "Normalization & Fairness"
+    },
+    {
+     "level": 2,
+     "text": "Replicating the Sorting Logic"
+    },
+    {
+     "level": 2,
+     "text": "Important Notes"
+    }
+   ],
+   "body": "# Hotel Ranking & Sorting Logic\n\nThe Nuitee Connect WhiteLabel interface sorts hotel search results using a **weighted scoring system** designed to balance price competitiveness, quality, location relevance, and popularity.  This document explains how hotels are ranked, how individual factors are weighted, and how **Best Seller** hotels receive special treatment in the ranking process.\n\n## Overview\n\nEach hotel returned in a search result is assigned a **score** based on multiple factors:\n\n* Price\n* Star rating\n* Guest rating\n* Number of reviews\n* Distance from the search location\n* Supplier or internal ranking signals\n* Best Seller status (if applicable)\n\nEach factor is:\n\n1. **Normalized** to a comparable scale\n2. **Weighted** based on its importance\n3. **Combined** into a single score\n\nHotels with higher scores appear higher in the results.\n\n***\n\n## Scoring Model\n\n### Base Scoring Formula (Conceptual)\n\n```text\nhotel_score =\n  (distance_score × distance_weight) +\n  (star_score × star_weight) +\n  (price_score × price_weight) +\n  (guest_rating_score × guest_rating_weight) +\n  (ranking_score × ranking_weight)\n```\n\nWeights may adjust slightly depending on data availability (e.g. missing prices or ratings), but the relative importance remains consistent.\n\n***\n\n## Ranking Factors Explained\n\n### Distance\n\n* Measures proximity to the searched location\n* Closer hotels score higher\n* Strongly weighted to favor geographic relevance\n\n### Price\n\n* Lower prices score higher\n* Normalized across the result set\n* Excluded entirely for Best Seller hotels\n\n### Star Rating\n\n* Higher star ratings score higher\n* Used as a proxy for hotel category and amenities\n\n### Guest Rating & Reviews\n\n* Combines average guest rating and review count\n* Review volume influences confidence in the rating\n* Hotels with many reviews receive stronger signals\n\n### Ranking\n\n* Represents supplier or internal ranking signals\n* Helps stabilize ordering when other signals are similar\n\n***\n\n## Weights: Regular Hotels\n\nFor **non–Best Seller hotels**, the typical weighting distribution is:\n\n| Factor                 | Approximate Weight                      |\n| ---------------------- | --------------------------------------- |\n| Distance               | \\~50%                                   |\n| Star Rating            | \\~30%                                   |\n| Price                  | \\~25%                                   |\n| Guest Rating & Reviews | up to \\~30% (adjusted by review volume) |\n| Ranking                | \\~15%                                   |\n\n> Note: Percentages are approximate and may be dynamically adjusted based on available data (e.g. missing prices or ratings).\n\n***\n\n## Best Seller Hotels\n\nHotels marked as **Best Sellers** follow a **different weighting model** to reflect proven popularity and strong conversion performance.\n\n### Key Differences\n\n* **Distance is prioritized**\n* **Price is excluded entirely**\n* **Guest ratings and review counts are boosted**\n* **Best Seller badge adds a strong ranking bonus**\n\n***\n\n### Weights: Best Seller Hotels\n\n| Factor                 | Behavior                 |\n| ---------------------- | ------------------------ |\n| Distance               | \\~60%                    |\n| Star Rating            | \\~10%                    |\n| Price                  | 0% (ignored)             |\n| Guest Rating & Reviews | Boosted (≈1.5× impact)   |\n| Best Seller Badge      | Adds a significant bonus |\n\nThis ensures Best Sellers:\n\n* Remain highly visible\n* Are not penalized by short-term price fluctuations\n* Benefit from demonstrated guest satisfaction and demand\n\n***\n\n## Best Seller Bonus\n\nIn addition to adjusted weights, Best Seller hotels receive an **explicit scoring bonus** when ranking results.\n\nThis bonus:\n\n* Helps break ties between similarly scored hotels\n* Ensures Best Sellers remain competitive even in dense result sets\n* Reflects historical performance and popularity\n\n***\n\n## Normalization & Fairness\n\nAll numeric factors (price, distance, ratings) are normalized across the result set to ensure:\n\n* No single raw value dominates the ranking\n* Fair comparison between hotels\n* Stable ordering across different destinations and price ranges\n\n***\n\n## Replicating the Sorting Logic\n\nCustomers who wish to implement similar ranking logic on their side should:\n\n1. Normalize each factor across the result set\n2. Apply different weight profiles for:\n\n   * Regular hotels\n   * Best Seller hotels\n3. Exclude price when ranking Best Sellers\n4. Boost guest rating impact for Best Sellers\n5. Apply an explicit Best Seller bonus\n\nThis approach will closely match the WhiteLabel default sorting behavior.\n\n***\n\n## Important Notes\n\n* Ranking logic may evolve as data quality and signals improve\n* Exact numeric coefficients are not exposed, but relative weighting and behavior are stable\n* Custom sorting strategies can be applied by customers using Nuitee Connect data",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 50
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/external-checkout-integration-guide",
+   "slug": "docs__external-checkout-integration-guide",
+   "title": "External Checkout - Integration Guide",
+   "bytes": 2511,
+   "headings": [
+    {
+     "level": 1,
+     "text": "External Checkout - Integration Guide"
+    },
+    {
+     "level": 2,
+     "text": "Documentation"
+    },
+    {
+     "level": 3,
+     "text": "Dashboard Configuration"
+    },
+    {
+     "level": 3,
+     "text": "Technical Integration"
+    },
+    {
+     "level": 2,
+     "text": "Integration Overview"
+    },
+    {
+     "level": 2,
+     "text": "Security"
+    },
+    {
+     "level": 2,
+     "text": "Demo"
+    }
+   ],
+   "body": "# External Checkout - Integration Guide\n\n\nExternal Checkout allows partners to replace Nuitée’s built-in payment step with their own checkout experience while continuing to use Nuitée for hotel search, room selection, booking confirmation, and supplier connectivity.\n\nWhen a guest is ready to pay, Nuitée securely redirects them to your checkout flow using a signed payload. Your platform collects payment and confirms the booking back to Nuitée through a server-to-server callback.\n\nExternal Checkout supports two integration modes:\n\n| Mode              | Description                                                                     |\n| ----------------- | ------------------------------------------------------------------------------- |\n| **Redirect-back** | Guests return to Nuitée after payment for booking confirmation and PDF delivery |\n| **Headless**      | Guests remain entirely on your platform during and after payment                |\n\n***\n\n## Documentation\n\n### Dashboard Configuration\n\nSet up credentials, integration mode, callback URLs, sandbox testing, and go-live settings.\n\n* <Anchor label=\"External Checkout — Dashboard Setup Guide\" target=\"_blank\" href=\"https://docs.liteapi.travel/docs/external-checkout-dashboard-setup-guide\">External Checkout — Dashboard Setup Guide</Anchor>\n\n### Technical Integration\n\nImplement the checkout handoff, signature verification, payment callback flow, and refund webhooks.\n\n* <Anchor label=\"External Checkout — Endpoint Reference\" target=\"_blank\" href=\"https://docs.liteapi.travel/docs/external-checkout-endpoint-reference\">External Checkout — Endpoint Reference</Anchor>\n\n***\n\n## Integration Overview\n\n```text\nGuest selects hotel on Nuitée\n        ↓\nNuitée redirects guest to your checkout\n        ↓\nYour platform collects payment\n        ↓\nYour server confirms booking to Nuitée\n        ↓\nNuitée finalizes booking with supplier\n```\n\n***\n\n## Security\n\nAll requests between Nuitée and your platform are secured using HMAC-SHA256 signatures with a shared secret generated from the dashboard configuration.\n\n***\n\n## Demo\n\n* <Anchor label=\"External Checkout Demo Repository\" target=\"_blank\" href=\"https://github.com/nuitee-white-label/wl-external-checkout-demo\">External Checkout Demo Repository</Anchor>\n* <Anchor label=\"Live Demo Environment\" target=\"_blank\" href=\"https://ext-checkt-demo-agency.nuitee.link/\">Live Demo Environment</Anchor>",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 51
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/external-checkout-dashboard-setup-guide",
+   "slug": "docs__external-checkout-dashboard-setup-guide",
+   "title": "External Checkout — Dashboard Setup Guide",
+   "bytes": 13775,
+   "headings": [
+    {
+     "level": 1,
+     "text": "External Checkout — Dashboard Setup Guide"
+    },
+    {
+     "level": 2,
+     "text": "What Is External Checkout?"
+    },
+    {
+     "level": 2,
+     "text": "Before You Start"
+    },
+    {
+     "level": 2,
+     "text": "Section 1 — Connection Details"
+    },
+    {
+     "level": 3,
+     "text": "What is `{domain}`?"
+    },
+    {
+     "level": 2,
+     "text": "Section 2 — Credentials"
+    },
+    {
+     "level": 3,
+     "text": "Generating credentials for the first time"
+    },
+    {
+     "level": 3,
+     "text": "After credentials are generated"
+    },
+    {
+     "level": 3,
+     "text": "Rotating the secret"
+    },
+    {
+     "level": 2,
+     "text": "Section 3 — Checkout Behavior"
+    },
+    {
+     "level": 3,
+     "text": "Integration mode"
+    },
+    {
+     "level": 3,
+     "text": "URL fields"
+    },
+    {
+     "level": 3,
+     "text": "Callback TTL (minutes)"
+    },
+    {
+     "level": 3,
+     "text": "Suppress confirmation email (Headless mode only)"
+    },
+    {
+     "level": 3,
+     "text": "Saving behavior settings"
+    },
+    {
+     "level": 2,
+     "text": "Section 4 — Testing and Go-Live"
+    },
+    {
+     "level": 3,
+     "text": "Sandbox mode"
+    },
+    {
+     "level": 3,
+     "text": "Pre-launch checklist"
+    },
+    {
+     "level": 2,
+     "text": "Next Steps — Developer Integration"
+    },
+    {
+     "level": 2,
+     "text": "Quick Reference"
+    },
+    {
+     "level": 2,
+     "text": "FAQ"
+    }
+   ],
+   "body": "# External Checkout — Dashboard Setup Guide\n\nPartner teams setting up External Checkout from the Nuitée partner dashboard\n\n## What Is External Checkout?\n\nExternal Checkout lets you replace Nuitée's built-in payment step with your own checkout experience. When a guest is ready to pay, Nuitée hands them off to a URL you control. You collect payment, apply any discounts or loyalty points, then signal Nuitée that the booking should be confirmed.\n\nNuitée handles everything else: hotel search, room selection, booking confirmation with the supplier, and the confirmation email to the guest.\n\n**There are two ways to integrate, called modes:**\n\n| Mode              | What happens after payment                                                                                                                               |\n| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Redirect-back** | Guest returns to Nuitée. Nuitée shows a loading screen, then the confirmation page with the booking PDF.                                                 |\n| **Headless**      | Guests stay on your site throughout. You display your loader and confirmation page and decide whether Nuitée suppresses or sends the confirmation email. |\n\nDecide which mode fits your product before starting setup. You can change it later, but it affects what URLs you need to configure.\n\n***\n\n## Before You Start\n\nNuitée ops must create a whitelabel project for your account and configure your **Partner slug** before you can access the External Checkout settings. Your Partner slug is a short identifier (e.g. `agency-site`) that appears in your webhook URL.\n\nOnce Nuitée has done that, log in to the partner dashboard and navigate to:\n\n**Settings → Payment**\n\n***\n\n## Section 1 — Connection Details\n\n{{MEDIA:0}}\n\n\nThis section shows two identifiers that Nuitée configures for you.\n\n| Field            | Description                                                                                                                                                              |\n| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| **Partner slug** | Short identifier for your organisation. Used in your webhook URL: `https://{domain}/v1/webhooks/external-checkout/{partnerSlug}`. Set by Nuitée ops — not editable here. |\n| **Client ID**    | Identifies your account in signed payloads Nuitée sends to your checkout page. Appears after you generate credentials.                                                   |\n\nYou will use these values when implementing the integration. The Client ID has a copy button next to it.\n\n### What is `{domain}`?\n\nIn the URL patterns throughout this guide (for example, `https://{domain}/v1/webhooks/external-checkout/{partnerSlug}`), `{domain}` refers to the Nuitée White Label (WL) domain where the partner is configuring the checkout integration. This is the base domain assigned to your White Label.\n\n***\n\n## Section 2 — Credentials\n\n{{MEDIA:1}}\n\n\nYour integration uses a **shared secret** to sign and verify messages between your servers and Nuitée. This ensures that a handoff from Nuitée is genuine, and that your payment callback comes from a trusted source.\n\n### Generating credentials for the first time\n\nIf no credentials exist yet, the section shows a **Generate credentials** button.\n\n1. Click **Generate credentials**.\n2. A one-time credentials dialog appears.\n\n{{MEDIA:2}}\n\n\nThe dialog shows:\n\n| Field             | What to do                                                                                                                                                    |\n| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Client ID**     | Copy it. You will use it in your integration code to identify your account.                                                                                   |\n| **Shared secret** | **Copy and store it securely now.** This is the only time it is shown. Store it in an environment variable or secrets manager — never in source code or logs. |\n\n3. Click **I've saved it** once you have copied both values.\n\n> ⚠️ **Important:** If you close the dialog without saving the secret, you will need to use **Rotate secret** to generate a new one. There is no way to recover a lost secret.\n\n### After credentials are generated\n\n{{MEDIA:3}}\n\n\nOnce credentials exist, the section shows:\n\n* The **shared secret** masked as dots, with the last four characters visible as a hint.\n* A **Rotate secret** button.\n\nThe secret is not stored in plaintext — the masking is permanent, not cosmetic. If you need to view the actual value, rotate it to receive a new one.\n\n### Rotating the secret\n\nUse **Rotate secret** when:\n\n* You need to view a new secret value (e.g. you lost the original)\n* You suspect the secret has been compromised\n* You are doing a pre-launch credential rotation\n\nClicking **Rotate secret** immediately invalidates the current secret and shows the new one in the same one-time dialog. **Update your integration before rotating in production** — any requests signed with the old secret will be rejected the moment you save.\n\n***\n\n## Section 3 — Checkout Behavior\n\n{{MEDIA:4}}\n\n\nThis section controls how guests flow through the checkout. Changes here are saved separately with the **Save changes** button — they do not require regenerating credentials.\n\n### Integration mode\n\n{{MEDIA:5}}\n\n\nSelect the mode that matches your product:\n\n**Redirect-back**\n\n```text\nGuest → your checkout page → payment → Nuitée loading screen → Nuitée confirmation page + PDF\n```\n\n* Nuitée redirects the guest to your `gatewayUrl` with a signed payload\n* Your checkout handles payment and redirects back to Nuitée with status + signature\n* Nuitée verifies the callback, confirms the booking, shows the confirmation page, and sends the guest a confirmation email\n\nBest for: partners who want minimal integration effort. You only build the payment page.\n\n**Headless**\n\n```text\nGuest → your checkout page → payment → your loading/confirmation page\n ↕ (optional: poll Nuitée for status)\nNuitée: receives callback → confirms booking → sends confirmation email\n```\n\n* Your checkout handles payment and keeps the guest on your site\n* You optionally poll Nuitée for booking status to show your own confirmation screen\n* Nuitée sends the confirmation email to the guest automatically\n\nBest for: partners who want end-to-end control over the post-payment experience.\n\nWhen **Headless** is selected, two additional URL fields appear: **Partner OK URL** and **Partner fail URL** (see below).\n\n{{MEDIA:6}}\n\n\n### URL fields\n\n| Field                | Required      | Description                                                                                                                                          |\n| -------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Gateway URL**      | Always        | Your checkout page URL. Nuitée redirects the guest here with a signed payload when they click Pay. Example: `https://checkout.partner.example/start` |\n| **Refund URL**       | Optional      | Your server endpoint for refund requests. Nuitée calls this when a refund is initiated on a booking confirmed via External Checkout.                 |\n| **Partner OK URL**   | Headless only | Your success page. Nuitée redirects the guest here after the booking is confirmed. Example: `https://partner.example/booking/success`                |\n| **Partner fail URL** | Headless only | Your failure page. Nuitée redirects the guest here if the booking fails or expires. Example: `https://partner.example/booking/failure`               |\n\nAll URLs must use HTTPS.\n\n### Callback TTL (minutes)\n\nDefault: **30 minutes**.\n\nThis is the window Nuitée waits for your server to send a payment confirmation after the guest lands on your checkout page. If the window expires with no confirmation received, the booking is marked as expired and the guest receives an expiry notification.\n\nYou can lower this if your checkout enforces a shorter session timeout. Do not set it higher than 30 unless discussed with Nuitée.\n\n### Suppress confirmation email (Headless mode only)\n\n{{MEDIA:7}}\n\n\nWhen enabled, Nuitée does **not** send the guest a booking confirmation email. Use this only if you are sending your own confirmation email with the booking details.\n\nBy default this is off — Nuitée sends the confirmation email automatically, which most partners prefer.\n\n### Saving behavior settings\n\nClick **Save changes** at the bottom right of the Checkout behavior section. A success toast confirms the save.\n\nURL fields and the TTL are saved here. Credentials (Client ID and shared secret) are managed separately in Section 2.\n\n***\n\n## Section 4 — Testing and Go-Live\n\n### Sandbox mode\n\nWhen Nuitée enables sandbox mode on your project:\n\n* Hotel search returns real data\n* Prebook and booking calls use Nuitee Connect sandbox — **no real reservations are made, no charges occur**\n* Your HMAC signing, callback, and status polling work exactly as in production\n* Same URL, same credentials\n\nContact Nuitée to enable or disable sandbox mode.\n\n### Pre-launch checklist\n\n* ☐ Partner slug and Client ID visible in Connection details\n* ☐ Credentials generated — shared secret stored securely in your environment\n* ☐ Gateway URL saved and reachable from the internet (HTTPS)\n* ☐ If headless: Partner OK URL and Partner fail URL saved\n* ☐ End-to-end test completed in sandbox\n* ☐ Rotate the shared secret via the dashboard before go-live (best practice)\n* ☐ Confirm with Nuitée that sandbox mode is disabled\n\n***\n\n## Next Steps — Developer Integration\n\nThe dashboard setup assigns your credentials and URLs. The actual integration — verifying the signed handoff, building the checkout page, sending the server-to-server callback — is covered in the developer guide: <Anchor label=\"**External Checkout — Endpoint Reference**\" target=\"_blank\" href=\"https://docs.liteapi.travel/docs/external-checkout-endpoint-reference\">**External Checkout — Endpoint Reference**</Anchor>.\n\nThat guide covers:\n\n* Receiving and verifying the signed handoff payload\n* Fetching booking details from Nuitee Connect to display on your checkout page\n* Sending the confirmation callback with HMAC signing (Node.js and Python examples)\n* Post-payment flow for both modes\n* Status polling endpoint (headless)\n* Confirmation PDF proxy (headless, optional)\n* Testing checklist and signature test vector\n\n***\n\n## Quick Reference\n\n| Dashboard field | Used in integration as                                                                        |\n| --------------- | --------------------------------------------------------------------------------------------- |\n| Partner slug    | Header `X-Partner-Slug` on status/PDF requests; path segment in callback URL                  |\n| Client ID       | `clientId` field in the signed handoff payload you receive from Nuitée                        |\n| Shared secret   | HMAC key — verify inbound handoffs, sign outbound callbacks                                   |\n| Gateway URL     | Where Nuitée redirects the guest with the signed payload                                      |\n| Callback URL    | Built by Nuitée automatically: `https://{domain}/v1/webhooks/external-checkout/{partnerSlug}` |\n\n***\n\n## FAQ\n\n**Can I change the integration mode after go-live?** Yes, but you must update your implementation first. Switching from `redirect-back` to `headless` requires adding the Partner OK/fail URLs in the dashboard and building the headless post-payment flow before saving the change.\n\n**What if I lose the shared secret?** Use **Rotate secret** to generate a new one. Update your integration with the new secret immediately — the old one is invalidated at the moment of rotation.\n\n**Do I need a separate shared secret for staging and production?** Best practice: yes. Ask Nuitée to set up a separate staging project with its own credentials.\n\n**Can I suppress the Nuitée confirmation email in redirect-back mode?** No. The suppress option is only available in headless mode, where you are expected to own the full post-payment experience including communication with the guest.\n\n**How do I know when Nuitée has disabled sandbox mode?** Sandbox mode displays an orange bar at the top, indicating the project is in sandbox mode.\n\n***\n\n*For setup support or to request a sandbox project, contact the Nuitée team.*",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/d57a9d348a7fe32b1500e76f68b1b3a75a5ea05b5411e1941c5cf7e1074a6c8a-image.png",
+     "index": 1899,
+     "i": 0
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/e9dbda00eb9a00697764d4e17805fcd04e0f5b8be7a8ac19334065de16386cd5-image.png",
+     "index": 3304,
+     "i": 1
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/ec8ff0ab0aa783eec4cd829c5ebba47c528645bcd5348c3ecf5a640da80c2cc7-image.png",
+     "index": 3841,
+     "i": 2
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/4391356d06ddebe9375518ac2b3417269c676898c7a6d30198b08b78763d66a3-image.png",
+     "index": 4977,
+     "i": 3
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/bf3294728c5d1549f8778fb2fa17c5a7ce9c5ae7a3129ebfcf3ba3e93dede51f-image.png",
+     "index": 5921,
+     "i": 4
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/60233c5c99460cf48419718dc92baabe2be6070bea53da6995ed49e40d1cbbb7-image.png",
+     "index": 6232,
+     "i": 5
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/84946a148d5933513c8e41f80b8abfab481d6c7d2954ab170d5b95c750f0f3b8-image.png",
+     "index": 7515,
+     "i": 6
+    },
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/9f6d561b5fff594c32f98c7c934914f8e7390a89bb35e14762191e95b49375c4-image.png",
+     "index": 9321,
+     "i": 7
+    }
+   ],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 52
+  },
+  {
+   "url": "https://docs.nuitee.com/docs/external-checkout-endpoint-reference",
+   "slug": "docs__external-checkout-endpoint-reference",
+   "title": "External Checkout — Endpoint Reference",
+   "bytes": 14383,
+   "headings": [
+    {
+     "level": 1,
+     "text": "External Checkout — Endpoint Reference"
+    },
+    {
+     "level": 2,
+     "text": "HMAC Signing Algorithm (quick reference)"
+    },
+    {
+     "level": 2,
+     "text": "1. Gateway URL"
+    },
+    {
+     "level": 3,
+     "text": "What it is"
+    },
+    {
+     "level": 3,
+     "text": "How the request arrives"
+    },
+    {
+     "level": 3,
+     "text": "Payload fields"
+    },
+    {
+     "level": 3,
+     "text": "What okUrl and failUrl point to"
+    },
+    {
+     "level": 3,
+     "text": "Receiving and verifying the handoff"
+    },
+    {
+     "level": 3,
+     "text": "What you must do on this page"
+    },
+    {
+     "level": 3,
+     "text": "Session timeout"
+    },
+    {
+     "level": 2,
+     "text": "2. Refund URL"
+    },
+    {
+     "level": 3,
+     "text": "What it is"
+    },
+    {
+     "level": 3,
+     "text": "Request format"
+    },
+    {
+     "level": 3,
+     "text": "Payload fields"
+    },
+    {
+     "level": 3,
+     "text": "Example payload"
+    },
+    {
+     "level": 3,
+     "text": "Receiving and verifying the refund"
+    },
+    {
+     "level": 3,
+     "text": "Response codes Nuitée expects"
+    },
+    {
+     "level": 3,
+     "text": "What happens if the Refund URL is not set"
+    },
+    {
+     "level": 2,
+     "text": "Summary"
+    },
+    {
+     "level": 2,
+     "text": "Demo repository"
+    }
+   ],
+   "body": "# External Checkout — Endpoint Reference\n\nPartner engineering teams implementing the External Checkout integration\n\nThis document is the technical reference for the two endpoints you must build on your side:\n\n1. **Gateway URL** — your checkout page, where Nuitée sends the guest and the signed booking handoff\n2. **Refund URL** — your refund endpoint, where Nuitée POSTs a signed refund notification on cancellation\n\nFor the integration overview, flow diagrams, and HMAC signing algorithm, see the <Anchor label=\"**External Checkout — Dashboard Setup Guide**.\" target=\"_blank\" href=\"https://docs.liteapi.travel/docs/external-checkout-dashboard-setup-guide\">**External Checkout — Dashboard Setup Guide**.</Anchor>\n\n***\n\n## HMAC Signing Algorithm (quick reference)\n\nBoth endpoints receive signed payloads from Nuitée. Verify every request before processing it.\n\n```text\n1. Take all payload fields except `signature`\n2. Sort keys alphabetically (case-sensitive: uppercase before lowercase)\n3. Concatenate: key1=value1&key2=value2&...\n   (no URL-encoding)\n4. Compute:\n   HMAC-SHA256(\n     key = sharedSecret,\n     message = sortedString + sharedSecret\n   )\n5. Encode: lowercase hex\n```\n\nFull code examples (Node.js + Python) and a test vector are in the getting-started guide.\n\n***\n\n## 1. Gateway URL\n\n### What it is\n\nYour checkout page. Nuitée redirects the guest here when they click **Pay** on the Nuitée checkout screen.\n\nYou configure this URL in the dashboard under **Checkout behavior → Gateway URL**.\n\n### How the request arrives\n\nNuitée submits a **hidden HTML form via HTTP POST** directly from the guest's browser. Your page receives a standard `application/x-www-form-urlencoded` POST body.\n\n```http\nPOST {your gatewayUrl}\nContent-Type: application/x-www-form-urlencoded\n\nclientId=Nuitée-ts-a3f2&prebookId=abc-123&hotelId=lp24354&...&signature=3a9f...\n```\n\n> ℹ️ **Why form POST and not a redirect?** The payload is too large for a query string, and a POST keeps the signed data out of browser history and server logs.\n\n### Payload fields\n\nAll values are strings.\n\n| Field         | Example                      | Description                                                                                                       |\n| ------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |\n| `clientId`    | `\"Nuitée-ts-a3f2\"`           | Your account identifier — matches what the dashboard shows under **Connection details → Client ID**               |\n| `prebookId`   | `\"abc-123\"`                  | Nuitee Connect prebook reference. Use this to fetch room, rate, dates, and cancellation policy                    |\n| `hotelId`     | `\"lp24354\"`                  | Nuitee Connect hotel reference. Use this to fetch hotel name, photos, and address                                 |\n| `amount`      | `\"199.99\"`                   | Supplier rate Nuitée will invoice you — two decimal places. This is **not** necessarily what you charge the guest |\n| `currency`    | `\"USD\"`                      | ISO 4217 currency code                                                                                            |\n| `bookingType` | `\"hotel\"`                    | Always `\"hotel\"` for now                                                                                          |\n| `firstName`   | `\"Jane\"`                     | Guest first name                                                                                                  |\n| `lastName`    | `\"Doe\"`                      | Guest last name                                                                                                   |\n| `email`       | `\"jane@example.com\"`         | Guest email                                                                                                       |\n| `okUrl`       | `\"https://...\"`              | Where to redirect the guest after **successful** payment (see modes below)                                        |\n| `failUrl`     | `\"https://...\"`              | Where to redirect the guest after **failed or cancelled** payment                                                 |\n| `callbackUrl` | `\"https://...\"`              | Your server must POST the payment confirmation here (not a redirect — server-to-server)                           |\n| `timestamp`   | `\"2026-05-14T10:00:00.000Z\"` | ISO 8601 UTC — when this handoff was created                                                                      |\n| `signature`   | `\"3a9f...\"`                  | HMAC-SHA256 of all above fields                                                                                   |\n\n### What okUrl and failUrl point to\n\nThe destination depends on your integration mode:\n\n| Mode            | okUrl                                                                                                 | failUrl                 |\n| --------------- | ----------------------------------------------------------------------------------------------------- | ----------------------- |\n| `redirect-back` | Nuitée loading screen — Nuitée polls until the booking is confirmed, then shows the confirmation page | Nuitée error/retry page |\n| `headless`      | Your `partnerOkUrl` — the success page you configured in the dashboard                                | Your `partnerFailUrl`   |\n\nIn both modes, you must append `prebookId` and `status` as query parameters when redirecting:\n\n```text\n{okUrl}?prebookId=abc-123&status=success\n{failUrl}?prebookId=abc-123&status=failed\n```\n\n### Receiving and verifying the handoff\n\n\n```js\n// Express example\napp.post('/checkout/start', express.urlencoded({ extended: false }), (req, res) => {\n  const payload = req.body; // all fields as strings\n\n  // 1. Verify signature — reject immediately if invalid\n  if (!verifySignature(payload, process.env.Nuitée_SHARED_SECRET)) {\n    console.error('Invalid handoff signature', { prebookId: payload.prebookId });\n    return res.status(400).send('Bad request');\n  }\n\n  // 2. Reject stale handoffs (replay protection)\n  if (!isTimestampFresh(payload.timestamp)) {\n    console.error('Stale handoff timestamp', { timestamp: payload.timestamp });\n    return res.status(400).send('Bad request');\n  }\n\n  // 3. Store payload in session — you need callbackUrl, okUrl, failUrl later\n  req.session.checkout = payload;\n\n  // 4. Optionally fetch booking details to display to the guest\n  //    GET https://api.liteapi.travel/v3.0/hotels/prebooks/{prebookId}\n  //    GET https://api.liteapi.travel/v3.0/data/hotels?hotelIds={hotelId}\n\n  // 5. Render your checkout page\n  res.render('checkout', { booking: payload });\n});\n```\n\n### What you must do on this page\n\n1. **Verify the signature** before rendering anything\n2. **Check the timestamp** — reject if older than 5 minutes\n3. Display the booking details to the guest (use `prebookId` and `hotelId` to fetch from Nuitee Connect)\n4. Collect payment — apply discounts, loyalty points, promotions as you see fit\n5. After payment outcome, send the **server-to-server callback** to `callbackUrl` (see the getting-started guide, Step 4)\n6. Redirect the guest to `okUrl` or `failUrl` with the required query parameters\n\n### Session timeout\n\nThe prebook expires after **30 minutes** (configurable in the dashboard under **Callback TTL**). If the guest does not complete checkout within this window, the booking is automatically expired. Enforce a matching session timeout on your checkout page.\n\n***\n\n## 2. Refund URL\n\n### What it is\n\nYour server-to-server refund endpoint. When a guest cancels a confirmed booking on Nuitée, Nuitée calls Nuitee Connect to cancel the reservation and then POSTs a signed refund notification to this URL. Your backend should trigger the actual refund through your payment processor.\n\nYou configure this URL in the dashboard under **Checkout behavior → Refund URL**.\n\n> ⚠️ **Warning:** If the Refund URL is not configured, Nuitée logs a warning and the refund must be handled manually. Configure this URL before going live if your integration supports cancellable bookings.\n\n### Request format\n\n```http\nPOST {your refundUrl}\nContent-Type: application/json\n```\n\n### Payload fields\n\nAll values are strings.\n\n| Field           | Example                      | Description                                                                                                                      |\n| --------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |\n| `refundTxID`    | `\"refund-your-tx-ref-4a2b\"`  | Nuitée-generated refund identifier. **Your endpoint must be idempotent on this value** — Nuitée may retry once on a 5xx response |\n| `transactionId` | `\"your-internal-tx-ref\"`     | The transaction ID your system sent in the original payment callback                                                             |\n| `amount`        | `\"199.99\"`                   | Refund amount from Nuitee Connect — two decimal places                                                                           |\n| `currency`      | `\"USD\"`                      | ISO 4217 currency code                                                                                                           |\n| `reason`        | `\"guest_cancellation\"`       | Always `\"guest_cancellation\"` at this time                                                                                       |\n| `timestamp`     | `\"2026-05-14T10:30:00.000Z\"` | ISO 8601 UTC — when Nuitée triggered the refund                                                                                  |\n| `bookingId`     | `\"litebooking-xyz\"`          | Nuitee Connect booking reference (included when available)                                                                       |\n| `prebookId`     | `\"abc-123\"`                  | Nuitee Connect prebook reference (included when available)                                                                       |\n| `signature`     | `\"c4e8...\"`                  | HMAC-SHA256 of all above fields                                                                                                  |\n\nUse `transactionId` to look up the original payment in your system. Use `refundTxID` as your idempotency key.\n\n### Example payload\n\n```\n{\n  \"refundTxID\": \"refund-your-tx-ref-4a2b\",\n  \"transactionId\": \"your-internal-tx-ref\",\n  \"amount\": \"199.99\",\n  \"currency\": \"USD\",\n  \"reason\": \"guest_cancellation\",\n  \"timestamp\": \"2026-05-14T10:30:00.000Z\",\n  \"bookingId\": \"litebooking-xyz\",\n  \"prebookId\": \"abc-123\",\n  \"signature\": \"c4e8...\"\n}\n```\n\n### Receiving and verifying the refund\n\n```js\n// Express example\napp.post('/refunds', express.json(), async (req, res) => {\n  const payload = req.body;\n\n  // 1. Verify signature\n  if (!verifySignature(payload, process.env.Nuitée_SHARED_SECRET)) {\n    console.error('Invalid refund signature', { refundTxID: payload.refundTxID });\n    return res.status(401).send('Unauthorized');\n  }\n\n  // 2. Reject stale timestamps\n  if (!isTimestampFresh(payload.timestamp)) {\n    return res.status(401).send('Unauthorized');\n  }\n\n  // 3. Idempotency check — do nothing if already processed\n  const alreadyProcessed = await db.refunds.findOne({\n    refundTxID: payload.refundTxID\n  });\n\n  if (alreadyProcessed) {\n    return res.status(200).json({ ok: true }); // safe to acknowledge again\n  }\n\n  // 4. Trigger refund via your payment processor\n  //    Use payload.transactionId to find the original payment\n  await paymentProcessor.refund({\n    transactionId: payload.transactionId,\n    amount: parseFloat(payload.amount),\n    currency: payload.currency,\n  });\n\n  // 5. Record the refund\n  await db.refunds.create({\n    refundTxID: payload.refundTxID,\n    ...payload\n  });\n\n  return res.status(200).json({ ok: true });\n});\n```\n\n### Response codes Nuitée expects\n\n| HTTP  | Meaning                                                                         |\n| ----- | ------------------------------------------------------------------------------- |\n| `2xx` | Refund notification accepted                                                    |\n| `5xx` | Nuitée retries once after 500ms                                                 |\n| `4xx` | Nuitée does not retry — logs the error and captures to Sentry for manual review |\n\n> ⚠️ **Idempotency is required.** Nuitée retries once on a `5xx`. Your endpoint must check `refundTxID` before processing and return `2xx` on a duplicate without re-processing the refund.\n\n### What happens if the Refund URL is not set\n\nNuitée logs a warning and sends a Sentry alert flagged for manual handling. The Nuitee Connect cancellation still completes — only the refund notification to your system is skipped. You will need to identify the cancellation from your Nuitée booking records and trigger the refund manually.\n\n***\n\n## Summary\n\n| Endpoint    | Direction                                         | Triggered by                    | Auth                        |\n| ----------- | ------------------------------------------------- | ------------------------------- | --------------------------- |\n| Gateway URL | Nuitée → your server (browser form POST)          | Guest clicks Pay                | HMAC signature in form body |\n| Refund URL  | Nuitée → your server (server-to-server JSON POST) | Guest cancels confirmed booking | HMAC signature in JSON body |\n\nBoth use the same `sharedSecret` and the same signing algorithm.\n\n***\n\n## Demo repository\n\nYou can find a working example of this integration in a demo repository ([GitHub - nuitee-white-label/wl-external-checkout-demo: Reference implementation of a partner-side checkout server for the Nuitee External Checkout payment provider. Handles handoff verification, payment processing, signed callbacks, and refund webhooks.](https://github.com/nuitee-white-label/wl-external-checkout-demo)) and see its behaviour at this URL <Anchor label=\"External Checkout Demo - Incredible hotel deals\" target=\"_blank\" href=\"https://ext-checkt-demo-agency.nuitee.link\">External Checkout Demo - Incredible hotel deals</Anchor>\n\n***\n\n*For integration support, contact the Nuitée engineering team.*",
+   "media": [],
+   "group": "Guides: Pre-built Booking Site",
+   "order": 53
+  }
+ ]
+}

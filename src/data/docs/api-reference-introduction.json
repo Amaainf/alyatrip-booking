@@ -1,0 +1,186 @@
+{
+ "id": "api-reference-introduction",
+ "label": "API Reference: INTRODUCTION",
+ "pages": [
+  {
+   "url": "https://docs.nuitee.com/reference/overview",
+   "slug": "reference__overview",
+   "title": "Overview",
+   "bytes": 7562,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Overview"
+    },
+    {
+     "level": 1,
+     "text": "Book hotels and flights with a few calls"
+    },
+    {
+     "level": 1,
+     "text": "From first call to live bookings"
+    },
+    {
+     "level": 2,
+     "text": "What you get"
+    }
+   ],
+   "body": "# Overview\n\nGo from zero to live hotel and flight search and booking in hours. REST API, production-like sandbox, and clear docs — search, prebook, book. Experiences coming soon.\n\n# Book hotels and flights with a few calls\n\nYou can complete a sandbox booking in under an hour: search, prebook, book. Drop hotels and flights into your app, agent, or chatbot — no supplier contracts required to start. Experiences are coming soon.\n\n* Ship travel in a weekend\n* MCP-ready for agents\n* Sandbox mirrors production\n\n***\n\n\n{{BLOCK:0}}\n\n\n{{BLOCK:1}}\n\n\nNuitee Connect gives you live hotel and flight availability, rates, and booking over a REST API. Use the sandbox API key to build and verify before you go live. Experiences are on the roadmap.\n\n\n{{BLOCK:2}}\n\n\n# From first call to live bookings\n\nWire search → prebook → book for hotels and flights. The same pattern works for apps, agents, and no-code booking sites. Experiences will follow the same shape when they ship.\n\n***\n\n## What you get\n\n\n{{BLOCK:3}}",
+   "media": [],
+   "group": "API Reference: INTRODUCTION",
+   "order": 84
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/authentication",
+   "slug": "reference__authentication",
+   "title": "Simple Authentication",
+   "bytes": 2994,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Simple Authentication"
+    }
+   ],
+   "body": "# Simple Authentication\n\nAll requests to Nuitee Connect must be authenticated using an API key. You can find your API key in the Nuitee Connect dashboard. An account provides analytics and management for all bookings through the attached API keys.\n\nTo authenticate against Nuitee Connect's REST APIs, include the `X-API-Key` header in your HTTP requests, setting its value to your personal API key.\n\nThis API key grants access to the API and must be kept confidential to prevent unauthorized use. Ensure you securely store the API key and avoid exposing it in public or client-side code repositories. This header ensures that your requests are authenticated and authorized to interact with Nuitee Connect's services.\n\n```\ncurl -X GET \"https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome\" -H \"X-API-Key: YOUR_API_KEY\"\n```\n```python\nimport requests\n\napi_key = 'YOUR_API_KEY'\nurl = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome'\nheaders = {\n    'X-API-Key': api_key\n}\n\nresponse = requests.get(url, headers=headers)\ndata = response.json()\nprint(data)\n```\n```\npackage main\n\nimport (\n\t\"fmt\"\n\t\"io/ioutil\"\n\t\"net/http\"\n)\n\nfunc main() {\n\tapiKey := \"YOUR_API_KEY\"\n\turl := \"https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome\"\n\n\tclient := &http.Client{}\n\treq, err := http.NewRequest(\"GET\", url, nil)\n\tif err != nil {\n\t\tfmt.Println(err)\n\t\treturn\n\t}\n\treq.Header.Add(\"X-API-Key\", apiKey)\n\n\tresp, err := client.Do(req)\n\tif err != nil {\n\t\tfmt.Println(err)\n\t\treturn\n\t}\n\tdefer resp.Body.Close()\n\n\tbody, err := ioutil.ReadAll(resp.Body)\n\tif err != nil {\n\t\tfmt.Println(err)\n\t\treturn\n\t}\n\n\tfmt.Println(string(body))\n}\n```\n```\n<?php\n$apiKey = 'YOUR_API_KEY';\n$url = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome';\n\n$options = [\n    'http' => [\n        'header' => \"X-API-Key: $apiKey\\r\\n\"\n    ]\n];\n\n$context = stream_context_create($options);\n$response = file_get_contents($url, false, $context);\n$data = json_decode($response, true);\n\nprint_r($data);\n?>\n```\n```node\nconst https = require('https');\n\nconst apiKey = 'YOUR_API_KEY';\nconst url = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome';\n\nconst options = {\n    headers: {\n        'X-API-Key': apiKey\n    }\n};\n\nhttps.get(url, options, (res) => {\n    let data = '';\n\n    res.on('data', (chunk) => {\n        data += chunk;\n    });\n\n    res.on('end', () => {\n        console.log(JSON.parse(data));\n    });\n\n}).on('error', (e) => {\n    console.error(e);\n});\n```\n\n**Example Request using a sandbox API Key:**\n\n```\ncurl -X GET \"https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome\" -H \"X-API-Key: sand_123456-abc-def\"\n```\n\n**Security Best Practices:**\n\n* Keep your API key secure. Do not expose it in client-side code.\n* Rotate your API keys regularly.\n* Use environment variables to manage your API keys.",
+   "media": [],
+   "group": "API Reference: INTRODUCTION",
+   "order": 85
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/secure-authorization",
+   "slug": "reference__secure-authorization",
+   "title": "HMAC Authentication",
+   "bytes": 2223,
+   "headings": [
+    {
+     "level": 1,
+     "text": "HMAC Authentication"
+    },
+    {
+     "level": 2,
+     "text": "Why Use Secure Authentication?"
+    },
+    {
+     "level": 2,
+     "text": "How It Works"
+    },
+    {
+     "level": 3,
+     "text": "Steps:"
+    },
+    {
+     "level": 2,
+     "text": "Example Implementation (JavaScript/Node.js)"
+    },
+    {
+     "level": 2,
+     "text": "Example HTTP Request"
+    }
+   ],
+   "body": "# HMAC Authentication\n\nNuitee Connect also provides a secure method for authenticating requests without directly transmitting your private API key. Instead, you can sign your request using HMAC SHA-512 and include the signature along with a public key in the request headers. This ensures better security by preventing your private key from being exposed in transit.\n\n## Why Use Secure Authentication?\n\nWhen using API keys directly, they can be intercepted in transit, stored insecurely, or inadvertently exposed in logs. Instead, using a signed request ensures:\n\n* **Enhanced Security**: Your private API key never leaves your system.\n* **Replay Attack Prevention**: Each request includes a timestamp to prevent reuse of old signatures.\n* **Integrity Assurance**: The server verifies that the request has not been tampered with.\n\n## How It Works\n\nInstead of sending your private API key, you generate a unique signature using your API key, a shared secret, and a timestamp. The server then verifies the signature to authenticate the request.\n\n### Steps:\n\n1. Generate a UNIX timestamp.\n2. Create a signature using HMAC SHA-512, combining your API key, shared secret, and timestamp.\n3. Include the public key, signature, and timestamp in the request headers.\n4. The server validates the signature and processes the request.\n\n## Example Implementation (JavaScript/Node.js)\n\n```\nconst crypto = require(\"crypto\");\n\nconst privateApiKey = \"prod_123\";\nconst publicApiKey = \"prod_public_456\";\n\nconst timestamp = Math.floor(Date.now() / 1000);\nconst signature = crypto.SHA512(`${privateApiKey}${publicApiKey}${timestamp}`).toString(crypto.enc.Hex);\n\nconst authHeaderValue = `PublicKey=${publicKey},Signature=${signature},Timestamp=${timestamp}`;\n\nconst headers = {\n  \"Content-Type\": \"application/json\",\n  Accept: \"application/json\",\n  Authorization: authHeaderValue\n};\n\nconsole.log(headers);\n```\n\n## Example HTTP Request\n\n```http\nGET /v1/data/hotels HTTP/1.1\nHost: api.liteapi.com\nContent-Type: application/json\nAccept: application/json\nAuthorization: PublicKey=123,Signature=abcdef123456789,Timestamp=1610000000\n```",
+   "media": [],
+   "group": "API Reference: INTRODUCTION",
+   "order": 86
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/getting-started-1",
+   "slug": "reference__getting-started-1",
+   "title": "Getting Started With Nuitee Connect",
+   "bytes": 5139,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Getting Started With Nuitee Connect"
+    }
+   ],
+   "body": "# Getting Started With Nuitee Connect\n\nLearn how to quickly get up and running with Nuitee Connect. Follow these steps to start making API calls in minutes.\n\n\n{{BLOCK:0}}\n\n\n**Step 1: Sign up**\n\n* [Create an account](https://dashboard.liteapi.travel/register/)  on the Nuitee Connect platform.\n* [Obtain your API key](https://dashboard.liteapi.travel/developer/)  from the dashboard.\n\n**Step 2: Authentication**\n\n* Use [your API key](https://dashboard.liteapi.travel/developer/)  to authenticate your requests. See the [Authentication](authentication) section for more details.\n\n**Step 3: Making your first API call**\n\n* Example code to fetch hotels by city:\n\n  ```\n  const apiKey = 'YOUR_API_KEY';\n\n  fetch('https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome', {\n      headers: {\n          'X-API-Key': apiKey\n      }\n  })\n  .then(response => response.json())\n  .then(data => console.log(data));\n  ```\n  ```python\n  import requests\n\n  api_key = 'YOUR_API_KEY'\n  url = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome'\n  headers = {\n      'X-API-Key': api_key\n  }\n\n  response = requests.get(url, headers=headers)\n  data = response.json()\n  print(data)\n  ```\n  ```\n  package main\n\n  import (\n  \t\"fmt\"\n  \t\"io/ioutil\"\n  \t\"net/http\"\n  )\n\n  func main() {\n  \tapiKey := \"YOUR_API_KEY\"\n  \turl := \"https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome\"\n\n  \tclient := &http.Client{}\n  \treq, err := http.NewRequest(\"GET\", url, nil)\n  \tif err != nil {\n  \t\tfmt.Println(err)\n  \t\treturn\n  \t}\n  \treq.Header.Add(\"X-API-Key\", apiKey)\n\n  \tresp, err := client.Do(req)\n  \tif err != nil {\n  \t\tfmt.Println(err)\n  \t\treturn\n  \t}\n  \tdefer resp.Body.Close()\n\n  \tbody, err := ioutil.ReadAll(resp.Body)\n  \tif err != nil {\n  \t\tfmt.Println(err)\n  \t\treturn\n  \t}\n\n  \tfmt.Println(string(body))\n  }\n\n  ```\n  ```\n  <?php\n  $apiKey = 'YOUR_API_KEY';\n  $url = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome';\n\n  $options = [\n      'http' => [\n          'header' => \"X-API-Key: $apiKey\\r\\n\"\n      ]\n  ];\n\n  $context = stream_context_create($options);\n  $response = file_get_contents($url, false, $context);\n  $data = json_decode($response, true);\n\n  print_r($data);\n  ?>\n  ```\n  ```node\n  const https = require('https');\n\n  const apiKey = 'YOUR_API_KEY';\n  const url = 'https://api.liteapi.travel/v3.0/data/hotels?countryCode=IT&cityName=Rome';\n\n  const options = {\n      headers: {\n          'X-API-Key': apiKey\n      }\n  };\n\n  https.get(url, options, (res) => {\n      let data = '';\n\n      res.on('data', (chunk) => {\n          data += chunk;\n      });\n\n      res.on('end', () => {\n          console.log(JSON.parse(data));\n      });\n\n  }).on('error', (e) => {\n      console.error(e);\n  });\n  ```\n\n**Step 4: Explore the API**\n\n* Browse the API Reference and [Booking workflow](https://docs.liteapi.travel/v3.0.0/reference/workflow)  to see all available endpoints and their functionalities.\n\n{{MEDIA:0}}\n\n\n**Helpful Resources:**\n\n[Postman Collection](https://gist.githubusercontent.com/squallstar/7fb38972203726187774798f5ded87a3/raw/865c95757bbe9ca02e34ae31109cf97e43a4775b/LiteAPI-postman.json)\n\n[Node.js Cookbook](https://docs.liteapi.travel/docs/nodejs-cookbook)",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/6fa8f5f605e727c0d8a571ab654a3d2ba1bd70ea05d7a61cb1803b609cf66b77-image.png",
+     "index": 2961,
+     "i": 0
+    }
+   ],
+   "group": "API Reference: INTRODUCTION",
+   "order": 87
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/api-pricing-usage-costs",
+   "slug": "reference__api-pricing-usage-costs",
+   "title": "API Pricing & Usage Costs",
+   "bytes": 7640,
+   "headings": [
+    {
+     "level": 1,
+     "text": "API Pricing & Usage Costs"
+    },
+    {
+     "level": 2,
+     "text": "Nuitee Connect is an open API and free to use\\*"
+    },
+    {
+     "level": 2,
+     "text": "Billing Cycle"
+    },
+    {
+     "level": 2,
+     "text": "API Request Pricing"
+    },
+    {
+     "level": 3,
+     "text": "Price index Endpoints"
+    },
+    {
+     "level": 3,
+     "text": "Place Endpoints"
+    },
+    {
+     "level": 3,
+     "text": "Other API Endpoints"
+    },
+    {
+     "level": 4,
+     "text": "Reasonable Use Policy"
+    },
+    {
+     "level": 2,
+     "text": "Dashboard & Platform Add-Ons"
+    },
+    {
+     "level": 3,
+     "text": "Dashboard Seats"
+    },
+    {
+     "level": 3,
+     "text": "Optional Feature Add-Ons"
+    },
+    {
+     "level": 2,
+     "text": "Usage & Cost Visibility"
+    },
+    {
+     "level": 3,
+     "text": "API Consumption"
+    },
+    {
+     "level": 3,
+     "text": "Billing & Services"
+    },
+    {
+     "level": 2,
+     "text": "Pricing Changes & Custom Agreements"
+    },
+    {
+     "level": 2,
+     "text": "Questions"
+    }
+   ],
+   "body": "# API Pricing & Usage Costs\n\nNuitee Connect follows a transparent, usage-based pricing model with **monthly billing cycles**.   This page describes API request costs per endpoint category, as well as additional billable features available through the Nuitee Connect Dashboard.  Unless otherwise specified in a commercial agreement, the pricing below applies to standard Nuitee Connect usage.\n\n## Nuitee Connect is an open API and free to use\\*\n\n\\**The core booking workflow (Rates → Prebook → Book) is free to use when done in accordance with the Terms of Service (ToS) and within a **5000:1** search-to-book ratio. Excess hotel search usage beyond that ratio may be billed.*\n\nIn fact, most of our endpoints are free to use. Below, we call out specifically which premium services and endpoints have a cost, but none of them are needed to create and manage bookings. They are extra features to make life easier or offload computationally intense tasks for you, but are not required.\n\n## Billing Cycle\n\n* **Billing is calculated on a monthly basis**\n* Usage and add-ons are aggregated per calendar month\n* Charges are based on actual consumption during the billing period\n\nCustomers can monitor usage and estimated charges in real time via the Nuitee Connect Dashboard.\n\n***\n\n## API Request Pricing\n\nAPI requests are billed based on the type of endpoint accessed.\n\n\n{{BLOCK:0}}\n\n\n***\n\n### Price index Endpoints\n\nEndpoints that return **pricing indexes (per [city](https://docs.liteapi.travel/reference/getpriceindexcity) or per [hotel](https://docs.liteapi.travel/reference/getpriceindexhotels))** are billed as follows:\n\n* **$0.05 per request**\n\nTypical use cases include:\n\n* Rate searches for a year in advance in one request\n* Average cost per night for a group of 50 hotel IDs or a city\n\n***\n\n### Place Endpoints\n\nEndpoints related to **geographical and location data** are billed as follows:\n\n* **$0.01 per request**\n\nThese [endpoints](https://docs.liteapi.travel/reference/get_data-places) include:\n\n* Place search\n* Location lookup and destination metadata\n\n***\n\n### Other API Endpoints\n\nAll other Nuitee Connect endpoints are available **at no additional cost**, provided usage complies with Nuitee Connect’s Terms of Service.\n\nThis includes, but is not limited to:\n\n* Booking and prebooking flows\n* Hotel content endpoints\n* Ancillary and metadata endpoints\n\n#### Reasonable Use Policy\n\nFree usage of non-priced hotel endpoints is subject to a **5000:1** search-to-book ratio and fair usage expectations. Flight search has its own surcharge threshold (see Flight fees above).\n\nNuitee Connect reserves the right to review usage patterns and apply limits or pricing adjustments in cases of abusive or non-standard usage.\n\n***\n\n## Dashboard & Platform Add-Ons\n\nIn addition to API usage, certain dashboard features are billed as optional add-ons.\n\n***\n\n### Dashboard Seats\n\nNuitee Connect includes a default number of dashboard users. Additional seats are billed monthly as follows:\n\n* **Admin seats:** $4.99 per seat / month\n* **Agent seats:** $1.99 per seat / month\n\nSeat pricing applies only to seats exceeding the included allowance.\n\n***\n\n### Optional Feature Add-Ons\n\nThe following optional features are billed **per month** when enabled:\n\n* **AI Insights:** $4.99 / month\n* **Advanced Logs:** $4.99 / month\n* **Reports & Analytics:** $4.99 / month\n\nThese features provide enhanced visibility, insights, and operational reporting.\n\n***\n\n## Usage & Cost Visibility\n\nNuitee Connect provides full transparency into API usage and billing through the dashboard.\n\n### API Consumption\n\nCustomers can view:\n\n* API request volume by endpoint category\n* Estimated API charges for the current billing period\n* Historical usage and trends\n\nAPI consumption dashboard:\n<https://dashboard.liteapi.travel/api-consumption/>\n\n***\n\n### Billing & Services\n\nCustomers can manage and review:\n\n* Active billing services and add-ons\n* Monthly charges\n* Invoices and billing details\n\nBilling services dashboard:\n<https://dashboard.liteapi.travel/billing-services/>\n\n***\n\n## Pricing Changes & Custom Agreements\n\n* Pricing is subject to change; customers will be notified of material updates\n* Custom commercial agreements may override standard pricing\n* Higher rate limits or custom usage models may be available upon request\n\n***\n\n## Questions\n\nFor billing, usage reviews, or pricing questions, customers can contact our team through the usual support or account channels.",
+   "media": [],
+   "group": "API Reference: INTRODUCTION",
+   "order": 88
+  }
+ ]
+}

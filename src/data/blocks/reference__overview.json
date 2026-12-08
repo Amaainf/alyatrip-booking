@@ -1,0 +1,30 @@
+[
+ {
+  "index": 0,
+  "html": "<div class=\"nc-ov-flow\" aria-label=\"Booking workflow\">\n  <div class=\"nc-ov-step\"><span class=\"nc-ov-num\">1</span><span class=\"nc-ov-label\">Search</span></div>\n  <span class=\"nc-ov-arrow\" aria-hidden=\"true\">→</span>\n  <div class=\"nc-ov-step\"><span class=\"nc-ov-num\">2</span><span class=\"nc-ov-label\">Prebook</span></div>\n  <span class=\"nc-ov-arrow\" aria-hidden=\"true\">→</span>\n  <div class=\"nc-ov-step\"><span class=\"nc-ov-num\">3</span><span class=\"nc-ov-label\">Book</span></div>\n</div>",
+  "video": null,
+  "image": null,
+  "hasSvg": false
+ },
+ {
+  "index": 1,
+  "html": "<video\n  src=\"https://liteapi.travel/video.mp4\"\n  autoplay\n  muted\n  loop\n  playsinline\n  width=\"100%\"\n       playsinline\n       width=\"100%\"\n      style=\"border:1px solid #AAA\">\n</video>",
+  "video": "https://liteapi.travel/video.mp4",
+  "image": null,
+  "hasSvg": false
+ },
+ {
+  "index": 2,
+  "html": "<div class=\"nc-ov-hero\" role=\"img\" aria-label=\"API key unlocks hotel and flight search and booking\">\n  <svg viewBox=\"0 0 360 180\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"24\" y=\"36\" width=\"120\" height=\"108\" rx=\"16\" fill=\"#E7E0FF\"/>\n    <rect x=\"40\" y=\"56\" width=\"88\" height=\"10\" rx=\"5\" fill=\"#505AAC\"/>\n    <rect x=\"40\" y=\"76\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"/>\n    <rect x=\"40\" y=\"96\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"/>\n    <circle cx=\"64\" cy=\"128\" r=\"14\" fill=\"#1C0847\"/>\n    <path d=\"M58 128h12M64 122v12\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <path class=\"nc-ov-dash\" d=\"M152 90h56\" stroke=\"#806CFA\" stroke-width=\"3\"/>\n    <rect x=\"216\" y=\"28\" width=\"120\" height=\"124\" rx=\"16\" fill=\"#1C0847\"/>\n    <rect x=\"232\" y=\"48\" width=\"88\" height=\"48\" rx=\"8\" fill=\"#505AAC\"/>\n    <rect x=\"240\" y=\"56\" width=\"28\" height=\"20\" rx=\"4\" fill=\"#E7E0FF\"/>\n    <rect x=\"274\" y=\"56\" width=\"28\" height=\"20\" rx=\"4\" fill=\"#B8A5E8\"/>\n    <rect x=\"232\" y=\"108\" width=\"88\" height=\"10\" rx=\"5\" fill=\"#806CFA\"/>\n    <rect x=\"232\" y=\"126\" width=\"56\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"/>\n  </svg>\n</div>",
+  "video": null,
+  "image": null,
+  "hasSvg": true
+ },
+ {
+  "index": 3,
+  "html": "<div class=\"nc-ov-tiles\">\n  <div class=\"nc-ov-tile\">\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect width=\"28\" height=\"28\" rx=\"8\" fill=\"#1C0847\"/><path d=\"M7 18V10h4l3 4 3-4h4v8h-3v-5l-3 4-3-4v5H7z\" fill=\"#E7E0FF\"/></svg>\n    <h3>Hotels</h3>\n    <p>Content, live rates, and booking for millions of properties worldwide.</p>\n  </div>\n  <div class=\"nc-ov-tile\">\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect width=\"28\" height=\"28\" rx=\"8\" fill=\"#505AAC\"/><path d=\"M6 16h16M8 16l3-5h6l3 5M11 16v3M17 16v3M13 9l1-2 1 2\" stroke=\"#fff\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>\n    <h3>Flights</h3>\n    <p>Search, verify, prebook, and book across GDS, NDC, and LCC inventory.</p>\n  </div>\n  <div class=\"nc-ov-tile\">\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect width=\"28\" height=\"28\" rx=\"8\" fill=\"#806CFA\"/><circle cx=\"14\" cy=\"12\" r=\"4\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M8 22c1.5-3 3.5-4.5 6-4.5S18.5 19 20 22\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n    <h3>Experiences <span style=\"font-size:11px;font-weight:600;color:#806CFA;margin-left:4px;\">upcoming</span></h3>\n    <p>Tours and activities on the same API — coming soon to your account.</p>\n  </div>\n  <div class=\"nc-ov-tile\">\n    <svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect width=\"28\" height=\"28\" rx=\"8\" fill=\"#1C0847\"/><rect x=\"6\" y=\"10\" width=\"16\" height=\"10\" rx=\"2\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M9 10V8a5 5 0 0110 0v2\" stroke=\"#fff\" stroke-width=\"2\"/></svg>\n    <h3>Payments</h3>\n    <p>Built-in payment paths so you confirm bookings without custom orchestration.</p>\n  </div>\n</div>",
+  "video": null,
+  "image": null,
+  "hasSvg": true
+ }
+]

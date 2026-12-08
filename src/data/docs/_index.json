@@ -1,0 +1,198 @@
+[
+ {
+  "id": "guides-introduction",
+  "label": "Guides: INTRODUCTION",
+  "file": "guides-introduction.json",
+  "count": 2,
+  "firstSlug": "docs__docs"
+ },
+ {
+  "id": "guides-build-with-nuitee-connect",
+  "label": "Guides: Build with Nuitee Connect",
+  "file": "guides-build-with-nuitee-connect.json",
+  "count": 35,
+  "firstSlug": "docs__booking-a-room"
+ },
+ {
+  "id": "guides-building-with-ai",
+  "label": "Guides: Building with AI",
+  "file": "guides-building-with-ai.json",
+  "count": 3,
+  "firstSlug": "docs__coding-agent-skill"
+ },
+ {
+  "id": "guides-pre-built-booking-site",
+  "label": "Guides: Pre-built Booking Site",
+  "file": "guides-pre-built-booking-site.json",
+  "count": 14,
+  "firstSlug": "docs__whitelabel-booking-site"
+ },
+ {
+  "id": "guides-guides",
+  "label": "Guides: Guides",
+  "file": "guides-guides.json",
+  "count": 4,
+  "firstSlug": "docs__vouchers-api-guide"
+ },
+ {
+  "id": "guides-integrations",
+  "label": "Guides: integrations",
+  "file": "guides-integrations.json",
+  "count": 5,
+  "firstSlug": "docs__overview-graphql"
+ },
+ {
+  "id": "guides-cookbooks",
+  "label": "Guides: Cookbooks",
+  "file": "guides-cookbooks.json",
+  "count": 1,
+  "firstSlug": "docs__nodejs-cookbook"
+ },
+ {
+  "id": "guides-no-code-widgets",
+  "label": "Guides: NO-CODE WIDGETS",
+  "file": "guides-no-code-widgets.json",
+  "count": 3,
+  "firstSlug": "docs__integrate-a-hotels-list-widget"
+ },
+ {
+  "id": "guides-advanced-use",
+  "label": "Guides: ADVANCED USE",
+  "file": "guides-advanced-use.json",
+  "count": 4,
+  "firstSlug": "docs__stream-hotel-rates"
+ },
+ {
+  "id": "guides-security-privacy-compliance",
+  "label": "Guides: Security, Privacy & Compliance",
+  "file": "guides-security-privacy-compliance.json",
+  "count": 13,
+  "firstSlug": "docs__security-privacy-compliance-overview"
+ },
+ {
+  "id": "api-reference-introduction",
+  "label": "API Reference: INTRODUCTION",
+  "file": "api-reference-introduction.json",
+  "count": 5,
+  "firstSlug": "reference__overview"
+ },
+ {
+  "id": "api-reference-discover",
+  "label": "API Reference: DISCOVER",
+  "file": "api-reference-discover.json",
+  "count": 5,
+  "firstSlug": "reference__workflow"
+ },
+ {
+  "id": "api-reference-building-with-ai",
+  "label": "API Reference: Building with AI",
+  "file": "api-reference-building-with-ai.json",
+  "count": 5,
+  "firstSlug": "reference__mcp-for-ai-agents"
+ },
+ {
+  "id": "api-reference-api-search",
+  "label": "API Reference: API: Search",
+  "file": "api-reference-api-search.json",
+  "count": 3,
+  "firstSlug": "reference__post_hotels-rates"
+ },
+ {
+  "id": "api-reference-api-booking",
+  "label": "API Reference: API: Booking",
+  "file": "api-reference-api-booking.json",
+  "count": 10,
+  "firstSlug": "reference__post_rates-prebook"
+ },
+ {
+  "id": "api-reference-api-hotel-data",
+  "label": "API Reference: API: Hotel data",
+  "file": "api-reference-api-hotel-data.json",
+  "count": 21,
+  "firstSlug": "reference__get_data-hotels"
+ },
+ {
+  "id": "api-reference-api-vouchers",
+  "label": "API Reference: API: Vouchers",
+  "file": "api-reference-api-vouchers.json",
+  "count": 7,
+  "firstSlug": "reference__post_vouchers"
+ },
+ {
+  "id": "api-reference-api-price-index",
+  "label": "API Reference: API: Price Index",
+  "file": "api-reference-api-price-index.json",
+  "count": 3,
+  "firstSlug": "reference__getpriceindexcity"
+ },
+ {
+  "id": "api-reference-api-analytics",
+  "label": "API Reference: API: Analytics",
+  "file": "api-reference-api-analytics.json",
+  "count": 9,
+  "firstSlug": "reference__post_analytics-weekly"
+ },
+ {
+  "id": "api-reference-api-loyalty",
+  "label": "API Reference: API: Loyalty",
+  "file": "api-reference-api-loyalty.json",
+  "count": 8,
+  "firstSlug": "reference__get_guests"
+ },
+ {
+  "id": "api-reference-api-supply-customization",
+  "label": "API Reference: API: Supply Customization",
+  "file": "api-reference-api-supply-customization.json",
+  "count": 2,
+  "firstSlug": "reference__get_supply-customization"
+ },
+ {
+  "id": "api-reference-api-flights",
+  "label": "API Reference: API: Flights",
+  "file": "api-reference-api-flights.json",
+  "count": 24,
+  "firstSlug": "reference__get_data-flights-airlines-iatas-iatacode"
+ },
+ {
+  "id": "api-reference-api-experiences",
+  "label": "API Reference: API: Experiences",
+  "file": "api-reference-api-experiences.json",
+  "count": 10,
+  "firstSlug": "reference__searchexperiencetours"
+ },
+ {
+  "id": "api-reference-api-mapping",
+  "label": "API Reference: API: Mapping",
+  "file": "api-reference-api-mapping.json",
+  "count": 14,
+  "firstSlug": "reference__get_hotels-match-partners-1"
+ },
+ {
+  "id": "api-reference-api-esimply",
+  "label": "API Reference: API: eSIMply",
+  "file": "api-reference-api-esimply.json",
+  "count": 12,
+  "firstSlug": "reference__getesimplydestinations"
+ },
+ {
+  "id": "api-reference-resources",
+  "label": "API Reference: RESOURCES",
+  "file": "api-reference-resources.json",
+  "count": 5,
+  "firstSlug": "reference__rate-limiting"
+ },
+ {
+  "id": "api-reference-misc",
+  "label": "API Reference: MISC",
+  "file": "api-reference-misc.json",
+  "count": 5,
+  "firstSlug": "reference__api-errors-for-hotel-booking-workflow"
+ },
+ {
+  "id": "pages",
+  "label": "Pages",
+  "file": "pages.json",
+  "count": 1,
+  "firstSlug": "page__postman-collection"
+ }
+]

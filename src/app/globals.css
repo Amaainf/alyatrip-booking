@@ -1,26 +1,100 @@
 @import "tailwindcss";
+@import "./doc-styles.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-nc-50: #f7f5ff;
+  --color-nc-100: #efeaff;
+  --color-nc-200: #e0d8ff;
+  --color-nc-300: #c4b2fb;
+  --color-nc-400: #9d81f5;
+  --color-nc-500: #806cfa;
+  --color-nc-600: #6c4ded;
+  --color-nc-700: #5739c9;
+  --color-nc-800: #482fa3;
+  --color-nc-900: #1c0847;
+  --color-nc-950: #12052f;
+
+  --color-ink-50: #f7f7f8;
+  --color-ink-100: #eeeef1;
+  --color-ink-200: #d9d9e0;
+  --color-ink-300: #b8b8c4;
+  --color-ink-400: #8f8fa1;
+  --color-ink-500: #6f6f83;
+  --color-ink-600: #57576b;
+  --color-ink-700: #454555;
+  --color-ink-800: #2e2e3a;
+  --color-ink-900: #1c1c25;
+  --color-ink-950: #101017;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: #ffffff;
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-nc-200);
+    color: var(--color-nc-900);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-nc-500);
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .nc-card {
+    border: 1px solid var(--color-ink-200);
+    border-radius: 1rem;
+    background: #ffffff;
+  }
+
+  .nc-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(28, 8, 71, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 8, 71, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .nc-scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+
+  .nc-scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .nc-scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--color-ink-300);
+    border-radius: 999px;
+  }
+
+  .nc-scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

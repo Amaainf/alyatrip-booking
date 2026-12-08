@@ -1,0 +1,9 @@
+[
+ {
+  "index": 0,
+  "html": "<div class=\"nc-sdk-hero\" role=\"img\" aria-label=\"SDK package wrapping API calls\">\n  <svg viewBox=\"0 0 360 170\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"40\" y=\"30\" width=\"140\" height=\"110\" rx=\"16\" fill=\"#1C0847\"/>\n    <rect x=\"56\" y=\"48\" width=\"108\" height=\"12\" rx=\"6\" fill=\"#806CFA\"/>\n    <rect x=\"56\" y=\"72\" width=\"72\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"/>\n    <rect x=\"56\" y=\"90\" width=\"88\" height=\"8\" rx=\"4\" fill=\"#B8A5E8\"/>\n    <rect x=\"56\" y=\"108\" width=\"56\" height=\"8\" rx=\"4\" fill=\"#505AAC\"/>\n    <text x=\"110\" y=\"24\" text-anchor=\"middle\" fill=\"#1C0847\" font-size=\"12\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Your app</text>\n    <path class=\"nc-sdk-dash\" d=\"M188 85h40\" stroke=\"#806CFA\" stroke-width=\"3\"/>\n    <rect x=\"236\" y=\"40\" width=\"92\" height=\"90\" rx=\"14\" fill=\"#E7E0FF\"/>\n    <rect x=\"252\" y=\"58\" width=\"60\" height=\"10\" rx=\"5\" fill=\"#505AAC\"/>\n    <rect x=\"252\" y=\"78\" width=\"44\" height=\"8\" rx=\"4\" fill=\"#1C0847\"/>\n    <rect x=\"252\" y=\"96\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#806CFA\"/>\n    <text x=\"282\" y=\"34\" text-anchor=\"middle\" fill=\"#1C0847\" font-size=\"12\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">SDK</text>\n  </svg>\n</div>",
+  "video": null,
+  "image": null,
+  "hasSvg": true
+ }
+]

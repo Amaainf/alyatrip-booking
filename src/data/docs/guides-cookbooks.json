@@ -1,0 +1,74 @@
+{
+ "id": "guides-cookbooks",
+ "label": "Guides: Cookbooks",
+ "pages": [
+  {
+   "url": "https://docs.nuitee.com/docs/nodejs-cookbook",
+   "slug": "docs__nodejs-cookbook",
+   "title": "Building a Nuitee Connect app on Node.js",
+   "bytes": 6595,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Building a Nuitee Connect app on Node.js"
+    },
+    {
+     "level": 2,
+     "text": "Prerequisites"
+    },
+    {
+     "level": 2,
+     "text": "Step 1: Clone the Express App Repository"
+    },
+    {
+     "level": 2,
+     "text": "Step 2: Install Project Dependencies and Start the App"
+    },
+    {
+     "level": 2,
+     "text": "Step 3: Configure Environment Variables"
+    },
+    {
+     "level": 2,
+     "text": "Step 4: Explore the Project Structure"
+    },
+    {
+     "level": 2,
+     "text": "Step 5: Running the Example App"
+    },
+    {
+     "level": 2,
+     "text": "Step 6: Finding Rooms"
+    },
+    {
+     "level": 2,
+     "text": "Step 7: Selecting a room"
+    },
+    {
+     "level": 2,
+     "text": "Step 8: Booking the Room"
+    },
+    {
+     "level": 2,
+     "text": "Step 9: Viewing the Booking in the Dashboard"
+    },
+    {
+     "level": 2,
+     "text": "Conclusion"
+    }
+   ],
+   "body": "# Building a Nuitee Connect app on Node.js\n\nWelcome to the Nuitee Connect Node.js cookbook! This guide will help you set up [the example Express app](https://github.com/liteapi-travel/build-website-example) on a Node.js server that can run locally. This example app includes searching hotel rates by city, verifying details during a prebook step, accepting payment, and finally booking a room. This is a basic app example meant to show how the core sdk features can be used, so it doesn't incorporate a lot of frills.\n\n## Prerequisites\n\nBefore you begin, ensure you have the following installed:\n\n* [Node.js ](https://nodejs.org/en/download/package-manager)\n* [npm ](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)\n* [Git](https://www.git-scm.com/downloads)\n\n## Step 1: Clone the Express App Repository\n\nFirst, clone the provided Express app repository to your local machine: \\[TK - Repo needs to go live and have key removed and regened]\n\n```\ngit clone https://github.com/liteapi-travel/build-website-example\ncd build-website-example\n```\n\n## Step 2: Install Project Dependencies and Start the App\n\nNavigate to the project directory and install the required dependencies:\n\n```\nnpm install\n```\n\n## Step 3: Configure Environment Variables\n\nCreate a `.env` file in the root of your project. The easiest way to do this is to make a copy of the .env.example file and save it as `.env`. Add the following environment variables:\n\n```text\nPROD_API_KEY=prod_9xxxxxxxxxx    #Copy your prod key here\nSAND_API_KEY=sand_3dxxxxxxxxx    #Copy your sandbox key here\n```\n\nSet your `SAND_API_KEY` to your Nuitee Connect sandbox API key. You can use the app without setting the production key. If you have enabled production mode in the dashboard, you can set the `PROD_API_KEY` to your production API key. This will allow **real** bookings to be made through the app. These API keys are how you [authenticate](https://docs.liteapi.travel/reference/authentication) to the Nuitee Connect API.\n\n## Step 4: Explore the Project Structure\n\nTake a moment to familiarize yourself with the project structure:\n\n```\nproject-directory/\n├── .env.example\n├── .env //That you created in the step above\n├── .gitignore\n├── README.md\n├── package.json\n├── package-lock.json\n├── node_modules/\n├── server/\n│   └── server.js\n└── client/\n    ├── styles.css\n    ├── index.html\n    └── app.js\n```\n\nIn the `client` directory there is a landing page with a form to query rates, `index.html`. The index file includes the `app.js` script and is styled by `style.css`. The app pings the `server.js` file to handle API requests.\n\n## Step 5: Running the Example App\n\nStart the app with the following command:\n\n```\nnpm start\n```\n\nOpen your browser and navigate to `http://localhost:3000` to see the app in action.\n\n## Step 6: Finding Rooms\n\nTo search for rooms, start at  `http://localhost:3000/` which loads the `client/index.html` file. Use the default or enter values for city name, country code, check in, check out, and number of guests. You can select the environment key you want to use here. By default you will use the Sandbox API key, where the entire booking flow can be tested, including payment, but won't actually reserve the room or cause any money to be transacted.\n\nIf you switch to Production, then a real booking will occur that will charge the payment method used and will generate commission for the production key used.\n\n{{MEDIA:0}}\n\nHitting the Search Hotels button fires off the `searchHotels()` function. This calls the  `http://localhost:3000/search-hotels` endpoint in the `server.js` file.\n\nEndpoint Code:\n\n```coffeescript JS\n// Route to search for hotels\napp.get(\"/search-hotels\", async (req, res) => {\n\tconst { checkin, checkout, adults, city, countryCode } = req.query;\n\n\ttry {\n\t\tconst response = await sdk.getHotels(countryCode, city);\n\t\tconst data = await response;\n\t\tconst first50Ids = data.data.slice(0, 5).map((hotel) => hotel.id);\n\t\tconst result = await sdk.getFullRates(\n\t\t\tcheckin,\n\t\t\tcheckout,\n\t\t\t\"USD\",\n\t\t\t\"US\",\n\t\t\tfirst50Ids,\n\t\t\tadults\n\t\t);\n\t\tres.json({ hotels: result }); // Send a JSON response with the hotels data\n\t} catch (error) {\n\t\tconsole.error(\"Error searching for hotels:\", error);\n\t\tres.status(500).json({ error: \"Internal server error\" });\n\t}\n});\n```\n\nNotice two key endpoint calls happen here. `const response = await sdk.getHotels(countryCode, city);` this first call uses the sdk to call `getHotels()` passing in the country and city the user entered to get a list of hotel IDs. These hotel IDs are then passed into the sdk's `getFullRates()` function along with the other fields. `getFullRates()` will return the list of rates in JSON format.\n\n## Step 7: Selecting a room\n\nThe returned rates are listed on the page and Book Now option will lock in that rate. The next step is entering in the users information, followed by a payment form.\n\nIf you are in sandbox mode, use the test card `4242 4242 4242 4242` with any future expiration date and any 3 digits for the security code.\n\nExample:\n\n<Image align=\"center\" src=\"https://files.readme.io/fe55ed2-Screenshot_2024-06-24_at_12.03.45_PM.png\" />\n\n## Step 8: Booking the Room\n\nOnce the payment is processed the room will be booked and show a confirmation page.\n\n<Image align=\"center\" src=\"https://files.readme.io/343914b-Screenshot_2024-06-24_at_12.05.27_PM.png\" />\n\n## Step 9: Viewing the Booking in the Dashboard\n\nThe bookings will show in the dashboard of the API key you are using. The toggle at the top determines if the bookings and reports you see are from the sandbox or production key.\n\n<Image align=\"center\" src=\"https://files.readme.io/83c7eb5-SCR-20240624-lacy.png\" />\n\n\nOn the booking page you will see the new booking listed.\n\n<Image align=\"center\" src=\"https://files.readme.io/d72a254-Screenshot_2024-06-24_at_12.07.54_PM.png\" />\n\nOn the main dashboard you will see bookings reflected in the reports. Start by making a few sandbox bookings to see how your reports change.\n\n<Image align=\"center\" src=\"https://files.readme.io/3bb2f02-Screenshot_2024-06-24_at_12.10.57_PM.png\" />\n\n## Conclusion\n\nYou now have a basic example app running on a Node.js server using Express. This app allows you to search for rates, pay via the Nuitee Connect payment SDK, and book a room. Feel free to start fresh or clone the code and start customizing to build your own travel application with Nuitee Connect.",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/018c82589610e99f5dc507863acef4f2aaefea265cab0d19de357de3bbd657a7-image.png",
+     "index": 3423,
+     "i": 0
+    }
+   ],
+   "group": "Guides: Cookbooks",
+   "order": 63
+  }
+ ]
+}

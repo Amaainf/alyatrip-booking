@@ -1,0 +1,330 @@
+{
+ "id": "api-reference-building-with-ai",
+ "label": "API Reference: Building with AI",
+ "pages": [
+  {
+   "url": "https://docs.nuitee.com/reference/mcp-for-ai-agents",
+   "slug": "reference__mcp-for-ai-agents",
+   "title": "MCP for AI Agents",
+   "bytes": 7493,
+   "headings": [
+    {
+     "level": 1,
+     "text": "MCP for AI Agents"
+    },
+    {
+     "level": 2,
+     "text": "Endpoint"
+    },
+    {
+     "level": 2,
+     "text": "What Is MCP?"
+    },
+    {
+     "level": 2,
+     "text": "Tools preview"
+    },
+    {
+     "level": 3,
+     "text": "Discovery tools"
+    },
+    {
+     "level": 3,
+     "text": "Live API tools (by area)"
+    },
+    {
+     "level": 2,
+     "text": "OAuth"
+    },
+    {
+     "level": 2,
+     "text": "Authentication"
+    },
+    {
+     "level": 2,
+     "text": "Example Configuration (AI Tooling)"
+    },
+    {
+     "level": 2,
+     "text": "Rate Limits & Usage"
+    },
+    {
+     "level": 2,
+     "text": "Security Considerations"
+    }
+   ],
+   "body": "# MCP for AI Agents\n\nNuitee Connect MCP for AI Agents lets AI clients call Nuitee Connect APIs — search, rates, book — plus documentation tools.\n\nConnect MCP for AI Agents when an agent should call Nuitee Connect itself. To have the agent write the booking app, install [Skills for coding agents](https://docs.liteapi.travel/reference/coding-agent-skill).\n\nNeed documentation and product knowledge only? Use [MCP for Developer Integrations](https://docs.liteapi.travel/reference/mcp-for-developer-integrations).\n\nMCP for AI Agents enables AI assistants to run operations on your account by leveraging the API endpoints made available.\n\n***\n\n{{MEDIA:0}}\n\n\n## Endpoint\n\nThe Nuitee Connect MCP server is available at:\n\n```\nhttps://mcp.liteapi.travel/api/mcp\n```\n\nSend your API key on the `X-API-Key` header. `?apiKey=` on that URL also works. Prefer the header so the key is not stored in access logs.\n\nFor sample calls, send the shared sandbox key `sand_ca230deb-5a6b-42e7-bb72-869facd8892b`. A connection with no key can return `401 unauthorized` on a tool call. Send your own key to use your account.\n\n⚠️ Never expose production API keys in client-side applications.\n\n***\n\n## What Is MCP?\n\nMCP (Model Context Protocol) is a standardized way for AI models to:\n\n* Discover available tools\n* Call APIs in a structured format\n* Receive machine-readable responses\n* Perform multi-step workflows safely\n\nThe Nuitee Connect MCP server wraps Nuitee Connect functionality as structured tools that AI systems can call deterministically.\n\n***\n\n## Tools preview\n\nThe server currently exposes **127 tools**: the same **7 discovery tools** as [MCP for Developer Integrations](https://docs.liteapi.travel/reference/mcp-for-developer-integrations), plus **\\~120 live API execute tools** that call Nuitee Connect on your account. The catalog follows the OpenAPI surface and may grow.\n\n### Discovery tools\n\n| Tool                      | What it does                                                                |\n| ------------------------- | --------------------------------------------------------------------------- |\n| `list_endpoints`          | Search the local OpenAPI catalog by name, path, summary, or tag.            |\n| `describe_endpoint`       | Return the HTTP contract for one endpoint. Does not call the API.           |\n| `search_docs`             | Search public pages on [docs.liteapi.travel](https://docs.liteapi.travel).  |\n| `fetch_docs_page`         | Read one docs page as plain text by URL.                                    |\n| `fetch_documentation`     | Load a curated OpenAPI/docs overview by key (`searchApi`, `bookingApi`, …). |\n| `search_dashboard_kb`     | Search Nuitee Connect product guides (dashboard UI).                        |\n| `fetch_dashboard_feature` | Read one product guide by slug.                                             |\n\n### Live API tools (by area)\n\n| Area                | Count | Example tools                                                                                                          |\n| ------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------- |\n| Hotels & content    |  \\~30 | `post_hotels_rates`, `post_hotels_min_rates`, `get_data_hotels`, `get_data_places`, `get_data_hotel`                   |\n| Hotel booking       |  \\~11 | `post_rates_prebook`, `post_rates_book`, `get_bookings_bookingid`, `list_bookings`, `put_bookings_bookingid`           |\n| Flights             |  \\~23 | `post_flights_rates`, `post_flights_verify`, `post_flights_prebooks`, `post_flights_bookings`, `search_flights_matrix` |\n| Experiences         |  \\~10 | `search_experience_tours`, `prebook_experience_tour`, `create_experience_booking`, `get_experience_booking`            |\n| eSIM                |  \\~12 | `get_esimply_destinations`, `get_esimply_packages_by_destination`, `create_esimply_cart`, `submit_esimply_order`       |\n| Guests & loyalty    |   \\~7 | `get_guests`, `get_loyalties`, `post_guests_guestid_loyalty_points_redeem`                                             |\n| Vouchers            |   \\~8 | `post_vouchers`, `get_vouchers`, `get_vouchers_history`                                                                |\n| Analytics & reports |   \\~8 | `post_analytics_report`, `post_analytics_weekly`, `post_commissions_report`                                            |\n| Mapping / matching  |  \\~11 | `get_hotels_match_partners`, `post_hotels_match_async`, `post_rooms_match`                                             |\n\nCall `tools/list` on `https://mcp.liteapi.travel/api/mcp` (with your key) for the full live list and input schemas.\n\nDocumentation-only agents should use [MCP for Developer Integrations](https://docs.liteapi.travel/reference/mcp-for-developer-integrations) at `https://mcp.liteapi.travel/api/knowledge` (same seven discovery tools, no live API execute tools, no key).\n\nTo have a coding agent build the app in your repo, install the [skill for coding agents](https://docs.liteapi.travel/reference/coding-agent-skill). Keep the API key on your server. Use MCP for AI Agents when the agent should call the API itself.\n\n***\n\n## OAuth\n\nClients that offer OAuth (Lovable, Claude, ChatGPT, Cursor) use the server URL alone:\n\n```\nhttps://mcp.liteapi.travel/api/mcp\n```\n\nLeave client id and client secret empty. The client registers itself, then opens Nuitée Connect. Approval uses the dashboard session at `https://connect.nuitee.com`. Choose sandbox or production there. The access token is not your API key. The MCP server exchanges it for the key on that account.\n\n`X-API-Key` still works for clients that only have a header.\n\n## Authentication\n\nPass your Nuitee Connect API key on the `X-API-Key` header. The header name is case-insensitive.\n\n```\nX-API-Key: YOUR_API_KEY\n```\n\nThese also work:\n\n* Query parameter: `?apiKey=YOUR_API_KEY`\n* `Authorization: Bearer YOUR_API_KEY`\n\nIf more than one is set, the header is the one that is used. Prefer the header. Query parameters end up in access logs.\n\n* Sample calls use the shared sandbox key `sand_ca230deb-5a6b-42e7-bb72-869facd8892b` on `X-API-Key`. A missing key can return `401`. Discovery and docs tools work with that sandbox key.\n* Sandbox and production keys must match their respective environments\n* Rate limits apply as per your API plan\n\n***\n\n## Example Configuration (AI Tooling)\n\n```\n{\n  \"mcpServers\": {\n    \"liteapi\": {\n      \"url\": \"https://mcp.liteapi.travel/api/mcp\",\n      \"headers\": {\n        \"X-API-Key\": \"sand_ca230deb-5a6b-42e7-bb72-869facd8892b\"\n      }\n    }\n  }\n}\n```\n\nThe value above is the shared sandbox key. Replace it with your Nuitee Connect key to use your account.\n\n***\n\n## Rate Limits & Usage\n\nThe MCP server follows standard Nuitee Connect API policies:\n\n* Default rate limit: 500 requests per second\n* HTTP 429 returned when rate limited\n* Usage billed according to endpoint pricing\n* Monitoring available in the Nuitee Connect dashboard\n\n***\n\n## Security Considerations\n\nWhen integrating AI systems with Nuitee Connect MCP:\n\n* Store API keys securely (e.g., environment variables or secret managers)\n* Do not embed keys in client-side code\n* Implement retry and backoff logic\n* Monitor agent behavior to prevent excessive calls",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/24c2813b66b12eb7e64adb076a1a714987008a58bf7e05b1b864a16ee203e15d-image.png",
+     "index": 641,
+     "i": 0
+    }
+   ],
+   "group": "API Reference: Building with AI",
+   "order": 94
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/mcp-for-developer-integrations",
+   "slug": "reference__mcp-for-developer-integrations",
+   "title": "MCP for Developer Integrations",
+   "bytes": 3677,
+   "headings": [
+    {
+     "level": 1,
+     "text": "MCP for Developer Integrations"
+    },
+    {
+     "level": 2,
+     "text": "Endpoint"
+    },
+    {
+     "level": 2,
+     "text": "MCP for Developer Integrations vs MCP for AI Agents"
+    },
+    {
+     "level": 2,
+     "text": "Tools preview"
+    },
+    {
+     "level": 2,
+     "text": "Example configuration"
+    }
+   ],
+   "body": "# MCP for Developer Integrations\n\nRead-only MCP endpoint for Nuitee Connect documentation, OpenAPI catalog, and product guides — no live booking tools.\n\nRead-only MCP for agents that should **understand** Nuitee Connect. No hotel search, prebook, or book tools. For live API tools, use [MCP for AI Agents](https://docs.liteapi.travel/reference/mcp-for-ai-agents).\n\n***\n\n## Endpoint\n\n```\nhttps://mcp.liteapi.travel/api/knowledge\n```\n\nNo API key. No OAuth. All tools are read-only.\n\n***\n\n## MCP for Developer Integrations vs MCP for AI Agents\n\n|                             | MCP for Developer Integrations | MCP for AI Agents |\n| --------------------------- | ------------------------------ | ----------------- |\n| URL                         | `/api/knowledge`               | `/api/mcp`        |\n| Auth                        | None                           | API key or OAuth  |\n| Docs + catalog + product KB | Yes                            | Yes               |\n| Live API execute tools      | No                             | Yes               |\n\n***\n\n## Tools preview\n\nSeven read-only tools. No live search, rates, prebook, or book.\n\n| Tool                      | What it does                                                                                                                                                                                        |\n| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `list_endpoints`          | Search the local OpenAPI catalog by name, path, summary, or tag. Returns method, host, and path.                                                                                                    |\n| `describe_endpoint`       | Return the HTTP contract for one endpoint (URL, headers, parameters, body). Does not call the API.                                                                                                  |\n| `search_docs`             | Search public pages on [docs.liteapi.travel](https://docs.liteapi.travel).                                                                                                                          |\n| `fetch_docs_page`         | Read one docs page as plain text by full `https://docs.liteapi.travel/...` URL.                                                                                                                     |\n| `fetch_documentation`     | Load a curated OpenAPI or docs overview by key (`searchApi`, `bookingApi`, `hotelDataApi`, `loyaltyApi`, `voucherApi`, `analyticsApi`, `priceIndexApi`, `flightsIndexApi`, `mainDocs`, `overview`). |\n| `search_dashboard_kb`     | Search Nuitee Connect product guides (dashboard UI: bookings, payments, Whitelabel, Direct Connections, …).                                                                                         |\n| `fetch_dashboard_feature` | Read one product guide by slug from `search_dashboard_kb`. Public guides only.                                                                                                                      |\n\nCall `tools/list` on `https://mcp.liteapi.travel/api/knowledge` for the live input schemas.\n\n***\n\n## Example configuration\n\n```\n{\n  \"mcpServers\": {\n    \"nuitee-docs\": {\n      \"url\": \"https://mcp.liteapi.travel/api/knowledge\"\n    }\n  }\n}\n```\n\nGuide with client-specific tabs: [MCP for Developer Integrations](https://docs.liteapi.travel/docs/mcp-for-developer-integrations).",
+   "media": [],
+   "group": "API Reference: Building with AI",
+   "order": 95
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/coding-agent-skill",
+   "slug": "reference__coding-agent-skill",
+   "title": "Coding Skill for AI Coding Agents",
+   "bytes": 8316,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Coding Skill for AI Coding Agents"
+    },
+    {
+     "level": 2,
+     "text": "Sample"
+    },
+    {
+     "level": 2,
+     "text": "Prerequisites"
+    },
+    {
+     "level": 2,
+     "text": "Install"
+    },
+    {
+     "level": 3,
+     "text": "Cursor"
+    },
+    {
+     "level": 3,
+     "text": "Claude Code"
+    },
+    {
+     "level": 3,
+     "text": "API key"
+    },
+    {
+     "level": 2,
+     "text": "Ask the agent"
+    },
+    {
+     "level": 2,
+     "text": "What you should get"
+    },
+    {
+     "level": 2,
+     "text": "Try a sandbox booking"
+    },
+    {
+     "level": 2,
+     "text": "Other products"
+    },
+    {
+     "level": 2,
+     "text": "Security"
+    },
+    {
+     "level": 2,
+     "text": "Source"
+    }
+   ],
+   "body": "# Coding Skill for AI Coding Agents\n\nInstall the Nuitee Connect skill in Cursor or Claude Code. The agent builds a booking app on the REST API and keeps your API key on the server.\n\nInstall the skill once. The next time you ask Cursor or Claude Code for a booking site, it already knows search, prebook, payment, and book.\n\nBuilding with AI has four surfaces. This skill writes the app. [MCP for Developer Integrations](https://docs.liteapi.travel/reference/mcp-for-developer-integrations) reads docs and product guides. [MCP for AI Agents](https://docs.liteapi.travel/reference/mcp-for-ai-agents) calls the API. The [vibe-coding prompt](https://docs.liteapi.travel/reference/prompt-for-vibe-coding-tools) is the one-shot paste of the same hotel flow.\n\nThe skill is a set of instructions the coding agent loads. It writes your app: server routes that call Nuitee Connect, and a UI that never sees the API key. It covers hotels in full, and it knows where flights, experiences, eSIMs, loyalty, and vouchers live.\n\n|                            | Skill                                                    | Vibe-coding prompt                      | MCP for Developer Integrations             | MCP for AI Agents                    |\n| -------------------------- | -------------------------------------------------------- | --------------------------------------- | ------------------------------------------ | ------------------------------------ |\n| What it does               | Teaches the agent how to build your app                  | One-shot paste that builds a hotel site | Docs, OpenAPI catalog, product guides      | Live account API tools               |\n| Install                    | Clone into the tool's skills folder                      | Paste into the chat                     | `https://mcp.liteapi.travel/api/knowledge` | `https://mcp.liteapi.travel/api/mcp` |\n| API key                    | Server env var. Shared sandbox key if you do not set one | You paste a key into the prompt         | None                                       | `X-API-Key` or OAuth                 |\n| Stays current across chats | Yes                                                      | Only in that chat                       | Yes                                        | Yes, for tool calls                  |\n\nUse the skill when you want a repo. Use the prompt for a one-off demo. Use MCP for Developer Integrations when the agent should learn Nuitee Connect without booking. Use MCP for AI Agents when the agent should search or book on your behalf.\n\n## Sample\n\nClaude Code built this travel site in a few minutes from the prompt “create a travel booking website with liteapi.”\n\n{{MEDIA:0}}\n\n## Prerequisites\n\n* [Cursor](https://cursor.com) or [Claude Code](https://docs.anthropic.com/en/docs/claude-code)\n* A Nuitee Connect API key if you want calls on your own account. Sandbox keys start with `sand_` or `sandbox_`. Production keys start with `prod_`. With no key, sample requests use the shared sandbox key below.\n* Git\n\n## Install\n\nClone the skill into the project you want the agent to work in. The folder name must be `liteapi-travel`, and that folder must contain `SKILL.md`.\n\n### Cursor\n\n```\nmkdir -p .cursor/skills\ngit clone https://github.com/liteapi-travel/liteapi-travel-skill.git .cursor/skills/liteapi-travel\n```\n\nReload the window. For every project on your machine, clone into `~/.cursor/skills/liteapi-travel` instead.\n\n### Claude Code\n\n```\nmkdir -p .claude/skills\ngit clone https://github.com/liteapi-travel/liteapi-travel-skill.git .claude/skills/liteapi-travel\n```\n\nFor every project, clone into `~/.claude/skills/liteapi-travel`.\n\n### API key\n\nSet the key where the server reads it. Do not put it in client code, and do not commit a key that is not the sample key below.\n\n```\nexport LITEAPI_API_KEY=sand_your_key_here\n```\n\nIf you do not set a key, the skill uses the shared sandbox key `sand_ca230deb-5a6b-42e7-bb72-869facd8892b` for sample requests. Replace it with your own key before a production deploy.\n\nIf an MCP tool call returns `401 unauthorized`, the connector has no key. Send that sandbox key on the `X-API-Key` header. Do not replace the API with a local mock.\n\nOn a host (Vercel, Netlify, Cloud Run), set `LITEAPI_API_KEY` in the project's environment variables.\n\nSandbox and production are a pair. A `sand_` / `sandbox_` key uses the Payment SDK in `sandbox`. A `prod_` key uses `live`. Start on sandbox.\n\n## Ask the agent\n\nOpen the project and ask in plain language. You do not paste the API reference. Examples:\n\n* \"Build a hotel booking site. Search by city or by vibe, then prebook, pay, and book.\"\n* \"Add flights search and checkout next to the hotel flow.\"\n* \"Add a page that lists my bookings and cancels one.\"\n\nThe agent should create server routes that proxy Nuitee Connect, then a UI that calls those routes.\n\n## What you should get\n\nFor a hotel site, the flow is:\n\n1. Destination autocomplete, or a free-text search (\"search by vibe\").\n2. A hotel list with a live price.\n3. A hotel page with rates grouped by room.\n4. Guest name and email, then the Nuitee Connect Payment SDK.\n5. A confirmation page with `bookingId` and `hotelConfirmationCode`.\n\nHosts the agent should use:\n\n| Host                               | Use                                                |\n| ---------------------------------- | -------------------------------------------------- |\n| `https://api.liteapi.travel/v3.0`  | Places, hotel content, rates, flights, experiences |\n| `https://book.liteapi.travel/v3.0` | Hotel prebook, book, list, retrieve, cancel        |\n\nEvery call sends `X-API-Key` from the server. The browser talks only to your own routes.\n\n## Try a sandbox booking\n\n1. Search a city and open a hotel.\n2. Pick a rate. Prebook can take 5–10 seconds.\n3. Enter a guest name and email.\n4. Pay with `4242424242424242`, any CVC, and any future expiry. This card works only with a sandbox key.\n5. Land on the confirmation page. You should see a booking id and a hotel confirmation code.\n\nIf prebook fails, the rate sold out. The user goes back to the hotel page and picks another rate. Search price and prebook price can differ. Show the prebook price before payment.\n\n## Other products\n\nThe skill's hotel wiring is specific. For every other endpoint it uses the MCP server (`list_endpoints`, then `describe_endpoint`) instead of guessing a request body. That catalog is the full OpenAPI set.\n\n| Product           | Where to read                                                                                                          |\n| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |\n| Hotels            | [Vibe-coding prompt](https://docs.liteapi.travel/reference/prompt-for-vibe-coding-tools) (same flow the skill encodes) |\n| Flights           | [Flights](https://docs.liteapi.travel/reference/flight-search)                                                         |\n| Endpoint index    | [Endpoints overview](https://docs.liteapi.travel/reference/api-endpoints-overview)                                     |\n| Live tool schemas | [MCP for AI Agents](https://docs.liteapi.travel/reference/mcp-for-ai-agents)                                           |\n\n## Security\n\n* Nuitee Connect requests run on your server. The API is not callable from the browser, and a key in frontend code can spend money.\n* Do not log the API key, the prebook `secretKey`, or card data.\n* Card numbers go to the Payment SDK. Do not send them to `api.liteapi.travel` or `book.liteapi.travel`.\n* Do not book, cancel, or amend from a public route with no check of your own. A client-supplied price is not the price. Confirm from the prebook response.\n\n## Source\n\nSkill repository: [github.com/liteapi-travel/liteapi-travel-skill](https://github.com/liteapi-travel/liteapi-travel-skill)\n\nThe hotel section matches the [vibe-coding prompt](https://docs.liteapi.travel/reference/prompt-for-vibe-coding-tools). When that prompt changes, update the skill in the same change.",
+   "media": [
+    {
+     "kind": "image",
+     "alt": "",
+     "url": "https://files.readme.io/273579a6f91debe95b911bd236cb45d24ab7c72ca5568b609fd092d92df49dfc-Screenshot_2026-11-01_at_17.58.47.png",
+     "index": 2680,
+     "i": 0
+    }
+   ],
+   "group": "API Reference: Building with AI",
+   "order": 96
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/prompt-for-vibe-coding-tools",
+   "slug": "reference__prompt-for-vibe-coding-tools",
+   "title": "Prompt for Vibe Coding tools",
+   "bytes": 15829,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Prompt for Vibe Coding tools"
+    },
+    {
+     "level": 2,
+     "text": "What You Get"
+    },
+    {
+     "level": 2,
+     "text": "Getting Started"
+    },
+    {
+     "level": 3,
+     "text": "Step 1: Copy the Script"
+    },
+    {
+     "level": 3,
+     "text": "Step 2: Add Your API Key"
+    },
+    {
+     "level": 3,
+     "text": "Step 3: Customize Instructions (Optional)"
+    },
+    {
+     "level": 2,
+     "text": "How It Works"
+    },
+    {
+     "level": 2,
+     "text": "Example Use Cases"
+    },
+    {
+     "level": 2,
+     "text": "Script"
+    },
+    {
+     "level": 2,
+     "text": "Troubleshooting"
+    },
+    {
+     "level": 3,
+     "text": "CORS Limitations"
+    }
+   ],
+   "body": "# Prompt for Vibe Coding tools\n\nNuitee Connect provides a ready-to-use script designed specifically for vibe coding tools like Cursor and Lovable.\n\nThis script enables you to quickly build a **fully-functional hotel booking website** powered by Nuitee Connect in under a minute.\n\nFor the same instructions installed in Cursor or Claude Code, so they stay available in later chats, use the [skill for coding agents](https://docs.liteapi.travel/reference/coding-agent-skill). The script below is the one-shot paste. The sample key in it is the shared sandbox key.\n\n## What You Get\n\nOur copy-paste ready script includes:\n\n* **Complete booking flow implementation** - Search, rates, prebook, payment, and booking\n* **Full API integration guide** - All endpoints with request/response examples\n* **Best practices and wiring patterns** - Follow our proven flow for reliable bookings\n* **Production-ready structure** - Built following Nuitee Connect's recommended patterns\n\n## Getting Started\n\n### Step 1: Copy the Script\n\n[Copy the entire contents of the script](#script) into your vibe coding tool (Cursor, Lovable, etc.). The script contains comprehensive instructions that guide the AI assistant through building your booking website.\n\n### Step 2: Add Your API Key\n\nReplace the placeholder API key in the script with your own Nuitee Connect API key:\n\n```text\n// Replace this line:\nThe Nuitee Connect key is to use is sand_ca230deb-5a6b-42e7-bb72-869facd8892b\n\n// With your own key:\nThe Nuitee Connect key is to use is <YOUR_API_KEY>\n```\n\n**Note:** Production keys have a prefix of `prod_`, sandbox keys have a prefix of `sandbox_` or `sand_`. You can use a sandbox key initially, then swap it later in the generated code.\n\n### Step 3: Customize Instructions (Optional)\n\nThe script includes default instructions for building a hotel booking website. You can customize the initial instructions to match your specific requirements:\n\n* Modify the booking flow\n* Add custom features\n* Change the UI/UX requirements\n* Adjust the search functionality\n\nSimply update the instructions section at the top of the script to reflect your needs.\n\n## How It Works\n\nThe script provides your AI coding assistant with:\n\n1. **Clear project instructions** - What to build and how it should work\n2. **Complete API reference** - All Nuitee Connect endpoints with examples\n3. **Request/response formats** - Exact JSON structures needed\n4. **Integration flow** - Step-by-step wiring guide\n5. **Error handling patterns** - How to handle common API responses\n\nYour AI assistant will use this information to generate a fully functional booking website that integrates with Nuitee Connect.\n\n## Example Use Cases\n\n* **Hotel booking websites** - Full booking flow from search to confirmation\n* **Travel platforms** - Integrate hotel search and booking capabilities\n* **Custom booking experiences** - Build unique UIs on top of Nuitee Connect\n* **Prototype development** - Rapidly test booking concepts\n\n## Script\n\n````markdown Copy this to your Vibe Coding tool\nInstructions:\nCreate a booking website using Nuitee Connect.\nThe user should be able to first choose whether to search by destination (using the places search), or search for a hotel by a free text search (\"search by vibe\", using the ai search), select a date range, and select the number of guests.\nThe user should be able to select a hotel and see the available offers, grouped by room (also display the room name and first image).\nThe user should be able to select an offer and book the hotel.\nThe checkout form should ask the user for the guest details (first name, last name, email), then display the payment form.\nThe user should be able to see the booking confirmation and the hotel details.\n\nThe Nuitee Connect key is to use is sand_ca230deb-5a6b-42e7-bb72-869facd8892b\n\nFollow the instructions to create the booking website. Use the Nuitee Connect API key provided above.\n\n---\n\n# Nuitee Connect — Minimal Wiring Guide\n\nMCP for Developer Integrations (docs + product guides only, no live booking tools): https://mcp.liteapi.travel/api/knowledge\nDocs: https://docs.liteapi.travel/reference/mcp-for-developer-integrations\n\nMCP for AI Agents (live API tools; needs a key): https://mcp.liteapi.travel/api/mcp\nDocs: https://docs.liteapi.travel/reference/mcp-for-ai-agents\n\nPrefer MCP for Developer Integrations when you only need documentation. Use MCP for AI Agents for live sample calls.\n\n**Flow:** **Search Places (optional) → Search Rates → Prebook → Payment SDK → Book**\n**Headers (all requests):** `X-API-Key: <LITEAPI_KEY>` · `accept: application/json` · (`content-type: application/json` for POST)\n**Nuitee Connect API Key** production keys have a prefix of `prod_`, sandbox keys have a prefix of `sandbox_`.\n\nAll endpoints must be called server-side not to expose the API key to the client. The endpoints have CORS restrictions, so they can't be called from the client.\n\n---\n\n## 1) Search Places\n\n**GET** `https://api.liteapi.travel/v3.0/data/places?textQuery={q}`\n**Use:** autocomplete; keep `placeId` & `displayName`.\n\n**Resp (essential)**\n\n```\n{ \"data\": [\n  { \"placeId\":\"ChIJdd4hrwug2EcRmSrV3Vo6llI\", \"displayName\":\"London\", \"formattedAddress\":\"UK\" }\n]}\n```\n---\n\n## 2) Search Hotel Rates\n\n**POST** `https://api.liteapi.travel/v3.0/hotels/rates`\n\n**A. By place**\n\n```\n{\n  \"occupancies\":[{\"adults\":2}],\n  \"currency\":\"USD\",\n  \"guestNationality\":\"US\",\n  \"checkin\":\"YYYY-MM-DD\",\n  \"checkout\":\"YYYY-MM-DD\",\n  \"placeId\":\"<from places>\",\n  \"roomMapping\": true,\n  \"maxRatesPerHotel\": 1,\n  \"includeHotelData\": true\n}\n```\n**B. Single hotel**\n\n```\n{\n  \"hotelIds\":[\"<hotelId>\"],\n  \"occupancies\":[{\"adults\":2}],\n  \"currency\":\"USD\",\n  \"guestNationality\":\"US\",\n  \"checkin\":\"YYYY-MM-DD\",\n  \"checkout\":\"YYYY-MM-DD\",\n  \"roomMapping\":true,\n  \"maxRatesPerHotel\":1,\n  \"includeHotelData\": true\n}\n```\n**Resp (essential shape)**\n\n```\n{\n  \"data\": [{\n    \"hotelId\":\"<id>\",\n    \"roomTypes\":[{\n      \"offerId\":\"<offerId>\",\n      \"rates\":[{\n        \"name\":\"<room>\",\n        \"mappedRoomId\": 123,\n        \"boardName\":\"Room Only\",\n        \"retailRate\":{\"total\":[{\"amount\":131.54,\"currency\":\"USD\"}],\n          \"taxesAndFees\":[{\"included\":true}]},\n        \"cancellationPolicies\":{\"refundableTag\":\"RFN\",\"cancelPolicyInfos\":[{\"cancelTime\":\"YYYY-MM-DD HH:mm:ss\"}]}\n      }]\n    }]\n  }],\n  \"guestLevel\": 0,\n  \"sandbox\": true\n}\n```\n**Display:** price = `retailRate.total[0]`; taxes badge from `taxesAndFees[].included`; RFN/NRF from `refundableTag`.\n\n- The `offerId` is the id of the offer and should be used to prebook the offer.\n- The `name` is the name of the room and should be used to display the room rate name.\n- The `mappedRoomId` is the id of the room and should be used to group rates by room.\n- The `boardName` is the name of the board and should be used to display the board name.\n\n---\n\n## 2b) **AI Search → Rates + Brief Hotel Info**\n\n**POST** `https://api.liteapi.travel/v3.0/hotels/rates`\n\n**Body (use `aiSearch` instead of `placeId`/`hotelIds` and `includeHotelData` as `true`)**\n\n```\n{\n  \"occupancies\":[{\"adults\":2}],\n  \"currency\":\"USD\",\n  \"guestNationality\":\"US\",\n  \"checkin\":\"YYYY-MM-DD\",\n  \"checkout\":\"YYYY-MM-DD\",\n  \"maxRatesPerHotel\":1,\n  \"roomMapping\": true,\n  \"aiSearch\":\"romantic getaway in paris\",\n  \"includeHotelData\": true\n}\n```\n**Resp (adds a `hotels` array)**\n\n```\n{\n  \"data\":[{ \"hotelId\":\"<id>\", \"roomTypes\":[{ \"offerId\":\"<offerId>\", \"rates\":[{ \"name\":\"<room>\", \"mappedRoomId\": 123, \"boardName\":\"Room Only\", \"retailRate\":{\"total\":[{\"amount\":412.76,\"currency\":\"USD\"}]}, \"cancellationPolicies\":{\"refundableTag\":\"NRFN\"} }]}]}],\n  \"hotels\":[\n    {\n      \"id\": \"lp19fec\",\n      \"name\": \"Hotel Sainte-Beuve\",\n      \"main_photo\": \"https://…\",\n      \"address\": \"9 Rue Sainte-Beuve\",\n      \"rating\": 8.75,\n      \"tags\": [\n        \"historic building\",\n        \"wrought iron balconies\"\n      ],\n      \"persona\": \"Cultured Explorer\",\n      \"style\": \"Classic Parisian Elegance\",\n      \"location_type\": \"Urban Boutique Hotel\",\n      \"story\": \"A charming Parisian hotel on a quiet street\"\n    },\n  ],\n  \"sandbox\": true\n}\n```\n**Use:** render list immediately from `hotels` (name, photo, address, rating) and attach prices using the matching entries in `data` by `hotelId`.\n\n---\n\n## 3) Prebook\n\n**POST** `https://book.liteapi.travel/v3.0/rates/prebook`\n\n- The `offerId` is the id of the rate and SHOULD always be used to prebook the rate.\n- Can take 5-10 seconds to complete, so consider showing a loading UX.\n- When not successful, consider redirecting the user to the single hotel page with an error message to choose a different rate.\n\n**Body**\n\n- All parameters are required.\n\n```\n{\n  \"usePaymentSdk\": true, // required\n  \"offerId\": \"<offerId from selected roomTypes response>\" // required\n}\n```\n**Resp (essential)**\n\nStatus Code: 200\n\n```\n{\n  \"data\": {\n    \"prebookId\": \"<id>\",\n    \"offerId\": \"<id>\",\n    \"hotelId\": \"<id>\",\n    \"price\": 690.21,\n    \"commission\": 103.74,\n    \"currency\": \"USD\",\n    \"transactionId\": \"<id>\",\n    \"secretKey\": \"<key>\",\n    \"paymentTypes\": [\"NUITEE_PAY\"],\n    \"roomTypes\": [{\n      \"rates\": [{\n        \"rateId\": \"<id>\",\n        \"retailRate\": {\n          \"total\": [{\"amount\": 690.21, \"currency\": \"USD\"}],\n          \"taxesAndFees\": [{\"included\": true, \"amount\": 43.61}]\n        },\n        \"cancellationPolicies\": {\n          \"refundableTag\": \"RFN\",\n          \"cancelPolicyInfos\": [{\"cancelTime\": \"YYYY-MM-DD HH:mm:ss\"}]\n        }\n      }]\n    }]\n  }\n}\n```\n**Use:** store `prebookId` for booking; `transactionId` + `secretKey` for payment; confirm pricing/cancellation from `roomTypes[].rates[]`.\n\n**Error**\n\n```\n{\n  \"error\": {\n    \"code\": 4002,\n    \"description\": \"invalid offerId\",\n    \"message\": \"required request field is missing or wrong input\"\n  }\n}\n```\n---\n\n## 4) Payment SDK\n\nWhen implementing this, on the UI consider a form to collect the guest details necessary for the booking before displaying the payment form (point 5).\n\nFor sandbox bookings, in the UI add a note saying to use the test card 4242424242424242 any three digits for cvv and any future expiration date.\n\n**Script:** `<script src=\"https://payment-wrapper.liteapi.travel/dist/liteAPIPayment.js?v=a1\"></script>`\n\n**Config**\n\n```\nvar liteAPIConfig = {\n  publicKey: 'live', // or 'sandbox' (must match API key environment)\n  secretKey: '<from prebook response>',\n  returnUrl: '<your-booking-page-url>?prebookId=123&transactionId=456',\n  targetElement: '#targetElement',\n  appearance: { theme: 'flat' },\n  options: { business: { name: 'Your Business' } }\n};\nvar liteAPIPayment = new LiteAPIPayment(liteAPIConfig);\ndocument.addEventListener('DOMContentLoaded', function() {\n  liteAPIPayment.handlePayment();\n});\n```\n**Use:** `publicKey` must match API key env (`live`/`sandbox`); `secretKey` from prebook; `returnUrl` where booking endpoint will be called; store `transactionId` + `prebookId` (cannot retrieve later). After payment success, user redirects to `returnUrl`.\n\nThe payment SDK uses Stripe Elements for payment processing, so make sure to style it correctly (e.g. the Pay button class `lp-submit-button` should be styled to match the rest of the UI).\n\nOnce the payment call is successful, the user will be redirected to the returnURL. There, you can gather the remaining information and book the room using the book endpoint. You will use the `transactionId` and the `prebookId` from the prebook step.\n\nNote: Each call to prebook generates a new `transactionId` and `prebookId`, so it is important that you save the `transactionId` sent to the payment SDK and its corresponding `prebookId` as you will not be able to get them back.\n\n---\n\n## 5) Book\n\n**POST** `https://book.liteapi.travel/v3.0/rates/book`\n\nWhen successful, returns a 200 status code. Can take 5-10 seconds to complete, so consider showing a loading UX.\n\n**Body**\n\n```\n{\n  \"prebookId\": \"<from prebook>\",\n  \"holder\": {\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john@example.com\"\n  },\n  \"payment\": {\n    \"method\": \"TRANSACTION_ID\",\n    \"transactionId\": \"<from prebook>\"\n  },\n  \"guests\": [{\n    \"occupancyNumber\": 1,\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john@example.com\"\n  }]\n}\n```\n**Resp (essential)**\n\n```\n{\n  \"data\": {\n    \"bookingId\": \"<id>\",\n    \"status\": \"CONFIRMED\",\n    \"hotelConfirmationCode\": \"<code>\",\n    \"checkin\": \"YYYY-MM-DD\",\n    \"checkout\": \"YYYY-MM-DD\",\n    \"hotel\": {\n      \"hotelId\": \"<id>\",\n      \"name\": \"<name>\"\n    },\n    \"price\": 100,\n    \"currency\": \"USD\",\n    \"cancellationPolicies\": {\n      \"refundableTag\": \"RFN\",\n      \"cancelPolicyInfos\": [{\"cancelTime\": \"YYYY-MM-DD HH:mm:ss\"}]\n    }\n  }\n}\n```\n**Use:** collect guest details before payment success; send `prebookId` + `transactionId` with `payment.method: \"TRANSACTION_ID\"`; display `bookingId` and `hotelConfirmationCode` on confirmation.\n\n**Sample error response**\n\n```\n{\n  \"error\": {\n    \"code\": 4002,\n    \"description\": \"missing or empty transaction id\",\n    \"message\": \"required request field is missing or wrong input\"\n  }\n}\n```\n---\n\n## 6) Hotel Details\n\n**GET** `https://api.liteapi.travel/v3.0/data/hotel?hotelId={hotelId}&timeout=4`\n**Resp (essential)**\n\n```\n{ \"data\":{\n  \"id\":\"<id>\",\n  \"name\":\"<name>\",\n  \"hotelDescription\":\"<p>…</p>\",\n  \"hotelImages\":[{\"url\":\"https://...\",\"defaultImage\":true}],\n  \"hotelImportantInformation\": \"<p>...</p>\",\n  \"main_photo\": \"https://path/to/img.png\",\n  \"videoUrl\": \"https://path/to/optional/video.mp4\",\n  \"city\":\"<city>\",\n  \"country\":\"UK\",\n  \"address\":\"<addr>\",\n  \"hotelFacilities\": [\"Full-service spa\"],\n  \"starRating\":4,\n  \"location\":{\"latitude\":0,\"longitude\":0},\n  \"rooms\":[{\"id\":123,\"roomName\":\"<room>\",\"photos\":[{\"url\":\"https://...\"}]}],\n  \"policies\":[{\"name\":\"Pets\",\"description\":\"…\"}],\n  \"sentiment_analysis\":{\"pros\":[\"…\"],\"cons\":[\"…\"]}\n}}\n```\n---\n\n## Wiring Summary\n\n* **Places Autocomplete:** GET `/data/places` → store `{placeId, displayName}`.\n* **Rates (standard):** POST `/hotels/rates` with `placeId` (or `hotelIds`).\n* **Rates (AI search for free text):** POST `/hotels/rates` with `aiSearch:\"<free text>\"` + dates/occupancies → use `hotels[]` for card info, `data[]` for prices.\n* **Prebook:** POST `/rates/prebook` with `offerId` → store `prebookId`, `transactionId`, `secretKey` for booking/payment.\n* **Payment:** Load Payment SDK with `secretKey` from prebook; set `publicKey` to match API env; `returnUrl` to booking page.\n* **Book:** POST `/rates/book` with `prebookId`, `transactionId` (as `payment.transactionId`), and guest details → display `bookingId` + `hotelConfirmationCode`.\n* **Hotel page:** GET `/data/hotel?hotelId=…` (fetch the details about a hotel; also, re-query rates for that `hotelId` without the `maxRatesPerHotel` parameter to get all rates; each rate has a `mappedRoomId` that should be used to visually group rates by room).\n\n\n````\n\n***\n\n## Troubleshooting\n\n### CORS Limitations\n\nPlease note that Nuitee Connect requests must run in a secure server-side environment, not to be affected by CORS limitations and expose private API keys.\n\nDepending on the provider you're using, you may need to use server-side architectures (e.g. edge functions), see example from Lovable:\n\n<Image alt=\"Example when enabling server-side edge cloud functions with Lovable\" align=\"center\" width=\"500px\" border={true} src=\"https://files.readme.io/01e40fa2f04df60f3702dd4ae19c6901dd5b99540d04434fa811beadd417ed47-image.png\">\n  Example when enabling server-side edge cloud functions with Lovable\n</Image>\n\n\n<Image alt=\"Sample edge functions configured on Lovable\" align=\"center\" width=\"500px\" border={true} src=\"https://files.readme.io/d265cf4b532b85e0c89dac875713a1a9cac2999c8ff064d1e306afbe941b09bb-image.png\">\n  Sample edge functions configured on Lovable\n</Image>",
+   "media": [],
+   "group": "API Reference: Building with AI",
+   "order": 97
+  },
+  {
+   "url": "https://docs.nuitee.com/reference/liteapi-ai-chatbot",
+   "slug": "reference__liteapi-ai-chatbot",
+   "title": "Booking Assistant AI Chatbot",
+   "bytes": 12828,
+   "headings": [
+    {
+     "level": 1,
+     "text": "Booking Assistant AI Chatbot"
+    },
+    {
+     "level": 2,
+     "text": "How It Works"
+    },
+    {
+     "level": 2,
+     "text": "Embedding the Widget"
+    },
+    {
+     "level": 2,
+     "text": "Branding & Customisation"
+    },
+    {
+     "level": 3,
+     "text": "Logo"
+    },
+    {
+     "level": 3,
+     "text": "Widget Title"
+    },
+    {
+     "level": 3,
+     "text": "Primary Colour"
+    },
+    {
+     "level": 3,
+     "text": "Font"
+    },
+    {
+     "level": 3,
+     "text": "Corner Radius"
+    },
+    {
+     "level": 2,
+     "text": "Personalities"
+    },
+    {
+     "level": 3,
+     "text": "What you can configure per personality"
+    },
+    {
+     "level": 3,
+     "text": "Personality picker"
+    },
+    {
+     "level": 2,
+     "text": "Guardrails"
+    },
+    {
+     "level": 3,
+     "text": "Sensitive topics"
+    },
+    {
+     "level": 3,
+     "text": "Safety and liability"
+    },
+    {
+     "level": 3,
+     "text": "Brand and responses"
+    },
+    {
+     "level": 3,
+     "text": "Additional guardrails"
+    },
+    {
+     "level": 2,
+     "text": "Booking Flow"
+    },
+    {
+     "level": 2,
+     "text": "Sandbox vs Production"
+    },
+    {
+     "level": 2,
+     "text": "Enabling the Chatbot on a Whitelabel Site"
+    },
+    {
+     "level": 3,
+     "text": "Step 1 — Enable from the Nuitee Connect Dashboard"
+    },
+    {
+     "level": 3,
+     "text": "Step 2 — Activate per site in the Whitelabel settings"
+    }
+   ],
+   "body": "# Booking Assistant AI Chatbot\n\nThe Nuitee Connect AI Chatbot is a ready-to-embed chat widget that gives your users a natural language interface for finding and booking hotels. \n\n***\n\ntitle: Nuitee Connect AI Chatbot\nexcerpt: >-\nAn embeddable AI-powered hotel booking chatbot that lets your users search,\ncompare, and book hotels through a conversational interface — fully branded\nto match your product.\ndeprecated: false\nhidden: false\nmetadata:\ntitle: ''\ndescription: ''\nrobots: index\nnext:\ndescription: ''\n---------------\n\n<Image align=\"center\" src=\"https://files.readme.io/c5e9b3b8ea5f80bfc09ff2ea02651557be51b66fc46cc36c1e4bb918b00c048f-Screenshot_2026-05-12_at_17.29.49.png\" />\n\n\n***\n\n## How It Works\n\nUsers open the chat widget and describe what they're looking for in plain language — destination, dates, number of guests. The AI searches for matching hotels, fetches live rates, and presents results directly in the chat. Users can expand hotel cards, compare rates, and proceed to book without leaving the widget.\n\nThe booking flow is fully integrated with Stripe via the Nuitee Connect Payment SDK — card details are captured in a sandboxed iframe and never touch your servers, so it's PCI compliant. Powered by Gemini and backed by Nuitee Connect's 3M+ property inventory, the widget handles the full journey from search to confirmed booking — without you writing any AI or booking logic.\n\n***\n\n## Embedding the Widget\n\nThe embed snippet is available directly in your agency dashboard under **Whitelabel → Chatbot**. Copy the snippet and paste it into the `<head>` or before the closing `</body>` tag of any page where you want the chatbot to appear.\n\n```html\n<script src=\"https://components.liteapi.travel/chatbot/v1.js?liteApiKey=YOUR_API_KEY\" async></script>\n```\n\nYour API key is automatically included in the snippet shown in the dashboard. Use the **sandbox snippet** during testing and switch to the **production snippet** when going live.\n\nThe snippet can also be deployed via **Google Tag Manager** — add it as a Custom HTML tag and set it to fire on the pages where you want the chatbot to appear.\n\n***\n\n## Branding & Customisation\n\nAll branding is configured through the **Whitelabel → Chatbot** page in the agency dashboard. Changes are reflected in the live preview before you save.\n\n### Logo\n\nUpload your brand logo to display in the chatbot header. Accepted formats: PNG or JPG, max 500 KB. The logo is hosted by Nuitee Connect and served via CDN.\n\n### Widget Title\n\nThe title text shown in the chatbot header. Defaults to `Booking Assistant`.\n\n### Primary Colour\n\nThe accent colour used for the chat header, user message bubbles, buttons, and interactive elements. Choose from a set of presets or enter a custom hex value.\n\n### Font\n\nThe typeface used throughout the widget. Available options:\n\n* Inter *(default)*\n* DM Sans\n* Plus Jakarta Sans\n* Nunito Sans\n* Lato\n* Open Sans\n* Poppins\n* Roboto\n* Source Sans 3\n* Manrope\n\nAll fonts are loaded from Google Fonts at runtime.\n\n### Corner Radius\n\nControls the roundness of cards, buttons, and the widget frame itself:\n\n| Option | Description                  |\n| ------ | ---------------------------- |\n| Sharp  | Square corners (`0px`)       |\n| Soft   | Slightly rounded (`6px`)     |\n| Softer | Rounded *(default)* (`12px`) |\n| Round  | Pill-style rounding (`20px`) |\n\n***\n\n## Personalities\n\nPersonalities let you define distinct AI personas for different member tiers, card products, or travel segments — each with its own tone, hotel preferences, and spending profile.\n\nGo to **Whitelabel → Chatbot → Personalities** and click **New personality** to create one.\n\n### What you can configure per personality\n\n**Identity**\n\n| Field               | Description                                                                                     |\n| ------------------- | ----------------------------------------------------------------------------------------------- |\n| Name                | Required. Shown to admins and, if the picker is enabled, to end users.                          |\n| Description         | Internal note for admins only — not shown in the widget.                                        |\n| Default personality | The persona used when no other is selected for a user. Only one personality can be the default. |\n\n**AI behaviour**\n\n| Field         | Description                                                                                                                                                               |\n| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| System prompt | Free-text instructions that shape the assistant's tone and priorities for this persona — for example, luxury focus, cardholder credits, or preferred destination regions. |\n\n**Member profile**\n\n| Field                    | Description                                                                     |\n| ------------------------ | ------------------------------------------------------------------------------- |\n| Member status name       | Label for this tier, e.g. \"Platinum cardholders\".                               |\n| Status perks & benefits  | Freeform list of perks the assistant can reference when making recommendations. |\n| Monthly card spend (USD) | Used to calibrate spending-level recommendations.                               |\n\n**Accommodation preferences**\n\n| Field                      | Description                                             |\n| -------------------------- | ------------------------------------------------------- |\n| Star rating (min / max)    | Filters hotel recommendations to a star range (1–5).    |\n| Preferred hotel chains     | Chains the assistant should favour in recommendations.  |\n| Excluded hotel chains      | Chains the assistant should not recommend.              |\n| Nightly budget (min / max) | Budget range used to rank and filter results.           |\n| Currency                   | Budget currency — USD, EUR, GBP, CAD, AUD, CHF, or JPY. |\n\n**Travel preferences**\n\n| Field                            | Description                                                   |\n| -------------------------------- | ------------------------------------------------------------- |\n| Travel purpose                   | Leisure, Business, or Both.                                   |\n| Preferred regions / destinations | Destinations the assistant should prioritise.                 |\n| Room type preference             | Any, Standard, Superior, or Suite.                            |\n| Breakfast preference             | Any, breakfast included preferred, or breakfast not required. |\n\n### Personality picker\n\nWhen you have two or more personalities, a **Let users choose a personality** toggle appears on the Personalities tab. When enabled, a selector is shown in the chatbot header so users can switch personas themselves. The personality marked as default is pre-selected.\n\nIf this toggle is off, the default personality is always used and users see no selector.\n\n## Guardrails\n\nGuardrails are policy rules that constrain what the assistant will discuss. They are injected into the model's system prompt and apply across all conversations on your account.\n\nGo to **Whitelabel → Chatbot → Guardrails** to configure them.\n\n### Sensitive topics\n\n| Toggle                 | Effect                                                                                                                               |\n| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |\n| Block political topics | The assistant avoids partisan or electoral discussion and steers the conversation back to travel and booking.                        |\n| Block religious topics | The assistant avoids theological debate. Cultural travel etiquette can still be covered using the additional guardrails field below. |\n\n### Safety and liability\n\n| Toggle                        | Effect                                                                                                                         |\n| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |\n| Avoid medical advice          | The assistant does not provide diagnoses, prescriptions, or treatment recommendations, and suggests consulting a professional. |\n| Avoid legal advice            | The assistant does not offer binding legal interpretation and limits itself to general travel information.                     |\n| Block adult or sexual content | The assistant keeps all responses brand-safe and suitable for a broad audience.                                                |\n\n### Brand and responses\n\n| Toggle                                          | Effect                                                                                                 |\n| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------ |\n| Do not discuss or promote competitor products   | The assistant focuses on your programme, your partners, and Nuitee Connect booking flows.              |\n| Do not invent prices, availability, or policies | The assistant only cites information it can verify from live data or APIs, and says so when it cannot. |\n\n### Additional guardrails\n\nA free-text field for rules not covered by the toggles above — banned phrases, specific tone requirements, regional restrictions, or any organisation-specific policy. This text is appended to the model's instructions.\n\n## Booking Flow\n\n1. **Search** — User describes their trip. The AI finds matching hotels and fetches live rates.\n2. **Compare** — Hotel cards with star ratings, guest scores, amenities, and nightly rates appear in the chat. Users can expand any card for photos, room types, and full details.\n3. **Select** — User picks a rate and clicks Book.\n4. **Guest details** — A form collects the lead guest's name, email, and phone number.\n5. **Payment** — User enters their payment details to complete the booking.\n6. **Confirmation** — The booking is confirmed and the widget displays the booking reference.\n\n***\n\n## Sandbox vs Production\n\nThe dashboard toggle between sandbox and production controls which API key is embedded in the snippet.\n\n| Mode       | ehaviour                                                             |\n| ---------- | -------------------------------------------------------------------- |\n| Sandbox    | Uses your sandbox key. No real charges — use Stripe test cards.      |\n| Production | Uses your production key. Live inventory, live rates, real payments. |\n\nAlways test with sandbox mode before embedding the production snippet on a live site.\n\n## Enabling the Chatbot on a Whitelabel Site\n\nIf you have a whitelabel site powered by Nuitee Connect, you can surface the chatbot there with two steps: one in your Nuitee Connect dashboard and one in the Whitelabel settings.\n\n### Step 1 — Enable from the Nuitee Connect Dashboard\n\nIn your Nuitee Connect Dashboard, go to **Whitelabel → Chatbot → Settings** and turn on the **Show on my whitelabel** toggle.\n\nThis makes the chatbot available to all whitelabel sites linked to your account. It does not automatically activate the chatbot on any individual site — that is controlled per site in the Whitelabel settings (step 2).\n\n### Step 2 — Activate per site in the Whitelabel settings\n\nIn the Whitelabel settings, go to **Settings → Configuration** and scroll to the **AI Chatbot** section.\n\n> **Note:** The controls in this section remain disabled until the agency-level toggle in step 1 is enabled. If you see a message saying the chatbot has not been enabled in the Nuitee Connect dashboard, complete step 1 first.\n\n| Setting                       | Description                                                                    |\n| ----------------------------- | ------------------------------------------------------------------------------ |\n| Enable AI chatbot             | Shows the AI booking assistant on hotel pages of this whitelabel site.         |\n| Inherit whitelabel appearance | Uses your site's colours, font, border radius, and logo in the chatbot widget. |\n\nToggle **Enable AI chatbot** to turn the assistant on for the site. Once enabled, you can optionally turn on **Inherit whitelabel appearance** to automatically apply your whitelabel branding to the chatbot — no additional branding configuration needed.",
+   "media": [],
+   "group": "API Reference: Building with AI",
+   "order": 98
+  }
+ ]
+}
