@@ -59,7 +59,10 @@ export const ModelName = {
   Tenant: 'Tenant',
   HotelCache: 'HotelCache',
   Voucher: 'Voucher',
-  SessionLog: 'SessionLog'
+  SessionLog: 'SessionLog',
+  Agent: 'Agent',
+  OpsTransaction: 'OpsTransaction',
+  OpsEvent: 'OpsEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -256,6 +259,46 @@ export const SessionLogScalarFieldEnum = {
 } as const
 
 export type SessionLogScalarFieldEnum = (typeof SessionLogScalarFieldEnum)[keyof typeof SessionLogScalarFieldEnum]
+
+
+export const AgentScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type AgentScalarFieldEnum = (typeof AgentScalarFieldEnum)[keyof typeof AgentScalarFieldEnum]
+
+
+export const OpsTransactionScalarFieldEnum = {
+  id: 'id',
+  productType: 'productType',
+  agentId: 'agentId',
+  clientReference: 'clientReference',
+  prebookId: 'prebookId',
+  transactionId: 'transactionId',
+  bookingId: 'bookingId',
+  voucherCode: 'voucherCode',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OpsTransactionScalarFieldEnum = (typeof OpsTransactionScalarFieldEnum)[keyof typeof OpsTransactionScalarFieldEnum]
+
+
+export const OpsEventScalarFieldEnum = {
+  id: 'id',
+  opsTransactionId: 'opsTransactionId',
+  step: 'step',
+  requestJson: 'requestJson',
+  responseJson: 'responseJson',
+  httpStatus: 'httpStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type OpsEventScalarFieldEnum = (typeof OpsEventScalarFieldEnum)[keyof typeof OpsEventScalarFieldEnum]
 
 
 export const SortOrder = {

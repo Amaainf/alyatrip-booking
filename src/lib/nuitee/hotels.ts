@@ -408,7 +408,7 @@ export async function prebookRate(
   return nuiteePost<{ data: PrebookResponse }>(
     "/rates/prebook",
     body,
-    { ...options, query: { timeout, includeCreditBalance } },
+    { ...options, host: "book", query: { timeout, includeCreditBalance } },
   );
 }
 
@@ -431,7 +431,7 @@ export async function bookRate(
   return nuiteePost<{ data: BookResponse }>(
     "/rates/book",
     params,
-    { ...options, pci: needsPci },
+    { ...options, pci: needsPci, host: needsPci ? "api" : "book" },
   );
 }
 
@@ -444,7 +444,7 @@ export async function getBooking(
   return nuiteeGet<{ data: unknown }>(
     `/bookings/${encodeURIComponent(bookingId)}`,
     { timeout: params.timeout },
-    options,
+    { ...options, host: "book" },
   );
 }
 
@@ -464,7 +464,7 @@ export async function listBookings(
   } = {},
   options?: NuiteeOptions,
 ) {
-  return nuiteeGet<{ data: unknown[] }>("/bookings", params, options);
+  return nuiteeGet<{ data: unknown[] }>("/bookings", params, { ...options, host: "book" });
 }
 
 /** GET /bookings/ — list all bookings, filtered by date range and status. */
@@ -481,7 +481,7 @@ export async function listAllBookings(
   } = {},
   options?: NuiteeOptions,
 ) {
-  return nuiteeGet<{ data: unknown[] }>("/bookings/", params, options);
+  return nuiteeGet<{ data: unknown[] }>("/bookings/", params, { ...options, host: "book" });
 }
 
 /** GET /prebooks/{prebookId} — retrieve a prebook. */
@@ -493,7 +493,7 @@ export async function getPrebook(
   return nuiteeGet<{ data: unknown }>(
     `/prebooks/${encodeURIComponent(prebookId)}`,
     params,
-    options,
+    { ...options, host: "book" },
   );
 }
 
@@ -509,7 +509,7 @@ export async function amendBookingDates(
   return nuiteePost<{ data: unknown }>(
     `/bookings/${encodeURIComponent(bookingId)}/alternative-prebooks`,
     params,
-    options,
+    { ...options, host: "book" },
   );
 }
 
@@ -522,7 +522,7 @@ export async function amendBookingGuests(
   return nuiteeFetch<{ data: unknown }>(
     `/bookings/${encodeURIComponent(bookingId)}/amend`,
     { method: "PUT", body: JSON.stringify(params) },
-    options,
+    { ...options, host: "book" },
   );
 }
 
@@ -535,7 +535,7 @@ export async function cancelBooking(
   return nuiteeFetch<{ data: unknown }>(
     `/bookings/${encodeURIComponent(bookingId)}`,
     { method: "PUT", query: params },
-    options,
+    { ...options, host: "book" },
   );
 }
 
@@ -557,5 +557,5 @@ export async function rebookRate(
   },
   options?: NuiteeOptions,
 ) {
-  return nuiteePost<{ data: BookResponse }>("/rates/rebook", params, options);
+  return nuiteePost<{ data: BookResponse }>("/rates/rebook", params, { ...options, host: "book" });
 }

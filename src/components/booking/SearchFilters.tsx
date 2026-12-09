@@ -31,7 +31,20 @@ interface Props {
   onMinRating: (r: number | null) => void;
   starRating: string | null;
   onStarRating: (s: string | null) => void;
+  board: string | null;
+  onBoard: (b: string | null) => void;
+  refundable: "all" | "yes" | "no";
+  onRefundable: (r: "all" | "yes" | "no") => void;
 }
+
+const BOARDS: { id: string | null; label: string }[] = [
+  { id: null, label: "Toutes" },
+  { id: "RO", label: "Chambre seule" },
+  { id: "BI", label: "Petit-déjeuner" },
+  { id: "HB", label: "Demi-pension" },
+  { id: "FB", label: "Pension complète" },
+  { id: "AI", label: "Tout compris" },
+];
 
 /**
  * Maps a facility name to an icon. The API does not always send an icon
@@ -91,6 +104,10 @@ export default function SearchFilters({
   onMinRating,
   starRating,
   onStarRating,
+  board,
+  onBoard,
+  refundable,
+  onRefundable,
 }: Props) {
   const [facilities, setFacilities] = useState<Facet[]>([]);
   const [loading, setLoading] = useState(true);
@@ -143,13 +160,19 @@ export default function SearchFilters({
           <MapPin className="h-4 w-4 text-gold-600" />
           Filters
         </h2>
-        {value.length > 0 || minRating !== null || starRating !== null ? (
+        {value.length > 0 ||
+        minRating !== null ||
+        starRating !== null ||
+        board !== null ||
+        refundable !== "all" ? (
           <button
             type="button"
             onClick={() => {
               onChange([]);
               onMinRating(null);
               onStarRating(null);
+              onBoard(null);
+              onRefundable("all");
             }}
             className="text-[12.5px] font-medium text-ink-400 transition hover:text-ink-700"
           >
@@ -176,6 +199,56 @@ export default function SearchFilters({
               }`}
             >
               {s === null ? "Any" : `${s}★`}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 border-t border-ink-100 pt-4">
+        <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
+          Pension
+        </p>
+        <div className="mt-2.5 flex flex-col gap-1.5">
+          {BOARDS.map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              onClick={() => onBoard(b.id)}
+              className={`rounded-lg border px-3 py-1.5 text-left text-[13px] font-medium transition ${
+                board === b.id
+                  ? "border-ink-900 bg-ink-900 text-white"
+                  : "border-ink-200 text-ink-600 hover:border-ink-400"
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 border-t border-ink-100 pt-4">
+        <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
+          Remboursable
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {(
+            [
+              ["all", "Tous"],
+              ["yes", "Oui"],
+              ["no", "Non"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onRefundable(id)}
+              className={`rounded-lg border px-3 py-1.5 text-[13px] font-medium transition ${
+                refundable === id
+                  ? "border-ink-900 bg-ink-900 text-white"
+                  : "border-ink-200 text-ink-600 hover:border-ink-400"
+              }`}
+            >
+              {label}
             </button>
           ))}
         </div>

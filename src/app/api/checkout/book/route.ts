@@ -8,6 +8,7 @@ import {
   logCall,
   markSessionFailed,
 } from "@/lib/booking/prebook";
+import { appendOpsEvent, saveBookingRecord } from "@/lib/booking/record";
 
 export const runtime = "nodejs";
 
@@ -48,6 +49,7 @@ const BodySchema = z.object({
   holder: HolderSchema,
   guests: z.array(GuestSchema).min(1),
   metadata: MetadataSchema.optional(),
+  transactionId: z.string().min(1).optional(),
   /** spec: up to 12 key/value labels persisted with the booking */
   customTags: z.record(z.string(), z.string()).optional(),
   environment: z.enum(["sandbox", "production"]).default("sandbox"),
@@ -80,11 +82,19 @@ export async function POST(req: Request) {
 
   const body = parsed.data;
 
-  // Idempotency — a booking for this client reference already exists.
-  const existingBooking = await prisma.booking.findUnique({
-    where: { clientReference: body.clientReference },
-    include: { payment: true },
-  });
+  let existingBooking: { supplierBookingId: string | null; status: string } | null = null;
+  let session: { id: string; transactionId: string | null; product: "HOTEL" | "FLIGHT" | "EXPERIENCE" | "ESIM"; hotelId: string | null; rateId: string | null; offerId: string | null; price: number | null; currency: string | null; secretKey: string | null } | null = null;
+  try {
+    existingBooking = await prisma.booking.findUnique({
+      where: { clientReference: body.clientReference },
+    });
+    session = await prisma.prebookSession.findUnique({
+      where: { clientReference: body.clientReference },
+    });
+  } catch {
+    existingBooking = null;
+    session = null;
+  }
 
   if (existingBooking && existingBooking.status === "CONFIRMED") {
     return NextResponse.json({
@@ -94,11 +104,9 @@ export async function POST(req: Request) {
     });
   }
 
-  const session = await prisma.prebookSession.findUnique({
-    where: { clientReference: body.clientReference },
-  });
+  const transactionId = session?.transactionId || body.transactionId;
 
-  if (!session?.transactionId) {
+  if (!transactionId) {
     return NextResponse.json(
       {
         error: "no_transaction",
@@ -116,7 +124,7 @@ export async function POST(req: Request) {
     guests: body.guests,
     metadata: body.metadata,
     customTags: body.customTags,
-    payment: { method: "TRANSACTION_ID", transactionId: session.transactionId },
+    payment: { method: "TRANSACTION_ID", transactionId },
   };
 
   try {
@@ -130,7 +138,7 @@ export async function POST(req: Request) {
         customTags: body.customTags,
         payment: {
           method: "TRANSACTION_ID",
-          transactionId: session.transactionId,
+          transactionId,
         },
       },
       { environment: body.environment },
@@ -138,6 +146,24 @@ export async function POST(req: Request) {
 
     const data = response.data;
 
+    try {
+      await saveBookingRecord(data.bookingId, "hotel", {
+        bookingId: data.bookingId,
+        status: data.status,
+        price: data.price ?? session?.price,
+        currency: data.currency ?? session?.currency,
+        hotelId: session?.hotelId,
+        prebookId: body.prebookId,
+        clientReference: body.clientReference,
+        holder: body.holder,
+        guests: body.guests,
+      });
+    } catch {
+      // The supplier booking id is still returned.
+    }
+
+    if (session) {
+    try {
     const booking = await prisma.booking.upsert({
       where: { clientReference: body.clientReference },
       create: {
@@ -174,7 +200,7 @@ export async function POST(req: Request) {
       create: {
         prebookId: session.id,
         bookingId: booking.id,
-        transactionId: session.transactionId,
+        transactionId,
         paymentIntentId: session.secretKey?.split("_secret_")[0],
         method: "TRANSACTION_ID",
         status: "SUCCEEDED",
@@ -196,13 +222,36 @@ export async function POST(req: Request) {
       durationMs: Date.now() - started,
     });
 
+    } catch {
+      // The file copy is already written. The supplier id is still returned.
+    }
+    }
+
     return NextResponse.json({
       bookingId: data.bookingId,
-      status: booking.status,
+      status: data.status ?? "CONFIRMED",
     });
   } catch (error) {
     const classified = classifyBookingError(error);
     const status = error instanceof NuiteeApiError ? error.status : 500;
+    const apiMessage =
+      error instanceof NuiteeApiError
+        ? error.body?.description || error.body?.message || error.message
+        : error instanceof Error
+          ? error.message
+          : "book failed";
+    try {
+      await appendOpsEvent({
+        at: new Date().toISOString(),
+        step: "book",
+        clientReference: body.clientReference,
+        status,
+        code: error instanceof NuiteeApiError ? error.body?.code : undefined,
+        message: apiMessage,
+      });
+    } catch {
+      // The API error is still returned.
+    }
 
     await logCall({
       prebookId: body.prebookId,

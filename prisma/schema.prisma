@@ -371,3 +371,74 @@ model SessionLog {
   @@index([step])
   @@index([createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────
+// OPS — agent correlation for hotel and flight checkout
+// Indexes: transactionId, prebookId, bookingId, (agentId, createdAt)
+// requestJson / responseJson are JSON text. secretKey is redacted.
+// ─────────────────────────────────────────────────────────────
+
+enum OpsProduct {
+  HOTEL
+  FLIGHT
+}
+
+enum OpsStatus {
+  PREBOOKED
+  PAYMENT_PENDING
+  PAID
+  BOOKED
+  FAILED
+}
+
+enum OpsStep {
+  HOTEL_PREBOOK
+  HOTEL_BOOK
+  FLIGHT_PREBOOK
+  FLIGHT_BOOK
+  VOUCHER_CREATE
+  VOUCHER_UPDATE
+}
+
+model Agent {
+  id    String  @id
+  email String? @unique
+  name  String?
+
+  transactions OpsTransaction[]
+  createdAt    DateTime         @default(now())
+}
+
+model OpsTransaction {
+  id              String     @id @default(uuid())
+  productType     OpsProduct
+  agentId         String
+  agent           Agent      @relation(fields: [agentId], references: [id])
+  clientReference String?
+  prebookId       String
+  transactionId   String
+  bookingId       String?
+  voucherCode     String?
+  status          OpsStatus
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  events          OpsEvent[]
+
+  @@index([transactionId])
+  @@index([prebookId])
+  @@index([bookingId])
+  @@index([agentId, createdAt])
+}
+
+model OpsEvent {
+  id               String         @id @default(uuid())
+  opsTransactionId String
+  transaction      OpsTransaction @relation(fields: [opsTransactionId], references: [id])
+  step             OpsStep
+  requestJson      String
+  responseJson     String
+  httpStatus       Int
+  createdAt        DateTime       @default(now())
+
+  @@index([opsTransactionId, createdAt])
+}

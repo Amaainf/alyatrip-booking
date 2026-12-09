@@ -67,3 +67,34 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const OpsProduct = {
+  HOTEL: 'HOTEL',
+  FLIGHT: 'FLIGHT'
+} as const
+
+export type OpsProduct = (typeof OpsProduct)[keyof typeof OpsProduct]
+
+
+export const OpsStatus = {
+  PREBOOKED: 'PREBOOKED',
+  PAYMENT_PENDING: 'PAYMENT_PENDING',
+  PAID: 'PAID',
+  BOOKED: 'BOOKED',
+  FAILED: 'FAILED'
+} as const
+
+export type OpsStatus = (typeof OpsStatus)[keyof typeof OpsStatus]
+
+
+export const OpsStep = {
+  HOTEL_PREBOOK: 'HOTEL_PREBOOK',
+  HOTEL_BOOK: 'HOTEL_BOOK',
+  FLIGHT_PREBOOK: 'FLIGHT_PREBOOK',
+  FLIGHT_BOOK: 'FLIGHT_BOOK',
+  VOUCHER_CREATE: 'VOUCHER_CREATE',
+  VOUCHER_UPDATE: 'VOUCHER_UPDATE'
+} as const
+
+export type OpsStep = (typeof OpsStep)[keyof typeof OpsStep]

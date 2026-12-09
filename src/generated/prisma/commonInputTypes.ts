@@ -301,6 +301,57 @@ export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
 }
 
+export type EnumOpsProductFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsProduct | Prisma.EnumOpsProductFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsProductFilter<$PrismaModel> | $Enums.OpsProduct
+}
+
+export type EnumOpsStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStatus | Prisma.EnumOpsStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel> | $Enums.OpsStatus
+}
+
+export type EnumOpsProductWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsProduct | Prisma.EnumOpsProductFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsProductWithAggregatesFilter<$PrismaModel> | $Enums.OpsProduct
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsProductFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsProductFilter<$PrismaModel>
+}
+
+export type EnumOpsStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStatus | Prisma.EnumOpsStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStatusWithAggregatesFilter<$PrismaModel> | $Enums.OpsStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel>
+}
+
+export type EnumOpsStepFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStep | Prisma.EnumOpsStepFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStepFilter<$PrismaModel> | $Enums.OpsStep
+}
+
+export type EnumOpsStepWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStep | Prisma.EnumOpsStepFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStepWithAggregatesFilter<$PrismaModel> | $Enums.OpsStep
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsStepFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsStepFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -588,6 +639,57 @@ export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumOpsProductFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsProduct | Prisma.EnumOpsProductFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsProductFilter<$PrismaModel> | $Enums.OpsProduct
+}
+
+export type NestedEnumOpsStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStatus | Prisma.EnumOpsStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel> | $Enums.OpsStatus
+}
+
+export type NestedEnumOpsProductWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsProduct | Prisma.EnumOpsProductFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsProduct[] | Prisma.ListEnumOpsProductFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsProductWithAggregatesFilter<$PrismaModel> | $Enums.OpsProduct
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsProductFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsProductFilter<$PrismaModel>
+}
+
+export type NestedEnumOpsStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStatus | Prisma.EnumOpsStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStatus[] | Prisma.ListEnumOpsStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStatusWithAggregatesFilter<$PrismaModel> | $Enums.OpsStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumOpsStepFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStep | Prisma.EnumOpsStepFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStepFilter<$PrismaModel> | $Enums.OpsStep
+}
+
+export type NestedEnumOpsStepWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.OpsStep | Prisma.EnumOpsStepFieldRefInput<$PrismaModel>
+  in?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  notIn?: $Enums.OpsStep[] | Prisma.ListEnumOpsStepFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumOpsStepWithAggregatesFilter<$PrismaModel> | $Enums.OpsStep
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumOpsStepFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumOpsStepFilter<$PrismaModel>
 }
 
 

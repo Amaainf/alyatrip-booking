@@ -1,17 +1,26 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowUpDown,
-  BaggageClaim,
   Clock,
   Loader2,
-  Luggage,
   Plane,
   Users,
 } from "lucide-react";
+import { formatMoney } from "@/lib/booking/stay";
+import {
+  bagLabel,
+  cabinKey,
+  hasCheckedBag,
+  journeyOffers,
+  maxStops,
+  offerCabin,
+  saveFlightPick,
+  type FlightJourneyView,
+  type FlightOfferView,
+} from "@/lib/booking/flight-view";
 
 /* ─────────────────────────────────────────────────────────────
    API payload types (mirrors src/lib/nuitee/flights.ts)
@@ -64,22 +73,12 @@ interface Offer {
       };
     };
   };
-  baggage?: {
-    hasCarryOnBag?: boolean;
-    hasCheckedBag?: boolean;
-    included?: {
-      bagType?: string;
-      description?: string;
-      pieces?: number;
-      weightKg?: number;
-    }[];
-  };
-  terms?: {
-    changeable?: boolean;
-    refundable?: boolean;
-    summary?: { level?: string; message?: string }[];
-  };
-  fare?: { family?: string; seatsRemaining?: number };
+  baggage?: FlightOfferView["baggage"];
+  terms?: FlightOfferView["terms"];
+  fare?: FlightOfferView["fare"];
+  seats?: FlightOfferView["seats"];
+  segmentAmenities?: FlightOfferView["segmentAmenities"];
+  segmentFares?: FlightOfferView["segmentFares"];
 }
 
 interface Journey {
@@ -165,7 +164,26 @@ function formatPrice(amount: number | undefined, currency?: string): string | nu
 
 type SortKey = "price" | "duration" | "departure";
 
+type StopFilter = "all" | "direct" | "one";
+type RefundFilter = "all" | "yes" | "no";
+type BagFilter = "all" | "checked";
+type CabinFilter = "all" | "economy" | "premium" | "business" | "first";
+
+function offerMatches(
+  offer: Offer,
+  refundable: RefundFilter,
+  bag: BagFilter,
+  cabin: CabinFilter,
+) {
+  if (refundable === "yes" && offer.terms?.refundable !== true) return false;
+  if (refundable === "no" && offer.terms?.refundable !== false) return false;
+  if (bag === "checked" && !hasCheckedBag(offer)) return false;
+  if (cabin !== "all" && cabinKey(offerCabin(offer)) !== cabin) return false;
+  return true;
+}
+
 export default function FlightsResults() {
+  const router = useRouter();
   const params = useSearchParams();
 
   const origin = params.get("origin") ?? "";
@@ -173,11 +191,26 @@ export default function FlightsResults() {
   const checkin = params.get("checkin") ?? "";
   const returnDate = params.get("returnDate") ?? "";
   const adults = params.get("adults") ?? "1";
+  const airlineQuery = (params.get("airlines") ?? "").toUpperCase();
+  const [airlineQuerySeen, setAirlineQuerySeen] = useState(airlineQuery);
+  const [airlinesOn, setAirlinesOn] = useState<string[]>(
+    airlineQuery.split(",").map((s) => s.trim()).filter((s) => /^[A-Z0-9]{2}$/.test(s)),
+  );
+  if (airlineQuery !== airlineQuerySeen) {
+    setAirlineQuerySeen(airlineQuery);
+    setAirlinesOn(
+      airlineQuery.split(",").map((s) => s.trim()).filter((s) => /^[A-Z0-9]{2}$/.test(s)),
+    );
+  }
 
   const [journeys, setJourneys] = useState<Journey[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [sort, setSort] = useState<SortKey>("price");
+  const [stops, setStops] = useState<StopFilter>("all");
+  const [refundable, setRefundable] = useState<RefundFilter>("all");
+  const [bag, setBag] = useState<BagFilter>("all");
+  const [cabin, setCabin] = useState<CabinFilter>("all");
 
   // Reference data (logos, full airport names) resolved by IATA code.
   const [airlines, setAirlines] = useState<AirlineRef[]>([]);
@@ -310,7 +343,20 @@ export default function FlightsResults() {
 
   /** The sorted list shown to the guest. */
   const sorted = useMemo(() => {
-    const list = [...journeys];
+    const list = journeys.filter((j) => {
+      if (stops !== "all") {
+        const n = maxStops(j.segments);
+        if (stops === "direct" && n !== 0) return false;
+        if (stops === "one" && n > 1) return false;
+      }
+      if (airlinesOn.length) {
+        const code = (j.segments?.[0]?.carrier?.marketingCode ?? "").toUpperCase();
+        if (!airlinesOn.includes(code)) return false;
+      }
+      return journeyOffers(j as FlightJourneyView).some((o) =>
+        offerMatches(o as Offer, refundable, bag, cabin),
+      );
+    });
 
     if (sort === "price") {
       list.sort((a, b) => {
@@ -337,7 +383,21 @@ export default function FlightsResults() {
     }
 
     return list;
-  }, [journeys, sort]);
+  }, [journeys, sort, stops, refundable, bag, cabin, airlinesOn]);
+
+  const carrierChoices = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const j of journeys) {
+      const carrier = j.segments?.[0]?.carrier;
+      const code = (carrier?.marketingCode ?? "").toUpperCase();
+      if (code) map.set(code, carrier?.marketingName || code);
+    }
+    return [...map.entries()].sort((a, b) => {
+      const rank = (code: string) => (code === "AH" ? 0 : code === "TK" ? 1 : 2);
+      const byRank = rank(a[0]) - rank(b[0]);
+      return byRank !== 0 ? byRank : a[1].localeCompare(b[1]);
+    });
+  }, [journeys]);
 
   const travellerLabel = `${adults} traveller${adults === "1" ? "" : "s"}`;
 
@@ -395,6 +455,9 @@ export default function FlightsResults() {
             ))}
           </select>
         </label>
+        {airlinesOn.length > 0 ? (
+          <input type="hidden" name="airlines" value={airlinesOn.join(",")} />
+        ) : null}
         <button
           type="submit"
           className="bk-cta justify-center px-6 py-2.5 sm:self-end"
@@ -404,7 +467,91 @@ export default function FlightsResults() {
         </button>
       </form>
 
-      <div className="mt-10">
+      <div className="mt-10 grid gap-8 lg:grid-cols-[240px_1fr]">
+        <aside className="bk-card h-fit p-5 lg:sticky lg:top-24">
+          <h2 className="text-[15px] font-semibold text-ink-900">Filtres</h2>
+          <FilterGroup
+            label="Escales"
+            value={stops}
+            onChange={setStops}
+            options={[
+              ["all", "Toutes"],
+              ["direct", "Direct"],
+              ["one", "1 escale max"],
+            ]}
+          />
+          <FilterGroup
+            label="Cabine"
+            value={cabin}
+            onChange={setCabin}
+            options={[
+              ["all", "Toutes"],
+              ["economy", "Économique"],
+              ["premium", "Premium"],
+              ["business", "Affaires"],
+              ["first", "Première"],
+            ]}
+          />
+          <FilterGroup
+            label="Remboursable"
+            value={refundable}
+            onChange={setRefundable}
+            options={[
+              ["all", "Tous"],
+              ["yes", "Oui"],
+              ["no", "Non"],
+            ]}
+          />
+          <FilterGroup
+            label="Bagage soute"
+            value={bag}
+            onChange={setBag}
+            options={[
+              ["all", "Tous"],
+              ["checked", "Inclus"],
+            ]}
+          />
+          {carrierChoices.length > 0 ? (
+            <div className="mt-4 border-t border-ink-100 pt-3">
+              <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
+                Compagnie
+              </p>
+              <div className="mt-2 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setAirlinesOn([])}
+                  className={`rounded-lg border px-3 py-1.5 text-left text-[13px] font-medium ${
+                    airlinesOn.length === 0
+                      ? "border-ink-900 bg-ink-900 text-white"
+                      : "border-ink-200 text-ink-600"
+                  }`}
+                >
+                  Toutes
+                </button>
+                {carrierChoices.map(([code, name]) => {
+                  const on = airlinesOn.includes(code);
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() =>
+                        setAirlinesOn((cur) =>
+                          cur.includes(code) ? cur.filter((c) => c !== code) : [...cur, code],
+                        )
+                      }
+                      className={`rounded-lg border px-3 py-1.5 text-left text-[13px] font-medium ${
+                        on ? "border-ink-900 bg-ink-900 text-white" : "border-ink-200 text-ink-600"
+                      }`}
+                    >
+                      {name} ({code})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+        </aside>
+        <div>
         {loading ? (
           <div className="flex items-center gap-2 text-[14px] text-ink-400">
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -418,10 +565,12 @@ export default function FlightsResults() {
           </div>
         ) : null}
 
-        {!loading && !error && journeys.length === 0 ? (
+        {!loading && !error && sorted.length === 0 ? (
           <div className="rounded-xl border border-ink-200 bg-white px-5 py-10 text-center">
             <p className="text-[15px] font-medium text-ink-800">
-              No flights found on this route
+              {journeys.length === 0
+                ? "No flights found on this route"
+                : "Aucun vol pour ces filtres"}
             </p>
             <p className="mt-1.5 text-[13.5px] text-ink-500">
               Try another date or a different destination.
@@ -429,10 +578,10 @@ export default function FlightsResults() {
           </div>
         ) : null}
 
-        {journeys.length > 0 ? (
+        {sorted.length > 0 ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-[13.5px] text-ink-500">
-              {journeys.length} flight{journeys.length > 1 ? "s" : ""} found
+              {sorted.length} vols
             </p>
 
             <div className="flex items-center gap-1.5">
@@ -464,7 +613,10 @@ export default function FlightsResults() {
 
         <div className="flex flex-col gap-3">
           {sorted.slice(0, 40).map((j, i) => {
-            const offer = j.cheapestOffer;
+            const offer =
+              journeyOffers(j as FlightJourneyView).find((o) =>
+                offerMatches(o as Offer, refundable, bag, cabin),
+              ) ?? j.cheapestOffer;
             const segments = j.segments ?? [];
             const price = offer?.pricing?.display;
             const perAdult = price?.perPassenger?.adult;
@@ -583,37 +735,36 @@ export default function FlightsResults() {
                     );
                   })}
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-400">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12.5px] text-ink-500">
                     <span className="flex items-center gap-1.5">
                       <Users className="h-3.5 w-3.5" />
                       {travellerLabel}
                     </span>
+                    {offerCabin(offer ?? {}) ? (
+                      <span>{offerCabin(offer ?? {})}</span>
+                    ) : null}
+                    {offer?.fare?.family ? <span>{offer.fare.family}</span> : null}
                     {bags.length > 0 ? (
-                      <span className="flex items-center gap-1.5">
-                        <Luggage className="h-3.5 w-3.5" />
+                      <span>
                         {bags
-                          .map(
-                            (b) =>
-                              `${b.pieces ?? 1}× ${b.bagType ?? "bag"}${
-                                b.weightKg ? ` ${b.weightKg}kg` : ""
-                              }`,
-                          )
-                          .join(", ")}
+                          .map((b) => bagLabel(b.bagType, b.description))
+                          .filter((v, n, a) => a.indexOf(v) === n)
+                          .join(" · ")}
                       </span>
-                    ) : offer?.baggage?.hasCarryOnBag ? (
-                      <span className="flex items-center gap-1.5">
-                        <BaggageClaim className="h-3.5 w-3.5" />
-                        Cabin bag included
-                      </span>
+                    ) : (
+                      <span>Sans bagage inclus</span>
+                    )}
+                    {(offer?.baggage?.paid?.length ?? 0) > 0 ? (
+                      <span>{offer?.baggage?.paid?.length} extras bagages</span>
                     ) : null}
+                    <span className={offer?.terms?.refundable ? "text-emerald-700" : "text-ink-400"}>
+                      {offer?.terms?.refundable ? "Remboursable" : "Non remboursable"}
+                    </span>
+                    <span>
+                      {offer?.terms?.changeable ? "Modifiable" : "Non modifiable"}
+                    </span>
                     {totalStops === 0 && segments.length > 0 ? (
-                      <span className="text-emerald-600">Direct</span>
-                    ) : null}
-                    {offer?.terms?.refundable ? (
-                      <span className="text-emerald-600">Refundable</span>
-                    ) : null}
-                    {offer?.fare?.family ? (
-                      <span>Fare: {offer.fare.family}</span>
+                      <span className="text-emerald-700">Direct</span>
                     ) : null}
                   </div>
                 </div>
@@ -621,36 +772,72 @@ export default function FlightsResults() {
                 <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
                   <div className="text-right">
                     <div className="text-[20px] font-bold text-ink-950">
-                      {formatPrice(price?.total, price?.currency) ?? "—"}
+                      {formatMoney(price?.total, price?.currency)}
                     </div>
-                    <div className="text-[11.5px] text-ink-400">
-                      {travellerLabel}, total
-                    </div>
-                    {perAdult && perAdult.total !== price?.total ? (
-                      <div className="text-[11.5px] text-ink-400">
-                        {formatPrice(perAdult.total, perAdult.currency)} per
-                        adult
+                    <div className="text-[11.5px] text-ink-400">total</div>
+                    {perAdult?.total != null ? (
+                      <div className="text-[12px] font-semibold text-ink-800">
+                        {formatMoney(perAdult.total, perAdult.currency ?? price?.currency)}
                       </div>
                     ) : null}
-                    {price?.taxes ? (
-                      <div className="text-[11px] text-ink-400">
-                        incl. {formatPrice(price.taxes, price.currency)} taxes
-                      </div>
+                    {perAdult?.total != null ? (
+                      <div className="text-[11.5px] text-ink-400">par passager</div>
                     ) : null}
                   </div>
                   {offer?.offerId ? (
-                    <Link
-                      href={`/booking/flights/checkout?offerId=${encodeURIComponent(offer.offerId)}&searchId=${encodeURIComponent(offer.searchId ?? "")}`}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        saveFlightPick(j, offer.offerId);
+                        router.push("/booking/flights/offer");
+                      }}
                       className="rounded-lg bg-nc-900 px-5 py-2.5 text-[13.5px] font-medium text-white transition hover:bg-nc-800"
                     >
-                      Select
-                    </Link>
+                      Voir
+                    </button>
                   ) : null}
                 </div>
               </div>
             );
           })}
         </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FilterGroup<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: T;
+  onChange: (v: T) => void;
+  options: [T, string][];
+}) {
+  return (
+    <div className="mt-4 border-t border-ink-100 pt-3">
+      <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
+        {label}
+      </p>
+      <div className="mt-2 flex flex-col gap-1.5">
+        {options.map(([id, text]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onChange(id)}
+            className={`rounded-lg border px-3 py-1.5 text-left text-[13px] font-medium ${
+              value === id
+                ? "border-ink-900 bg-ink-900 text-white"
+                : "border-ink-200 text-ink-600"
+            }`}
+          >
+            {text}
+          </button>
+        ))}
       </div>
     </div>
   );

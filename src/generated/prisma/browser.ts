@@ -66,3 +66,18 @@ export type Voucher = Prisma.VoucherModel
  * 
  */
 export type SessionLog = Prisma.SessionLogModel
+/**
+ * Model Agent
+ * 
+ */
+export type Agent = Prisma.AgentModel
+/**
+ * Model OpsTransaction
+ * 
+ */
+export type OpsTransaction = Prisma.OpsTransactionModel
+/**
+ * Model OpsEvent
+ * 
+ */
+export type OpsEvent = Prisma.OpsEventModel

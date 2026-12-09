@@ -36,6 +36,9 @@ export default function BookingHeader() {
             <Link href="/booking/manage" className="transition">
               Manage booking
             </Link>
+            <Link href="/booking/office" className="transition">
+              Backoffice
+            </Link>
             <a
               href="https://docs.alyatrip.com/doc"
               className="transition"

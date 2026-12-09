@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { boardLabel, boardMatches } from "@/lib/booking/stay";
 import {
   ArrowLeft,
   BedDouble,
@@ -259,8 +260,70 @@ function nightsBetween(checkin: string, checkout: string): number {
   return Math.max(0, Math.round((b - a) / 86400000));
 }
 
+type HotelTab = "rooms" | "hotel" | "amenities" | "info" | "reviews";
+
+interface GuestReview {
+  id?: number;
+  score?: number;
+  country?: string;
+  type?: string;
+  name?: string;
+  date?: string;
+  headline?: string;
+  pros?: string;
+  cons?: string;
+}
+
+interface ReviewSentiment {
+  categories: { name: string; rating: number; description: string }[];
+  pros: string[];
+  cons: string[];
+}
+
+const GUEST_TYPE: Record<string, string> = {
+  family_with_children: "Famille",
+  couple: "Couple",
+  solo_traveler: "Seul",
+  solo: "Seul",
+  group: "Groupe",
+  friends: "Amis",
+  business: "Affaires",
+};
+
+const REVIEW_TOPIC: Record<string, string> = {
+  Cleanliness: "Propreté",
+  Service: "Service",
+  Location: "Emplacement",
+  "Room Quality": "Chambre",
+  Amenities: "Équipements",
+  "Value for Money": "Rapport qualité-prix",
+  "Food and Beverage": "Restauration",
+  "Overall Experience": "Ensemble",
+};
+
+function reviewDate(iso?: string) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(d);
+}
+
 export default function HotelDetail({ hotelId }: { hotelId: string }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const [tab, setTab] = useState<HotelTab>("rooms");
+  const [boardFilter, setBoardFilter] = useState<string | null>(null);
+  const [refundFilter, setRefundFilter] = useState<"all" | "yes" | "no">("all");
+  const [pickedRateId, setPickedRateId] = useState<string | null>(null);
+  const [reviews, setReviews] = useState<GuestReview[] | null>(null);
+  const [sentiment, setSentiment] = useState<ReviewSentiment | null>(null);
+  const [reviewTotal, setReviewTotal] = useState<number | null>(null);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewsError, setReviewsError] = useState<string | null>(null);
 
   const [hotel, setHotel] = useState<HotelDetailData | null>(null);
   const [roomTypes, setRoomTypes] = useState<RoomType[]>([]);
@@ -284,13 +347,13 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
       setError(null);
       setRatesError(null);
 
-      // Dates: 30 days out → +3 days, so the sandbox has inventory.
-      const checkin = new Date(Date.now() + 86400000 * 30)
-        .toISOString()
-        .slice(0, 10);
-      const checkout = new Date(Date.now() + 86400000 * 33)
-        .toISOString()
-        .slice(0, 10);
+      const checkin =
+        searchParams.get("checkin") ||
+        new Date(Date.now() + 86400000 * 30).toISOString().slice(0, 10);
+      const checkout =
+        searchParams.get("checkout") ||
+        new Date(Date.now() + 86400000 * 33).toISOString().slice(0, 10);
+      const adults = Number(searchParams.get("adults") || "2") || 2;
 
       try {
         const detailRes = await fetch(
@@ -308,9 +371,9 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
             hotelIds: [hotelId],
             checkin,
             checkout,
-            occupancies: [{ adults: 2 }],
+            occupancies: [{ adults }],
             currency: "EUR",
-            guestNationality: "IT",
+            guestNationality: "FR",
           }),
         });
         const ratesJson = await ratesRes.json();
@@ -342,7 +405,42 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
     return () => {
       cancelled = true;
     };
+  }, [hotelId, searchParams]);
+
+  useEffect(() => {
+    setReviews(null);
+    setSentiment(null);
+    setReviewTotal(null);
   }, [hotelId]);
+
+  useEffect(() => {
+    if (tab !== "reviews" || reviews !== null) return;
+    let cancelled = false;
+    setReviewsLoading(true);
+    setReviewsError(null);
+
+    fetch(`/api/hotels/${encodeURIComponent(hotelId)}/reviews`)
+      .then(async (res) => {
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.message ?? "Avis indisponibles");
+        if (cancelled) return;
+        setReviews(json.reviews ?? []);
+        setSentiment(json.sentiment ?? null);
+        setReviewTotal(json.total ?? null);
+      })
+      .catch((e) => {
+        if (!cancelled) {
+          setReviewsError(e instanceof Error ? e.message : "Avis indisponibles");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setReviewsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, hotelId, reviews]);
 
   /** The photos: the API list, with the main photo first if it is missing. */
   const photos = useMemo<HotelImage[]>(() => {
@@ -412,6 +510,48 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
     () => nightsBetween(stay.checkin, stay.checkout),
     [stay.checkin, stay.checkout],
   );
+
+  const roomOffers = useMemo(
+    () =>
+      roomTypes
+        .flatMap((rt) => (rt.rates ?? []).map((rate) => ({ rt, rate })))
+        .filter(({ rate }) => {
+          const isRefundable = rate.cancellationPolicies?.refundableTag === "RFN";
+          if (refundFilter === "yes" && !isRefundable) return false;
+          if (refundFilter === "no" && isRefundable) return false;
+          return boardMatches(boardFilter, rate.boardType, rate.boardName);
+        })
+        .slice(0, 16),
+    [roomTypes, refundFilter, boardFilter],
+  );
+  const picked = roomOffers.find(({ rate }) => rate.rateId === pickedRateId) ?? roomOffers[0];
+
+  function payRoom(item: (typeof roomOffers)[number]) {
+    const total = item.rate.retailRate?.total?.[0];
+    const adults = Number(searchParams.get("adults") || "2") || 2;
+    sessionStorage.setItem(
+      "alya-hotel",
+      JSON.stringify({
+        offerId: item.rt.offerId,
+        hotelId,
+        rateId: item.rate.rateId,
+        hotelName: hotel?.name,
+        roomName: item.rate.name,
+        board: boardLabel(item.rate.boardType, item.rate.boardName),
+        amount: total?.amount,
+        currency: total?.currency,
+        checkin: stay.checkin,
+        checkout: stay.checkout,
+        adults,
+      }),
+    );
+    const q = new URLSearchParams({
+      offerId: item.rt.offerId,
+      hotelId,
+      rateId: item.rate.rateId,
+    });
+    router.push(`/booking/checkout?${q.toString()}`);
+  }
 
   if (loading) {
     return (
@@ -550,10 +690,35 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         </div>
       </div>
 
-      {/* ── Body: description + side panel ──────────────────── */}
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
+      <div className="mt-6 flex flex-wrap gap-2">
+        {(
+          [
+            ["rooms", "Chambres"],
+            ["hotel", "Hôtel"],
+            ["amenities", "Équipements"],
+            ["reviews", "Avis"],
+            ["info", "Infos"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`rounded-lg px-4 py-2 text-[13.5px] font-semibold transition ${
+              tab === id
+                ? "bg-ink-900 text-white"
+                : "border border-ink-200 bg-white text-ink-600 hover:border-ink-400"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "hotel" || tab === "amenities" || tab === "info" ? (
+      <div className="mt-6">
         <div className="min-w-0">
-          {descriptionParagraphs.length > 0 ? (
+          {tab === "hotel" && descriptionParagraphs.length > 0 ? (
             <section>
               <h2 className="bk-heading !text-[20px]">About the property</h2>
               <div className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-600">
@@ -564,7 +729,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
             </section>
           ) : null}
 
-          {hotel.hotelImportantInformation ? (
+          {tab === "info" && hotel.hotelImportantInformation ? (
             <section className="mt-8">
               <h2 className="flex items-center gap-2 text-[17px] font-semibold tracking-tight text-ink-900">
                 <Info className="h-4 w-4 text-gold-600" />
@@ -577,7 +742,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
           ) : null}
 
           {/* Amenities */}
-          {topAmenities.length > 0 ? (
+          {tab === "amenities" && topAmenities.length > 0 ? (
             <section className="mt-8">
               <h2 className="text-[17px] font-semibold tracking-tight text-ink-900">
                 Amenities
@@ -619,7 +784,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
           ) : null}
 
           {/* Room types from the hotel content API */}
-          {hotel.rooms && hotel.rooms.length > 0 ? (
+          {tab === "hotel" && hotel.rooms && hotel.rooms.length > 0 ? (
             <section className="mt-8">
               <h2 className="text-[17px] font-semibold tracking-tight text-ink-900">
                 Room types
@@ -679,7 +844,8 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         </div>
 
         {/* ── Side panel ─────────────────────────────────────── */}
-        <aside className="lg:sticky lg:top-24 lg:h-fit">
+        {tab === "info" ? (
+        <aside>
           <div className="rounded-xl border border-ink-200 bg-white p-5">
             <h2 className="text-[15px] font-semibold text-ink-900">
               Good to know
@@ -817,12 +983,179 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
             </div>
           ) : null}
         </aside>
+        ) : null}
       </div>
+      ) : null}
+
+      {tab === "reviews" ? (
+        <div className="mt-6">
+          {reviewsLoading ? (
+            <p className="flex items-center gap-2 text-[14px] text-ink-400">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Chargement des avis…
+            </p>
+          ) : null}
+          {reviewsError ? (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13.5px] text-amber-800">
+              {reviewsError}
+            </p>
+          ) : null}
+          {!reviewsLoading && !reviewsError && reviews && reviews.length === 0 ? (
+            <p className="rounded-xl border border-ink-200 bg-white px-4 py-4 text-[13.5px] text-ink-500">
+              Aucun avis pour cet hôtel.
+            </p>
+          ) : null}
+
+          {sentiment && sentiment.categories.length > 0 ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {sentiment.categories.map((c) => (
+                <div key={c.name} className="rounded-xl border border-ink-200 bg-white p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[13px] font-semibold text-ink-800">
+                      {REVIEW_TOPIC[c.name] ?? c.name}
+                    </p>
+                    <span className="text-[13px] font-bold text-ink-950">{c.rating}</span>
+                  </div>
+                  {c.description ? (
+                    <p className="mt-1 line-clamp-3 text-[12px] leading-relaxed text-ink-500">
+                      {c.description}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {sentiment && (sentiment.pros.length > 0 || sentiment.cons.length > 0) ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {sentiment.pros.length > 0 ? (
+                <div className="rounded-xl border border-ink-200 bg-white p-4">
+                  <p className="text-[13px] font-semibold text-ink-900">Points forts</p>
+                  <ul className="mt-2 flex flex-col gap-1.5 text-[13px] text-ink-600">
+                    {sentiment.pros.slice(0, 6).map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {sentiment.cons.length > 0 ? (
+                <div className="rounded-xl border border-ink-200 bg-white p-4">
+                  <p className="text-[13px] font-semibold text-ink-900">Points faibles</p>
+                  <ul className="mt-2 flex flex-col gap-1.5 text-[13px] text-ink-600">
+                    {sentiment.cons.slice(0, 6).map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {reviews && reviews.length > 0 ? (
+            <div className="mt-4 flex flex-col gap-3">
+              <p className="text-[13px] text-ink-500">
+                {reviewTotal ?? reviews.length} avis
+              </p>
+              {reviews.map((r) => (
+                <article
+                  key={r.id ?? `${r.name}-${r.date}`}
+                  className="rounded-xl border border-ink-200 bg-white p-4"
+                >
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-[15px] font-bold text-ink-950">
+                      {r.score ?? "—"}
+                    </span>
+                    <span className="text-[13.5px] font-semibold text-ink-800">
+                      {r.name || "Voyageur"}
+                    </span>
+                    {r.type ? (
+                      <span className="text-[12px] text-ink-400">
+                        {GUEST_TYPE[r.type] ?? r.type.replace(/_/g, " ")}
+                      </span>
+                    ) : null}
+                    {r.country ? (
+                      <span className="font-mono text-[11px] uppercase text-ink-400">
+                        {r.country}
+                      </span>
+                    ) : null}
+                    {reviewDate(r.date) ? (
+                      <span className="text-[12px] text-ink-400">{reviewDate(r.date)}</span>
+                    ) : null}
+                  </div>
+                  {r.headline ? (
+                    <p className="mt-2 text-[14px] font-medium text-ink-900">{r.headline}</p>
+                  ) : null}
+                  {r.pros ? (
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-600">{r.pros}</p>
+                  ) : null}
+                  {r.cons ? (
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-400">{r.cons}</p>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* ── Available rooms ─────────────────────────────────── */}
-      <h2 className="mt-12 text-[19px] font-semibold tracking-tight text-ink-900">
-        Available rooms
+      {tab === "rooms" ? (
+      <>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {(
+          [
+            [null, "Toutes les pensions"],
+            ["RO", "Chambre seule"],
+            ["BI", "Petit-déjeuner"],
+            ["HB", "Demi-pension"],
+            ["FB", "Pension complète"],
+            ["AI", "Tout compris"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => setBoardFilter(id)}
+            className={`rounded-full border px-3 py-1 text-[12.5px] font-medium ${
+              boardFilter === id
+                ? "border-ink-900 bg-ink-900 text-white"
+                : "border-ink-200 bg-white text-ink-600"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+        {(
+          [
+            ["all", "Remboursable : tous"],
+            ["yes", "Remboursable : oui"],
+            ["no", "Remboursable : non"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setRefundFilter(id)}
+            className={`rounded-full border px-3 py-1 text-[12.5px] font-medium ${
+              refundFilter === id
+                ? "border-ink-900 bg-ink-900 text-white"
+                : "border-ink-200 bg-white text-ink-600"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <h2 className="mt-5 text-[19px] font-semibold tracking-tight text-ink-900">
+        Chambres et prix
       </h2>
+      {stay.checkin && stay.checkout ? (
+        <p className="mt-1 text-[13px] text-ink-500">
+          {stay.checkin} → {stay.checkout}
+          {stayNights > 0 ? ` · ${stayNights} nuit${stayNights > 1 ? "s" : ""}` : ""}
+          {searchParams.get("adults") ? ` · ${searchParams.get("adults")} adultes` : ""}
+        </p>
+      ) : null}
 
       {ratesError ? (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13.5px] text-amber-800">
@@ -836,11 +1169,8 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         </p>
       ) : null}
 
-      <div className="mt-4 flex flex-col gap-3">
-        {roomTypes.slice(0, 12).map((rt, i) => {
-          const rate = rt.rates?.[0];
-          if (!rate) return null;
-
+      <div className="mt-4 flex flex-col gap-3 pb-24">
+        {roomOffers.map(({ rt, rate }, i) => {
           const total = rate.retailRate?.total?.[0];
           const cancel = rate.cancellationPolicies?.cancelPolicyInfos?.[0];
           const refundable =
@@ -848,13 +1178,15 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
           const taxes = rate.retailRate?.taxesAndFees ?? [];
           const perNight =
             total?.amount != null && stayNights > 0
-              ? `${formatMoney(total.amount / stayNights, total.currency)} / night`
+              ? formatMoney(total.amount / stayNights, total.currency)
               : null;
 
           return (
             <div
               key={`${rt.offerId}-${i}`}
-              className="flex flex-col gap-4 rounded-xl border border-ink-200 bg-white p-4 sm:flex-row sm:items-center"
+              className={`flex flex-col gap-4 rounded-xl border bg-white p-4 sm:flex-row sm:items-center ${
+                picked?.rate.rateId === rate.rateId ? "border-ink-900" : "border-ink-200"
+              }`}
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-nc-50 text-nc-700">
                 <BedDouble className="h-5 w-5" />
@@ -872,12 +1204,12 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
                       Max {rate.maxOccupancy} guests
                     </span>
                   ) : null}
-                  {rate.boardName ? <span>{rate.boardName}</span> : null}
+                  <span>{boardLabel(rate.boardType, rate.boardName)}</span>
                   <span className="flex items-center gap-1">
                     <ShieldCheck
                       className={`h-3 w-3 ${refundable ? "text-emerald-600" : "text-ink-400"}`}
                     />
-                    {refundable ? "Refundable" : "Non-refundable"}
+                    {refundable ? "Remboursable" : "Non remboursable"}
                   </span>
                 </p>
 
@@ -902,32 +1234,58 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
               </div>
 
               <div className="sm:text-right">
-                <div className="text-[20px] font-bold text-ink-950">
+                {perNight ? (
+                  <>
+                    <div className="text-[20px] font-bold text-ink-950">{perNight}</div>
+                    <div className="text-[11.5px] text-ink-400">par chambre / nuit</div>
+                  </>
+                ) : null}
+                <div className="mt-1 text-[14px] font-semibold text-ink-800">
                   {formatMoney(total?.amount, total?.currency) ?? "—"}
                 </div>
                 <div className="text-[11.5px] text-ink-400">
-                  {total ? `total · ${stayNights} night${stayNights > 1 ? "s" : ""}` : ""}
+                  {total ? `séjour · ${stayNights} nuit${stayNights > 1 ? "s" : ""}` : ""}
                 </div>
-                {perNight != null ? (
-                  <div className="text-[11.5px] text-ink-400">{perNight}</div>
-                ) : null}
               </div>
 
               <button
                 type="button"
-                onClick={() =>
-                  router.push(
-                    `/booking/checkout?offerId=${encodeURIComponent(rt.offerId)}&hotelId=${encodeURIComponent(hotelId)}&rateId=${encodeURIComponent(rate.rateId)}`,
-                  )
-                }
-                className="shrink-0 rounded-lg bg-nc-900 px-5 py-2.5 text-[13.5px] font-medium text-white transition hover:bg-nc-800"
+                onClick={() => {
+                  setPickedRateId(rate.rateId);
+                  payRoom({ rt, rate });
+                }}
+                className="shrink-0 rounded-lg bg-nc-900 px-5 py-2.5 text-[13.5px] font-medium text-white"
               >
-                Book
+                Payer
               </button>
             </div>
           );
         })}
       </div>
+      {picked ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-white px-4 py-3">
+          <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-3">
+            <p className="min-w-0 truncate text-[14px] text-ink-700">
+              <span className="font-semibold text-ink-950">
+                {formatMoney(
+                  picked.rate.retailRate?.total?.[0]?.amount,
+                  picked.rate.retailRate?.total?.[0]?.currency,
+                )}
+              </span>
+              <span className="ml-2">{picked.rate.name}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => payRoom(picked)}
+              className="shrink-0 rounded-lg bg-nc-900 px-6 py-3 text-[15px] font-semibold text-white"
+            >
+              Payer
+            </button>
+          </div>
+        </div>
+      ) : null}
+      </>
+      ) : null}
     </div>
   );
 }

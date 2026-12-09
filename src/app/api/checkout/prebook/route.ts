@@ -8,6 +8,7 @@ import {
   newClientReference,
   savePrebookSession,
 } from "@/lib/booking/prebook";
+import { appendOpsEvent } from "@/lib/booking/record";
 
 export const runtime = "nodejs";
 
@@ -47,9 +48,21 @@ export async function POST(req: Request) {
   const clientReference = body.clientReference ?? newClientReference();
 
   // Idempotency: the same client reference returns the same session.
-  const existing = await prisma.prebookSession.findUnique({
-    where: { clientReference },
-  });
+  let existing: {
+    prebookId: string | null;
+    transactionId: string | null;
+    secretKey: string | null;
+    price: number | null;
+    currency: string | null;
+    status: string;
+  } | null = null;
+  try {
+    existing = await prisma.prebookSession.findUnique({
+      where: { clientReference },
+    });
+  } catch {
+    existing = null;
+  }
   if (existing?.prebookId) {
     return NextResponse.json({
       prebookId: existing.prebookId,
@@ -77,21 +90,27 @@ export async function POST(req: Request) {
     );
 
     const data = response.data;
+    let sessionStatus = "PREBOOKED";
 
-    const session = await savePrebookSession({
-      product: "HOTEL",
-      environment: body.environment,
-      clientReference,
-      prebookId: data.prebookId,
-      transactionId: data.transactionId,
-      secretKey: data.secretKey,
-      offerId: body.offerId,
-      hotelId: body.hotelId,
-      rateId: body.rateId,
-      price: data.price ?? body.price,
-      currency: data.currency ?? body.currency,
-      requestPayload,
-    });
+    try {
+      const session = await savePrebookSession({
+        product: "HOTEL",
+        environment: body.environment,
+        clientReference,
+        prebookId: data.prebookId,
+        transactionId: data.transactionId,
+        secretKey: data.secretKey,
+        offerId: body.offerId,
+        hotelId: body.hotelId,
+        rateId: body.rateId,
+        price: data.price ?? body.price,
+        currency: data.currency ?? body.currency,
+        requestPayload,
+      });
+      sessionStatus = session.status;
+    } catch {
+      // Stripe can continue from the ids returned below.
+    }
 
     await logCall({
       prebookId: data.prebookId,
@@ -110,13 +129,31 @@ export async function POST(req: Request) {
       secretKey: data.secretKey,
       price: data.price ?? body.price,
       currency: data.currency ?? body.currency,
-      status: session.status,
+      clientReference,
+      status: sessionStatus,
     });
   } catch (error) {
     const status = error instanceof NuiteeApiError ? error.status : 500;
     const code = error instanceof NuiteeApiError ? error.body?.code : undefined;
     const message =
-      error instanceof Error ? error.message : "Prebook failed";
+      error instanceof NuiteeApiError
+        ? error.body?.description || error.body?.message || error.message
+        : error instanceof Error
+          ? error.message
+          : "Prebook failed";
+
+    try {
+      await appendOpsEvent({
+        at: new Date().toISOString(),
+        step: "prebook",
+        clientReference,
+        status,
+        code,
+        message,
+      });
+    } catch {
+      // The API error is still returned.
+    }
 
     await logCall({
       step: "prebook",
@@ -129,10 +166,14 @@ export async function POST(req: Request) {
       durationMs: Date.now() - started,
     });
 
-    await prisma.prebookSession.updateMany({
-      where: { clientReference },
-      data: { status: "FAILED", errorCode: code, errorMessage: message.slice(0, 500) },
-    });
+    try {
+      await prisma.prebookSession.updateMany({
+        where: { clientReference },
+        data: { status: "FAILED", errorCode: code, errorMessage: message.slice(0, 500) },
+      });
+    } catch {
+      // The Nuitee error is still returned.
+    }
 
     return NextResponse.json(
       {

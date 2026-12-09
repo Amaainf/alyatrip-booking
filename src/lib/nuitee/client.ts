@@ -8,6 +8,10 @@
  */
 
 export const BASE_URL = "https://api.liteapi.travel/v3.0";
+/** Hotel prebook, book, list and cancel. Official host, not the content API. */
+export const BOOK_URL = "https://book.liteapi.travel/v3.0";
+/** Vouchers and analytics. */
+export const ANALYTICS_URL = "https://da.liteapi.travel";
 
 /**
  * Card details must be sent to the PCI endpoint, not the main API:
@@ -59,6 +63,8 @@ export interface NuiteeOptions {
   environment?: Environment;
   /** Send the request to the PCI host (required for CREDIT_CARD payments). */
   pci?: boolean;
+  /** book = hotel checkout host. analytics = vouchers and reports. */
+  host?: "api" | "book" | "analytics";
   signal?: AbortSignal;
   timeoutMs?: number;
   /** Override the API key (used for per-tenant keys). */
@@ -144,7 +150,13 @@ export async function nuiteeFetch<T>(
 
   const { query: initQuery, headers: initHeaders, ...rest } = init;
 
-  const base = options.pci ? PCI_BASE_URL : BASE_URL;
+  const base = options.pci
+    ? PCI_BASE_URL
+    : options.host === "book"
+      ? BOOK_URL
+      : options.host === "analytics"
+        ? ANALYTICS_URL
+        : BASE_URL;
   const url = new URL(path.startsWith("http") ? path : `${base}${path}`);
   for (const source of [initQuery, options.query]) {
     if (!source) continue;

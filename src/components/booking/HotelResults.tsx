@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import SearchFilters from "./SearchFilters";
+import { boardLabel, boardMatches, formatMoney, nightsBetween } from "@/lib/booking/stay";
 
 interface Hotel {
   id: string;
@@ -25,6 +26,23 @@ interface Hotel {
   country: string;
 }
 
+interface OfferRate {
+  name?: string;
+  boardType?: string;
+  boardName?: string;
+  cancellationPolicies?: { refundableTag?: string };
+  retailRate?: { total?: { amount?: number; currency?: string }[] };
+}
+
+interface Offer {
+  roomName: string;
+  boardType?: string;
+  boardName?: string;
+  refundable: boolean;
+  total?: number;
+  currency?: string;
+}
+
 export default function HotelResults() {
   const params = useSearchParams();
 
@@ -36,6 +54,10 @@ export default function HotelResults() {
   const [minRating, setMinRating] = useState<number | null>(null);
   const [starRating, setStarRating] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
+  const [board, setBoard] = useState<string | null>(null);
+  const [refundable, setRefundable] = useState<"all" | "yes" | "no">("all");
+  const [offers, setOffers] = useState<Record<string, Offer>>({});
+  const [ratesLoading, setRatesLoading] = useState(false);
 
   const city = params.get("cityName") ?? "";
   const country = params.get("countryCode") ?? "";
@@ -101,6 +123,91 @@ export default function HotelResults() {
       cancelled = true;
     };
   }, [city, country, minRating, starRating, facilities]);
+
+  useEffect(() => {
+    if (!checkin || !checkout || hotels.length === 0) {
+      setOffers({});
+      return;
+    }
+
+    let cancelled = false;
+    const nights = nightsBetween(checkin, checkout);
+    if (nights <= 0) return;
+
+    async function loadRates() {
+      setRatesLoading(true);
+      try {
+        const res = await fetch("/api/search/hotels/rates", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hotelIds: hotels.map((h) => h.id),
+            checkin,
+            checkout,
+            occupancies: [{ adults: Number(adults) || 2 }],
+            currency: "EUR",
+            guestNationality: country.length === 2 ? country : "FR",
+            maxRatesPerHotel: 8,
+            boardType: board ?? undefined,
+            refundableRatesOnly: refundable === "yes" ? true : undefined,
+          }),
+        });
+        const json = await res.json();
+        if (cancelled || !res.ok) return;
+
+        const next: Record<string, Offer> = {};
+        for (const hotel of json.hotels ?? []) {
+          const rates: OfferRate[] = (hotel.roomTypes ?? []).flatMap(
+            (rt: { rates?: OfferRate[] }) => rt.rates ?? [],
+          );
+          const rate =
+            rates.find((r) => {
+              const isRefundable = r.cancellationPolicies?.refundableTag === "RFN";
+              if (refundable === "yes" && !isRefundable) return false;
+              if (refundable === "no" && isRefundable) return false;
+              return boardMatches(board, r.boardType, r.boardName);
+            }) ?? (board || refundable !== "all" ? undefined : rates[0]);
+          if (!rate) continue;
+          const total = rate.retailRate?.total?.[0];
+          next[hotel.hotelId] = {
+            roomName: rate.name ?? "Chambre",
+            boardType: rate.boardType,
+            boardName: rate.boardName,
+            refundable: rate.cancellationPolicies?.refundableTag === "RFN",
+            total: total?.amount,
+            currency: total?.currency,
+          };
+        }
+        setOffers(next);
+      } catch {
+        if (!cancelled) setOffers({});
+      } finally {
+        if (!cancelled) setRatesLoading(false);
+      }
+    }
+
+    loadRates();
+    return () => {
+      cancelled = true;
+    };
+  }, [hotels, checkin, checkout, adults, country, board, refundable]);
+
+  const nights = checkin && checkout ? nightsBetween(checkin, checkout) : 0;
+
+  const visible = useMemo(() => {
+    return hotels.filter((h) => {
+      const offer = offers[h.id];
+      if (!checkin || !checkout) return true;
+      if (!offer) {
+        if (ratesLoading) return true;
+        return Object.keys(offers).length === 0;
+      }
+      if (refundable === "yes" && !offer.refundable) return false;
+      if (refundable === "no" && offer.refundable) return false;
+      if (!boardMatches(board, offer.boardType, offer.boardName)) return false;
+      return true;
+    });
+  }, [hotels, offers, checkin, checkout, ratesLoading, refundable, board]);
 
   const heading = useMemo(() => {
     if (city) return `Properties in ${city}`;
@@ -186,6 +293,10 @@ export default function HotelResults() {
               onMinRating={setMinRating}
               starRating={starRating}
               onStarRating={setStarRating}
+              board={board}
+              onBoard={setBoard}
+              refundable={refundable}
+              onRefundable={setRefundable}
             />
           </div>
         </div>
@@ -195,9 +306,10 @@ export default function HotelResults() {
             <h2 className="text-[20px] font-bold tracking-tight text-ink-950">
               {heading}
             </h2>
-            {!loading && hotels.length > 0 ? (
+            {!loading && visible.length > 0 ? (
               <p className="text-[13px] text-ink-500">
-                {hotels.length} properties found
+                {visible.length} properties found
+                {ratesLoading ? " · prix en cours" : ""}
               </p>
             ) : null}
           </div>
@@ -215,7 +327,7 @@ export default function HotelResults() {
             </div>
           ) : null}
 
-          {!loading && !error && hotels.length === 0 ? (
+          {!loading && !error && visible.length === 0 ? (
             <div className="mt-6 rounded-xl border border-ink-200 bg-white px-5 py-10 text-center">
               <p className="text-[15px] font-medium text-ink-800">
                 No properties match these filters
@@ -227,10 +339,22 @@ export default function HotelResults() {
           ) : null}
 
           <div className="mt-6 flex flex-col gap-4">
-            {hotels.map((h) => (
+            {visible.map((h) => {
+              const offer = offers[h.id];
+              const stayQuery = new URLSearchParams();
+              if (checkin) stayQuery.set("checkin", checkin);
+              if (checkout) stayQuery.set("checkout", checkout);
+              if (adults) stayQuery.set("adults", adults);
+              const href = stayQuery.size
+                ? `/booking/hotels/${h.id}?${stayQuery}`
+                : `/booking/hotels/${h.id}`;
+              const perNight =
+                offer?.total != null && nights > 0 ? offer.total / nights : null;
+
+              return (
               <Link
                 key={h.id}
-                href={`/booking/hotels/${h.id}`}
+                href={href}
                 className="bk-card group flex flex-col overflow-hidden sm:flex-row"
               >
                 <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-ink-100 sm:aspect-auto sm:w-64">
@@ -243,7 +367,8 @@ export default function HotelResults() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-center p-5">
+                <div className="flex flex-1 flex-col justify-center p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
                   <div className="flex flex-wrap items-center gap-2">
                     {h.stars ? (
                       <span className="bk-badge bg-ink-950 text-white">
@@ -268,13 +393,44 @@ export default function HotelResults() {
                     {h.address}, {h.city}
                   </p>
 
-                  <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-400">
-                    <Users className="h-3.5 w-3.5" />
-                    Rooms available for your dates
-                  </p>
+                  {offer ? (
+                    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-500">
+                      <span className="font-medium text-ink-700">{offer.roomName}</span>
+                      <span>{boardLabel(offer.boardType, offer.boardName)}</span>
+                      <span className={offer.refundable ? "text-emerald-700" : "text-ink-400"}>
+                        {offer.refundable ? "Remboursable" : "Non remboursable"}
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-400">
+                      <Users className="h-3.5 w-3.5" />
+                      {checkin && checkout
+                        ? ratesLoading
+                          ? "Prix en cours…"
+                          : "Pas de tarif pour ces dates"
+                        : "Choisissez des dates pour voir le prix"}
+                    </p>
+                  )}
+                  </div>
+
+                  {offer?.total != null ? (
+                    <div className="mt-4 shrink-0 border-t border-ink-100 pt-3 sm:mt-0 sm:border-0 sm:pt-0 sm:text-right">
+                      <p className="text-[20px] font-bold text-ink-950">
+                        {formatMoney(perNight, offer.currency)}
+                      </p>
+                      <p className="text-[12px] text-ink-500">par chambre / nuit</p>
+                      <p className="mt-1 text-[13.5px] font-semibold text-ink-800">
+                        {formatMoney(offer.total, offer.currency)}
+                      </p>
+                      <p className="text-[12px] text-ink-400">
+                        séjour · {nights} nuit{nights > 1 ? "s" : ""}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
