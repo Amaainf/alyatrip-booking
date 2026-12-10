@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // NEXT_DIST_DIR isolates a production build from the folder next dev is using.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  outputFileTracingIncludes: {
+    "/api/auth/login": ["./prisma/mariadb/migrations/**/*.sql"],
+  },
   experimental: {
     // Hostinger's build sandbox blocks the loopback TCP connection that
     // Turbopack's worker processes use to talk to the main process:

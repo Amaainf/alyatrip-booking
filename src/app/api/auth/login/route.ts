@@ -4,6 +4,7 @@ import { z } from "zod";
 import { verifyPassword } from "@/lib/auth/password";
 import { clearLoginFailures, loginBlocked, loginRetryAfter, recordLoginFailure } from "@/lib/auth/rate-limit";
 import { sessionCookieOptions, signSession, SESSION_COOKIE } from "@/lib/auth/token";
+import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -43,6 +44,7 @@ export async function POST(req: Request) {
 
   let user: { id: string; email: string; passwordHash: string; role: "AGENT" | "SUPERVISOR" | "ADMIN"; active: boolean } | null = null;
   try {
+    await ensureMariaDbSchema();
     user = await prisma.adminUser.findUnique({ where: { email } });
   } catch {
     return NextResponse.json(
