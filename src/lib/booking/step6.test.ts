@@ -56,8 +56,16 @@ describe("server environment", () => {
     expect(getNuiteeEnvironment().clientEnvironment).toBe("production");
   });
 
+  it("defaults to sandbox when LITEAPI_ENV is missing but the sandbox key is set", () => {
+    vi.stubEnv("LITEAPI_ENV", "");
+    vi.stubEnv("LITEAPI_API_KEY", "sandbox-key-should-stay-server");
+    vi.stubEnv("LITEAPI_PROD_API_KEY", "");
+    expect(getNuiteeEnvironment().clientEnvironment).toBe("sandbox");
+  });
+
   it("does not fall back to production when the server value is missing or invalid", () => {
     vi.stubEnv("LITEAPI_ENV", "");
+    vi.stubEnv("LITEAPI_API_KEY", "");
     vi.stubEnv("LITEAPI_PROD_API_KEY", "prod-key-not-used");
     expect(getNuiteeEnvironment().clientEnvironment).toBeNull();
     vi.stubEnv("LITEAPI_ENV", "live");

@@ -10,15 +10,20 @@ export interface NuiteeEnvironment {
 
 /**
  * Server-only. The key prefix is not checked: this repository never
- * verifies sand_ or prod_. LITEAPI_ENV is required instead.
- * Hotel, flight and voucher hosts do not encode sandbox versus production.
+ * verifies sand_ or prod_. Prefer LITEAPI_ENV=sandbox|production.
+ * Missing LITEAPI_ENV with LITEAPI_API_KEY set defaults to sandbox
+ * (Hostinger deploy often omits LITEAPI_ENV). Never defaults to production.
  */
 export function getNuiteeEnvironment(): NuiteeEnvironment {
   if (typeof window !== "undefined") {
     throw new Error("getNuiteeEnvironment is server-only");
   }
 
-  const declared = process.env.LITEAPI_ENV?.trim().toLowerCase();
+  let declared = process.env.LITEAPI_ENV?.trim().toLowerCase() ?? "";
+  // shortcut: empty env + sandbox key only → sandbox, until Hostinger env is complete
+  if (!declared && process.env.LITEAPI_API_KEY) {
+    declared = "sandbox";
+  }
   if (declared !== "sandbox" && declared !== "production") {
     return {
       name: "UNKNOWN",
