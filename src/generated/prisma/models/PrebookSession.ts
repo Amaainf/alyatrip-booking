@@ -31,12 +31,12 @@ export type AggregatePrebookSession = {
 }
 
 export type PrebookSessionAvgAggregateOutputType = {
-  price: number | null
+  price: runtime.Decimal | null
   errorCode: number | null
 }
 
 export type PrebookSessionSumAggregateOutputType = {
-  price: number | null
+  price: runtime.Decimal | null
   errorCode: number | null
 }
 
@@ -48,10 +48,15 @@ export type PrebookSessionMinAggregateOutputType = {
   prebookId: string | null
   transactionId: string | null
   secretKey: string | null
+  checkoutTokenHash: string | null
+  checkoutTokenExpiresAt: Date | null
+  secretRetrievedAt: Date | null
+  checkoutTokenUsedAt: Date | null
+  bookingStartedAt: Date | null
   offerId: string | null
   hotelId: string | null
   rateId: string | null
-  price: number | null
+  price: runtime.Decimal | null
   currency: string | null
   requestPayload: string | null
   status: $Enums.BookingStatus | null
@@ -71,10 +76,15 @@ export type PrebookSessionMaxAggregateOutputType = {
   prebookId: string | null
   transactionId: string | null
   secretKey: string | null
+  checkoutTokenHash: string | null
+  checkoutTokenExpiresAt: Date | null
+  secretRetrievedAt: Date | null
+  checkoutTokenUsedAt: Date | null
+  bookingStartedAt: Date | null
   offerId: string | null
   hotelId: string | null
   rateId: string | null
-  price: number | null
+  price: runtime.Decimal | null
   currency: string | null
   requestPayload: string | null
   status: $Enums.BookingStatus | null
@@ -94,6 +104,11 @@ export type PrebookSessionCountAggregateOutputType = {
   prebookId: number
   transactionId: number
   secretKey: number
+  checkoutTokenHash: number
+  checkoutTokenExpiresAt: number
+  secretRetrievedAt: number
+  checkoutTokenUsedAt: number
+  bookingStartedAt: number
   offerId: number
   hotelId: number
   rateId: number
@@ -129,6 +144,11 @@ export type PrebookSessionMinAggregateInputType = {
   prebookId?: true
   transactionId?: true
   secretKey?: true
+  checkoutTokenHash?: true
+  checkoutTokenExpiresAt?: true
+  secretRetrievedAt?: true
+  checkoutTokenUsedAt?: true
+  bookingStartedAt?: true
   offerId?: true
   hotelId?: true
   rateId?: true
@@ -152,6 +172,11 @@ export type PrebookSessionMaxAggregateInputType = {
   prebookId?: true
   transactionId?: true
   secretKey?: true
+  checkoutTokenHash?: true
+  checkoutTokenExpiresAt?: true
+  secretRetrievedAt?: true
+  checkoutTokenUsedAt?: true
+  bookingStartedAt?: true
   offerId?: true
   hotelId?: true
   rateId?: true
@@ -175,6 +200,11 @@ export type PrebookSessionCountAggregateInputType = {
   prebookId?: true
   transactionId?: true
   secretKey?: true
+  checkoutTokenHash?: true
+  checkoutTokenExpiresAt?: true
+  secretRetrievedAt?: true
+  checkoutTokenUsedAt?: true
+  bookingStartedAt?: true
   offerId?: true
   hotelId?: true
   rateId?: true
@@ -285,10 +315,15 @@ export type PrebookSessionGroupByOutputType = {
   prebookId: string | null
   transactionId: string | null
   secretKey: string | null
+  checkoutTokenHash: string | null
+  checkoutTokenExpiresAt: Date | null
+  secretRetrievedAt: Date | null
+  checkoutTokenUsedAt: Date | null
+  bookingStartedAt: Date | null
   offerId: string | null
   hotelId: string | null
   rateId: string | null
-  price: number | null
+  price: runtime.Decimal | null
   currency: string | null
   requestPayload: string | null
   status: $Enums.BookingStatus
@@ -331,10 +366,15 @@ export type PrebookSessionWhereInput = {
   prebookId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   transactionId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   secretKey?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
+  checkoutTokenHash?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
+  checkoutTokenExpiresAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  secretRetrievedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  checkoutTokenUsedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  bookingStartedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
   offerId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   hotelId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   rateId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
-  price?: Prisma.FloatNullableFilter<"PrebookSession"> | number | null
+  price?: Prisma.DecimalNullableFilter<"PrebookSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   requestPayload?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   status?: Prisma.EnumBookingStatusFilter<"PrebookSession"> | $Enums.BookingStatus
@@ -357,6 +397,11 @@ export type PrebookSessionOrderByWithRelationInput = {
   prebookId?: Prisma.SortOrderInput | Prisma.SortOrder
   transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   secretKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  secretRetrievedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookingStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   offerId?: Prisma.SortOrderInput | Prisma.SortOrder
   hotelId?: Prisma.SortOrderInput | Prisma.SortOrder
   rateId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -386,10 +431,15 @@ export type PrebookSessionWhereUniqueInput = Prisma.AtLeast<{
   prebookId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   transactionId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   secretKey?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
+  checkoutTokenHash?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
+  checkoutTokenExpiresAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  secretRetrievedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  checkoutTokenUsedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
+  bookingStartedAt?: Prisma.DateTimeNullableFilter<"PrebookSession"> | Date | string | null
   offerId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   hotelId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   rateId?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
-  price?: Prisma.FloatNullableFilter<"PrebookSession"> | number | null
+  price?: Prisma.DecimalNullableFilter<"PrebookSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   requestPayload?: Prisma.StringNullableFilter<"PrebookSession"> | string | null
   status?: Prisma.EnumBookingStatusFilter<"PrebookSession"> | $Enums.BookingStatus
@@ -412,6 +462,11 @@ export type PrebookSessionOrderByWithAggregationInput = {
   prebookId?: Prisma.SortOrderInput | Prisma.SortOrder
   transactionId?: Prisma.SortOrderInput | Prisma.SortOrder
   secretKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  secretRetrievedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkoutTokenUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bookingStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   offerId?: Prisma.SortOrderInput | Prisma.SortOrder
   hotelId?: Prisma.SortOrderInput | Prisma.SortOrder
   rateId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -443,10 +498,15 @@ export type PrebookSessionScalarWhereWithAggregatesInput = {
   prebookId?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   transactionId?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   secretKey?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
+  checkoutTokenHash?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
+  checkoutTokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PrebookSession"> | Date | string | null
+  secretRetrievedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PrebookSession"> | Date | string | null
+  checkoutTokenUsedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PrebookSession"> | Date | string | null
+  bookingStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PrebookSession"> | Date | string | null
   offerId?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   hotelId?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   rateId?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
-  price?: Prisma.FloatNullableWithAggregatesFilter<"PrebookSession"> | number | null
+  price?: Prisma.DecimalNullableWithAggregatesFilter<"PrebookSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   requestPayload?: Prisma.StringNullableWithAggregatesFilter<"PrebookSession"> | string | null
   status?: Prisma.EnumBookingStatusWithAggregatesFilter<"PrebookSession"> | $Enums.BookingStatus
@@ -466,10 +526,15 @@ export type PrebookSessionCreateInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -492,10 +557,15 @@ export type PrebookSessionUncheckedCreateInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -518,10 +588,15 @@ export type PrebookSessionUpdateInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -544,10 +619,15 @@ export type PrebookSessionUncheckedUpdateInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -570,10 +650,15 @@ export type PrebookSessionCreateManyInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -593,10 +678,15 @@ export type PrebookSessionUpdateManyMutationInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -616,10 +706,15 @@ export type PrebookSessionUncheckedUpdateManyInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -639,6 +734,11 @@ export type PrebookSessionCountOrderByAggregateInput = {
   prebookId?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   secretKey?: Prisma.SortOrder
+  checkoutTokenHash?: Prisma.SortOrder
+  checkoutTokenExpiresAt?: Prisma.SortOrder
+  secretRetrievedAt?: Prisma.SortOrder
+  checkoutTokenUsedAt?: Prisma.SortOrder
+  bookingStartedAt?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
   hotelId?: Prisma.SortOrder
   rateId?: Prisma.SortOrder
@@ -667,6 +767,11 @@ export type PrebookSessionMaxOrderByAggregateInput = {
   prebookId?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   secretKey?: Prisma.SortOrder
+  checkoutTokenHash?: Prisma.SortOrder
+  checkoutTokenExpiresAt?: Prisma.SortOrder
+  secretRetrievedAt?: Prisma.SortOrder
+  checkoutTokenUsedAt?: Prisma.SortOrder
+  bookingStartedAt?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
   hotelId?: Prisma.SortOrder
   rateId?: Prisma.SortOrder
@@ -690,6 +795,11 @@ export type PrebookSessionMinOrderByAggregateInput = {
   prebookId?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   secretKey?: Prisma.SortOrder
+  checkoutTokenHash?: Prisma.SortOrder
+  checkoutTokenExpiresAt?: Prisma.SortOrder
+  secretRetrievedAt?: Prisma.SortOrder
+  checkoutTokenUsedAt?: Prisma.SortOrder
+  bookingStartedAt?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
   hotelId?: Prisma.SortOrder
   rateId?: Prisma.SortOrder
@@ -727,20 +837,20 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type EnumBookingStatusFieldUpdateOperationsInput = {
   set?: $Enums.BookingStatus
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -811,10 +921,15 @@ export type PrebookSessionCreateWithoutBookingInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -836,10 +951,15 @@ export type PrebookSessionUncheckedCreateWithoutBookingInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -877,10 +997,15 @@ export type PrebookSessionUpdateWithoutBookingInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -902,10 +1027,15 @@ export type PrebookSessionUncheckedUpdateWithoutBookingInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -927,10 +1057,15 @@ export type PrebookSessionCreateWithoutPaymentInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -952,10 +1087,15 @@ export type PrebookSessionUncheckedCreateWithoutPaymentInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -993,10 +1133,15 @@ export type PrebookSessionUpdateWithoutPaymentInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1018,10 +1163,15 @@ export type PrebookSessionUncheckedUpdateWithoutPaymentInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1043,10 +1193,15 @@ export type PrebookSessionCreateWithoutLogsInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -1068,10 +1223,15 @@ export type PrebookSessionUncheckedCreateWithoutLogsInput = {
   prebookId?: string | null
   transactionId?: string | null
   secretKey?: string | null
+  checkoutTokenHash?: string | null
+  checkoutTokenExpiresAt?: Date | string | null
+  secretRetrievedAt?: Date | string | null
+  checkoutTokenUsedAt?: Date | string | null
+  bookingStartedAt?: Date | string | null
   offerId?: string | null
   hotelId?: string | null
   rateId?: string | null
-  price?: number | null
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   requestPayload?: string | null
   status?: $Enums.BookingStatus
@@ -1109,10 +1269,15 @@ export type PrebookSessionUpdateWithoutLogsInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1134,10 +1299,15 @@ export type PrebookSessionUncheckedUpdateWithoutLogsInput = {
   prebookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   secretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkoutTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  secretRetrievedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkoutTokenUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookingStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hotelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestPayload?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1190,6 +1360,11 @@ export type PrebookSessionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   prebookId?: boolean
   transactionId?: boolean
   secretKey?: boolean
+  checkoutTokenHash?: boolean
+  checkoutTokenExpiresAt?: boolean
+  secretRetrievedAt?: boolean
+  checkoutTokenUsedAt?: boolean
+  bookingStartedAt?: boolean
   offerId?: boolean
   hotelId?: boolean
   rateId?: boolean
@@ -1217,6 +1392,11 @@ export type PrebookSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   prebookId?: boolean
   transactionId?: boolean
   secretKey?: boolean
+  checkoutTokenHash?: boolean
+  checkoutTokenExpiresAt?: boolean
+  secretRetrievedAt?: boolean
+  checkoutTokenUsedAt?: boolean
+  bookingStartedAt?: boolean
   offerId?: boolean
   hotelId?: boolean
   rateId?: boolean
@@ -1240,6 +1420,11 @@ export type PrebookSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   prebookId?: boolean
   transactionId?: boolean
   secretKey?: boolean
+  checkoutTokenHash?: boolean
+  checkoutTokenExpiresAt?: boolean
+  secretRetrievedAt?: boolean
+  checkoutTokenUsedAt?: boolean
+  bookingStartedAt?: boolean
   offerId?: boolean
   hotelId?: boolean
   rateId?: boolean
@@ -1263,6 +1448,11 @@ export type PrebookSessionSelectScalar = {
   prebookId?: boolean
   transactionId?: boolean
   secretKey?: boolean
+  checkoutTokenHash?: boolean
+  checkoutTokenExpiresAt?: boolean
+  secretRetrievedAt?: boolean
+  checkoutTokenUsedAt?: boolean
+  bookingStartedAt?: boolean
   offerId?: boolean
   hotelId?: boolean
   rateId?: boolean
@@ -1278,7 +1468,7 @@ export type PrebookSessionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PrebookSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "product" | "environment" | "clientReference" | "prebookId" | "transactionId" | "secretKey" | "offerId" | "hotelId" | "rateId" | "price" | "currency" | "requestPayload" | "status" | "expiresAt" | "bookingId" | "errorCode" | "errorMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["prebookSession"]>
+export type PrebookSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "product" | "environment" | "clientReference" | "prebookId" | "transactionId" | "secretKey" | "checkoutTokenHash" | "checkoutTokenExpiresAt" | "secretRetrievedAt" | "checkoutTokenUsedAt" | "bookingStartedAt" | "offerId" | "hotelId" | "rateId" | "price" | "currency" | "requestPayload" | "status" | "expiresAt" | "bookingId" | "errorCode" | "errorMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["prebookSession"]>
 export type PrebookSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking?: boolean | Prisma.PrebookSession$bookingArgs<ExtArgs>
   payment?: boolean | Prisma.PrebookSession$paymentArgs<ExtArgs>
@@ -1306,13 +1496,30 @@ export type $PrebookSessionPayload<ExtArgs extends runtime.Types.Extensions.Inte
      */
     transactionId: string | null
     /**
-     * Stripe PaymentIntent client secret — sensitive, never logged (spec)
+     * Stripe PaymentIntent client secret, sealed at rest. Never logged (spec).
      */
     secretKey: string | null
+    /**
+     * SHA-256 of the one-time checkout bearer. The raw token is not stored.
+     */
+    checkoutTokenHash: string | null
+    checkoutTokenExpiresAt: Date | null
+    /**
+     * Set when the secret is disclosed again after the create response.
+     */
+    secretRetrievedAt: Date | null
+    /**
+     * Set once the supplier booking is confirmed. Blocks another book call.
+     */
+    checkoutTokenUsedAt: Date | null
+    /**
+     * Compare-and-set lock so two book requests cannot both reach the supplier.
+     */
+    bookingStartedAt: Date | null
     offerId: string | null
     hotelId: string | null
     rateId: string | null
-    price: number | null
+    price: runtime.Decimal | null
     currency: string | null
     /**
      * spec: the prebook request body, kept for replay after a 503
@@ -1761,10 +1968,15 @@ export interface PrebookSessionFieldRefs {
   readonly prebookId: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly transactionId: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly secretKey: Prisma.FieldRef<"PrebookSession", 'String'>
+  readonly checkoutTokenHash: Prisma.FieldRef<"PrebookSession", 'String'>
+  readonly checkoutTokenExpiresAt: Prisma.FieldRef<"PrebookSession", 'DateTime'>
+  readonly secretRetrievedAt: Prisma.FieldRef<"PrebookSession", 'DateTime'>
+  readonly checkoutTokenUsedAt: Prisma.FieldRef<"PrebookSession", 'DateTime'>
+  readonly bookingStartedAt: Prisma.FieldRef<"PrebookSession", 'DateTime'>
   readonly offerId: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly hotelId: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly rateId: Prisma.FieldRef<"PrebookSession", 'String'>
-  readonly price: Prisma.FieldRef<"PrebookSession", 'Float'>
+  readonly price: Prisma.FieldRef<"PrebookSession", 'Decimal'>
   readonly currency: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly requestPayload: Prisma.FieldRef<"PrebookSession", 'String'>
   readonly status: Prisma.FieldRef<"PrebookSession", 'BookingStatus'>

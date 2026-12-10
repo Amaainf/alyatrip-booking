@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // Hostinger's Node.js hosting expects a standalone server in .next.
   output: "standalone",
+  // NEXT_DIST_DIR isolates a production build from the folder next dev is using.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   experimental: {
     // Hostinger's build sandbox blocks the loopback TCP connection that
     // Turbopack's worker processes use to talk to the main process:

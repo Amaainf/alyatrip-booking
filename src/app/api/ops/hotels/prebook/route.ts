@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createHotelPrebook, opsTags } from "@/lib/liteapi";
-import { readIds, recordPrebook } from "@/lib/ops/store";
+import { actionResponse } from "@/lib/actions/http";
+import { runAction } from "@/lib/actions/runAction";
+import { assertStep1Write, isSimulatedNuiteeBody } from "@/lib/booking/step1";
+import { createHotelPrebook } from "@/lib/liteapi";
 
 export const runtime = "nodejs";
 
@@ -14,44 +15,32 @@ const BodySchema = z.object({
 }).passthrough();
 
 export async function POST(req: Request) {
-  const parsed = BodySchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) {
-    return NextResponse.json({ error: "invalid_request" }, { status: 400 });
-  }
-  const { agentId, agentEmail, agentName, voucherCode, offerId, ...rest } = parsed.data;
-  const clientReference = `${agentId}-${Date.now()}`;
-  const payload = { ...rest, offerId, usePaymentSdk: true, voucherCode };
-  const result = await createHotelPrebook(payload);
-  const ids = result.ok ? readIds(result.data) : readIds(null);
-  let opsId: string | null = null;
-  try {
-    const row = await recordPrebook({
-      productType: "HOTEL",
-      step: "HOTEL_PREBOOK",
-      agentId,
-      email: agentEmail,
-      name: agentName,
-      clientReference,
-      voucherCode,
-      prebookId: ids.prebookId,
-      transactionId: ids.transactionId,
-      request: { ...payload, customTags: opsTags(agentId, agentEmail), clientReference },
-      response: result.ok ? result.data : result.errorBody,
-      httpStatus: result.status,
-      ok: result.ok && Boolean(ids.prebookId && ids.transactionId),
-    });
-    opsId = row.id;
-  } catch {
-    opsId = null;
-  }
-  if (!result.ok || !ids.secretKey) {
-    return NextResponse.json({ error: "prebook_failed", status: result.status, errorBody: result.ok ? null : result.errorBody, clientReference, opsId }, { status: result.ok ? 502 : result.status });
-  }
-  return NextResponse.json({
-    opsId,
-    prebookId: ids.prebookId,
-    transactionId: ids.transactionId,
-    secretKey: ids.secretKey,
-    clientReference,
+  const body = await req.json().catch(() => null);
+  const offerId = body && typeof body === "object" && typeof body.offerId === "string" ? body.offerId : "invalid";
+  const result = await runAction({
+    action: "hotel.prebook",
+    targetType: "STAY",
+    targetId: offerId,
+    permission: "booking.create",
+    input: body,
+    parse: (input) => {
+      const parsed = BodySchema.safeParse(input);
+      if (!parsed.success) throw new Error("Requête invalide.");
+      return parsed.data;
+    },
+    loadBefore: async () => ({ offerId }),
+    execute: async (ctx, input) => {
+      assertStep1Write(ctx);
+      const forwarded: Record<string, unknown> = { ...input, usePaymentSdk: true };
+      delete forwarded.agentId;
+      delete forwarded.agentEmail;
+      delete forwarded.agentName;
+      const booked = await createHotelPrebook(forwarded);
+      if (!booked.ok || !isSimulatedNuiteeBody(booked.data)) {
+        throw new Error("Aucune pré-réservation confirmée. Aucune clé de paiement n'est renvoyée.");
+      }
+      return { simulated: true, status: "SIMULATED" as const };
+    },
   });
+  return actionResponse(result);
 }

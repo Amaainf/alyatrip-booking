@@ -38,8 +38,8 @@ export const API_GROUPS: ApiGroup[] = [
       "Languages",
     ],
   },
-  { id: "match", label: "Matching", tags: ["Hotel Match", "Async Hotel Match", "Room Match", "Room Group"] },
-  { id: "prices", label: "Prix", tags: ["Price Index"] },
+  { id: "match", label: "Matching", tags: ["Hotel Match", "Async Hotel Match", "Room Match", "Room Group"], live: "/booking/office/matching" },
+  { id: "prices", label: "Prix", tags: ["Price Index"], live: "/booking/office/pricing" },
   { id: "vouchers", label: "Bons", tags: ["Vouchers"], live: "/booking/office/vouchers" },
   { id: "supply", label: "Réglages", tags: ["Supply Customization"] },
 ];

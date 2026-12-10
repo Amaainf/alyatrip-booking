@@ -27,13 +27,13 @@ export type AggregatePayment = {
 }
 
 export type PaymentAvgAggregateOutputType = {
-  amount: number | null
-  refundAmount: number | null
+  amount: runtime.Decimal | null
+  refundAmount: runtime.Decimal | null
 }
 
 export type PaymentSumAggregateOutputType = {
-  amount: number | null
-  refundAmount: number | null
+  amount: runtime.Decimal | null
+  refundAmount: runtime.Decimal | null
 }
 
 export type PaymentMinAggregateOutputType = {
@@ -42,10 +42,10 @@ export type PaymentMinAggregateOutputType = {
   transactionId: string | null
   method: $Enums.PaymentMethod | null
   status: $Enums.PaymentStatus | null
-  amount: number | null
+  amount: runtime.Decimal | null
   currency: string | null
   billingInfo: string | null
-  refundAmount: number | null
+  refundAmount: runtime.Decimal | null
   refundCurrency: string | null
   refundedAt: Date | null
   createdAt: Date | null
@@ -60,10 +60,10 @@ export type PaymentMaxAggregateOutputType = {
   transactionId: string | null
   method: $Enums.PaymentMethod | null
   status: $Enums.PaymentStatus | null
-  amount: number | null
+  amount: runtime.Decimal | null
   currency: string | null
   billingInfo: string | null
-  refundAmount: number | null
+  refundAmount: runtime.Decimal | null
   refundCurrency: string | null
   refundedAt: Date | null
   createdAt: Date | null
@@ -249,10 +249,10 @@ export type PaymentGroupByOutputType = {
   transactionId: string | null
   method: $Enums.PaymentMethod
   status: $Enums.PaymentStatus
-  amount: number | null
+  amount: runtime.Decimal | null
   currency: string | null
   billingInfo: string | null
-  refundAmount: number | null
+  refundAmount: runtime.Decimal | null
   refundCurrency: string | null
   refundedAt: Date | null
   createdAt: Date
@@ -290,10 +290,10 @@ export type PaymentWhereInput = {
   transactionId?: Prisma.StringNullableFilter<"Payment"> | string | null
   method?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
-  amount?: Prisma.FloatNullableFilter<"Payment"> | number | null
+  amount?: Prisma.DecimalNullableFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Payment"> | string | null
   billingInfo?: Prisma.StringNullableFilter<"Payment"> | string | null
-  refundAmount?: Prisma.FloatNullableFilter<"Payment"> | number | null
+  refundAmount?: Prisma.DecimalNullableFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.StringNullableFilter<"Payment"> | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
@@ -335,10 +335,10 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   transactionId?: Prisma.StringNullableFilter<"Payment"> | string | null
   method?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
-  amount?: Prisma.FloatNullableFilter<"Payment"> | number | null
+  amount?: Prisma.DecimalNullableFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Payment"> | string | null
   billingInfo?: Prisma.StringNullableFilter<"Payment"> | string | null
-  refundAmount?: Prisma.FloatNullableFilter<"Payment"> | number | null
+  refundAmount?: Prisma.DecimalNullableFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.StringNullableFilter<"Payment"> | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
@@ -379,10 +379,10 @@ export type PaymentScalarWhereWithAggregatesInput = {
   transactionId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   method?: Prisma.EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
-  amount?: Prisma.FloatNullableWithAggregatesFilter<"Payment"> | number | null
+  amount?: Prisma.DecimalNullableWithAggregatesFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   billingInfo?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
-  refundAmount?: Prisma.FloatNullableWithAggregatesFilter<"Payment"> | number | null
+  refundAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
@@ -397,10 +397,10 @@ export type PaymentCreateInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -415,10 +415,10 @@ export type PaymentUncheckedCreateInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -433,10 +433,10 @@ export type PaymentUpdateInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,10 +451,10 @@ export type PaymentUncheckedUpdateInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -469,10 +469,10 @@ export type PaymentCreateManyInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -487,10 +487,10 @@ export type PaymentUpdateManyMutationInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -503,10 +503,10 @@ export type PaymentUncheckedUpdateManyInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -662,10 +662,10 @@ export type PaymentCreateWithoutPrebookInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -679,10 +679,10 @@ export type PaymentUncheckedCreateWithoutPrebookInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -712,10 +712,10 @@ export type PaymentUpdateWithoutPrebookInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -729,10 +729,10 @@ export type PaymentUncheckedUpdateWithoutPrebookInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -746,10 +746,10 @@ export type PaymentCreateWithoutBookingInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -763,10 +763,10 @@ export type PaymentUncheckedCreateWithoutBookingInput = {
   transactionId?: string | null
   method: $Enums.PaymentMethod
   status?: $Enums.PaymentStatus
-  amount?: number | null
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
   billingInfo?: string | null
-  refundAmount?: number | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: string | null
   refundedAt?: Date | string | null
   createdAt?: Date | string
@@ -796,10 +796,10 @@ export type PaymentUpdateWithoutBookingInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -813,10 +813,10 @@ export type PaymentUncheckedUpdateWithoutBookingInput = {
   transactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-  amount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  refundAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   refundCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -936,7 +936,7 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     transactionId: string | null
     method: $Enums.PaymentMethod
     status: $Enums.PaymentStatus
-    amount: number | null
+    amount: runtime.Decimal | null
     currency: string | null
     /**
      * spec: /rates/book → payment.billingInfo (CREDIT_CARD / CREDIT_CARD_SCHEDULED)
@@ -945,7 +945,7 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     /**
      * Refund outcome (spec: /bookings/{id}/cancellations)
      */
-    refundAmount: number | null
+    refundAmount: runtime.Decimal | null
     refundCurrency: string | null
     refundedAt: Date | null
     createdAt: Date
@@ -1382,10 +1382,10 @@ export interface PaymentFieldRefs {
   readonly transactionId: Prisma.FieldRef<"Payment", 'String'>
   readonly method: Prisma.FieldRef<"Payment", 'PaymentMethod'>
   readonly status: Prisma.FieldRef<"Payment", 'PaymentStatus'>
-  readonly amount: Prisma.FieldRef<"Payment", 'Float'>
+  readonly amount: Prisma.FieldRef<"Payment", 'Decimal'>
   readonly currency: Prisma.FieldRef<"Payment", 'String'>
   readonly billingInfo: Prisma.FieldRef<"Payment", 'String'>
-  readonly refundAmount: Prisma.FieldRef<"Payment", 'Float'>
+  readonly refundAmount: Prisma.FieldRef<"Payment", 'Decimal'>
   readonly refundCurrency: Prisma.FieldRef<"Payment", 'String'>
   readonly refundedAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>

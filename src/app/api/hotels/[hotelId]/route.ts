@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getHotel } from "@/lib/nuitee/hotels";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -12,13 +13,17 @@ export const runtime = "nodejs";
  * page shows comes from this payload — nothing is hardcoded.
  */
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ hotelId: string }> },
 ) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const { hotelId } = await params;
 
   try {
-    const result = await getHotel(hotelId, {});
+    const result = await getHotel(hotelId, {}, { environment: server.environment });
     const h = result.data;
 
     return NextResponse.json({

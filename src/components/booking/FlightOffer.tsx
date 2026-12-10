@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plane } from "lucide-react";
 import { formatMoney } from "@/lib/booking/stay";
 import {
   bagLabel,
   journeyOffers,
-  loadFlightPick,
+  flightGateServerSnapshot,
+  flightGateSnapshot,
   saveFlightPick,
+  subscribeBrowserStore,
   offerCabin,
   type FlightBag,
-  type FlightJourneyView,
   type FlightOfferView,
 } from "@/lib/booking/flight-view";
 
@@ -105,18 +106,13 @@ function conditionNotes(offer: FlightOfferView) {
 
 export default function FlightOffer() {
   const router = useRouter();
-  const [journey, setJourney] = useState<FlightJourneyView | null>(null);
-  const [ready, setReady] = useState(false);
-  const [pickedId, setPickedId] = useState<string | undefined>();
+  const gate = useSyncExternalStore(subscribeBrowserStore, flightGateSnapshot, flightGateServerSnapshot);
+  const journey = gate.journey;
+  const [pickedOverride, setPickedOverride] = useState<string | undefined>();
+  const [pickedTouched, setPickedTouched] = useState(false);
+  const pickedId = pickedTouched ? pickedOverride : gate.offerId;
   const [cabinId, setCabinId] = useState("none");
   const [checkedId, setCheckedId] = useState("none");
-
-  useEffect(() => {
-    const pick = loadFlightPick();
-    setJourney(pick?.journey ?? null);
-    setPickedId(pick?.offerId);
-    setReady(true);
-  }, []);
 
   const offers = useMemo(() => (journey ? journeyOffers(journey) : []), [journey]);
   const offer = offers.find((o) => o.offerId && o.offerId === pickedId) ?? offers[0];
@@ -130,12 +126,13 @@ export default function FlightOffer() {
   const chosenChecked = checkedOptions.find((b) => bagKey(b) === checkedId);
 
   function chooseFare(id?: string) {
-    setPickedId(id);
+    setPickedTouched(true);
+    setPickedOverride(id);
     setCabinId("none");
     setCheckedId("none");
   }
 
-  if (!ready) return null;
+  if (!gate.ready) return null;
 
   if (!journey || !offer) {
     return (

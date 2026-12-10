@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
+import { actionResponse } from "@/lib/actions/http";
+import { runAction } from "@/lib/actions/runAction";
+import { assertStep1Write, isSimulatedNuiteeBody } from "@/lib/booking/step1";
 import { bookFlight, opsTags } from "@/lib/liteapi";
-import { readIds, recordBook } from "@/lib/ops/store";
 
 export const runtime = "nodejs";
 
@@ -13,34 +14,33 @@ const BodySchema = z.object({
 });
 
 export async function POST(req: Request) {
-  const parsed = BodySchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) {
-    return NextResponse.json({ error: "invalid_request" }, { status: 400 });
-  }
-  const body = parsed.data;
-  const payload = {
-    prebookId: body.prebookId,
-    payment: { method: "TRANSACTION_ID" as const, transactionId: body.transactionId },
-    customTags: opsTags(body.agentId, body.agentEmail),
-  };
-  const result = await bookFlight(payload);
-  const ids = result.ok ? readIds(result.data) : { bookingId: "" };
-  try {
-    await recordBook({
-      prebookId: body.prebookId,
-      transactionId: body.transactionId,
-      step: "FLIGHT_BOOK",
-      request: payload,
-      response: result.ok ? result.data : result.errorBody,
-      httpStatus: result.status,
-      ok: result.ok && Boolean(ids.bookingId),
-      bookingId: ids.bookingId,
-    });
-  } catch {
-    // The supplier result is still returned.
-  }
-  if (!result.ok) {
-    return NextResponse.json({ error: "book_failed", errorBody: result.errorBody }, { status: result.status });
-  }
-  return NextResponse.json({ bookingId: ids.bookingId || null, status: "BOOKED" });
+  const body = await req.json().catch(() => null);
+  const prebookId = body && typeof body === "object" && typeof body.prebookId === "string" ? body.prebookId : "invalid";
+  const result = await runAction({
+    action: "flight.book",
+    targetType: "FLIGHT",
+    targetId: prebookId,
+    permission: "booking.create",
+    input: body,
+    parse: (input) => {
+      const parsed = BodySchema.safeParse(input);
+      if (!parsed.success) throw new Error("Requête invalide.");
+      return parsed.data;
+    },
+    loadBefore: async () => ({ prebookId }),
+    execute: async (ctx, input) => {
+      assertStep1Write(ctx);
+      const payload = {
+        prebookId: input.prebookId,
+        payment: { method: "TRANSACTION_ID" as const, transactionId: input.transactionId },
+        customTags: opsTags(input.agentId, input.agentEmail),
+      };
+      const booked = await bookFlight(payload);
+      if (!booked.ok || !isSimulatedNuiteeBody(booked.data)) {
+        throw new Error("Aucune confirmation fournisseur. Le billet n'est pas enregistré.");
+      }
+      return { simulated: true, status: "SIMULATED" as const, bookingId: null };
+    },
+  });
+  return actionResponse(result);
 }

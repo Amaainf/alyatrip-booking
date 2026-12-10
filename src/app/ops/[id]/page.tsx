@@ -24,7 +24,7 @@ export default async function OpsDetail({ params }: { params: Promise<{ id: stri
       <Link href="/ops" className="text-[13px] text-ink-500">Dossiers</Link>
       <h1 className="mt-2 text-[26px] font-bold text-ink-950">{row.clientReference || row.id}</h1>
       <p className="mt-3 rounded-lg border border-ink-200 bg-white px-4 py-3 text-[14px] text-ink-700">
-        Payer avec le secretKey renvoyé par le prebook, dans le Payment SDK. Ce secret n’est pas stocké.
+        Le secret de paiement reste côté serveur pour le SDK. Il n&apos;est pas affiché sur cette fiche.
       </p>
       <dl className="mt-4 rounded-xl border border-ink-200 bg-white">
         {lines.map(([label, value]) => (

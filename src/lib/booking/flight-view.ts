@@ -18,7 +18,11 @@ export interface FlightOfferView {
       base?: number;
       taxes?: number;
       fees?: number;
-      perPassenger?: { adult?: { total?: number; currency?: string } };
+      perPassenger?: {
+        adult?: { total?: number; currency?: string };
+        child?: { total?: number; currency?: string };
+        infant?: { total?: number; currency?: string };
+      };
     };
   };
   baggage?: {
@@ -161,4 +165,41 @@ export function loadFlightPick(): { journey: FlightJourneyView; offerId?: string
   } catch {
     return null;
   }
+}
+
+export interface FlightGate {
+  ready: boolean;
+  journey: FlightJourneyView | null;
+  offerId?: string;
+}
+
+const FLIGHT_PENDING: FlightGate = { ready: false, journey: null };
+let flightRaw: string | null | undefined;
+let flightGate: FlightGate = FLIGHT_PENDING;
+
+/** Cached client read. The server snapshot stays pending so hydration matches the old effect. */
+export function flightGateSnapshot(): FlightGate {
+  const raw = sessionStorage.getItem(STORE);
+  if (flightRaw === raw && flightGate.ready) return flightGate;
+  const pick = loadFlightPick();
+  flightRaw = raw;
+  flightGate = { ready: true, journey: pick?.journey ?? null, offerId: pick?.offerId };
+  return flightGate;
+}
+
+export function flightGateServerSnapshot(): FlightGate {
+  return FLIGHT_PENDING;
+}
+
+export function subscribeBrowserStore() {
+  return () => {};
+}
+
+export function selectedFlightOfferId(pick: { journey: FlightJourneyView; offerId?: string } | null) {
+  const offers = pick?.journey.offers?.length
+    ? pick.journey.offers
+    : pick?.journey.cheapestOffer
+      ? [pick.journey.cheapestOffer]
+      : [];
+  return offers.find((offer) => offer.offerId === pick?.offerId)?.offerId ?? offers[0]?.offerId ?? null;
 }

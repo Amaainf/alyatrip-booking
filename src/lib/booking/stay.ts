@@ -44,15 +44,43 @@ export function nightsBetween(checkin: string, checkout: string): number {
   return Math.max(0, Math.round((b - a) / 86400000));
 }
 
-export function formatMoney(amount?: number | null, currency?: string | null): string {
-  if (amount == null || Number.isNaN(amount)) return "—";
+function asMoney(amount: unknown): string | null {
+  if (typeof amount === "number") return Number.isFinite(amount) ? amount.toString() : null;
+  const text = typeof amount === "string" ? amount.trim() : amount != null && typeof amount === "object" ? String(amount).trim() : "";
+  return /^-?\d+(\.\d+)?$/.test(text) ? text : null;
+}
+
+function decimal(amount: string) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return amount;
+  return new Intl.NumberFormat("fr-FR", {
+    maximumFractionDigits: 3,
+  }).format(value);
+}
+
+export function formatMoney(amount?: number | string | null, currency?: string | null): string {
+  const text = asMoney(amount);
+  if (text == null) return "—";
+  const code = currency?.trim().toUpperCase() ?? "";
+  if (!code) return decimal(text);
+  if (!/^[A-Z]{3}$/.test(code)) return `${decimal(text)} ${code}`;
+  const value = Number(text);
+  if (!Number.isFinite(value)) return "—";
   try {
     return new Intl.NumberFormat("fr-FR", {
       style: "currency",
-      currency: currency || "EUR",
-      maximumFractionDigits: 2,
-    }).format(amount);
+      currency: code,
+    }).format(value);
   } catch {
-    return `${amount.toFixed(2)} ${currency ?? ""}`.trim();
+    return `${decimal(text)} ${code}`;
   }
+}
+
+/** Office display. A missing currency stays missing. */
+export function officeAmount(amount: unknown, currency: unknown): string {
+  const text = asMoney(amount);
+  const code = typeof currency === "string" || typeof currency === "number" ? String(currency).trim() : "";
+  if (text == null) return "—";
+  if (!code) return text;
+  return formatMoney(text, code);
 }

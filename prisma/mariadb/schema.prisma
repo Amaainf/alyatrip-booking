@@ -1,0 +1,554 @@
+// Nuitee Connect booking platform — data model
+//
+// Every field marked "spec" is documented in the official Nuitee Connect
+// OpenAPI specifications. The rest is application-level.
+//
+// Storage notes:
+//   - Money is DECIMAL(18, 3). Scale 3 stores ISO 4217 currencies with 0, 2 or 3
+//     minor units. Amounts are not rounded to two decimals. commissionPct and
+//     rating stay Float: they are not money.
+//   - Structured payloads are stored as JSON strings. They are serialised
+//     with JSON.stringify() on write and JSON.parse() on read.
+//   - This schema is the PostgreSQL reference. Do not change its provider.
+//   - Hostinger MariaDB uses prisma/mariadb/schema.prisma and prisma/mariadb/migrations.
+//     Those migrations must never be applied to this database.
+//   - PrebookSession.secretKey stores the Stripe PaymentIntent client secret
+//     sealed with AUTH_SECRET. The checkout bearer is stored only as a hash.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/prisma-mariadb"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// Product
+// ─────────────────────────────────────────────────────────────
+
+enum Product {
+  HOTEL
+  FLIGHT
+  EXPERIENCE
+  ESIM
+}
+
+enum BookingStatus {
+  PENDING
+  PREBOOKED
+  AWAITING_PAYMENT
+  PAID
+  CONFIRMED
+  CANCELLED
+  FAILED
+  EXPIRED
+}
+
+enum PaymentMethod {
+  /// Payment SDK — Nuitee Connect holds the Stripe account (spec: TRANSACTION_ID)
+  TRANSACTION_ID
+  CREDIT_CARD
+  CREDIT_CARD_SCHEDULED
+  ACC_CREDIT_CARD
+  WALLET
+  CREDIT
+  THIRD_PARTY
+}
+
+enum PaymentStatus {
+  CREATED
+  REQUIRES_ACTION
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+// ─────────────────────────────────────────────────────────────
+// Checkout session — the unit of a booking attempt
+// ─────────────────────────────────────────────────────────────
+
+/// A checkout attempt: prebook → payment → book.
+///
+/// The (prebookId, transactionId) pair is the unit of a checkout. Each
+/// prebook call generates a new pair and they cannot be retrieved later —
+/// losing them after a successful payment releases the hold after 1-2 days.
+model PrebookSession {
+  id String @id @default(cuid())
+
+  product       Product
+  environment   String @default("sandbox") // sandbox | production
+  clientReference String @unique // idempotency key (spec: /rates/book)
+
+  // spec: returned by POST /rates/prebook, /flights/prebooks, /experiences/.../prebooks
+  prebookId     String?
+  /// Only returned when usePaymentSdk is true (spec)
+  transactionId String?
+  /// Stripe PaymentIntent client secret, sealed at rest. Never logged (spec).
+  secretKey     String? @db.LongText
+  /// SHA-256 of the one-time checkout bearer. The raw token is not stored.
+  checkoutTokenHash      String?
+  checkoutTokenExpiresAt DateTime?
+  /// Set when the secret is disclosed again after the create response.
+  secretRetrievedAt      DateTime?
+  /// Set once the supplier booking is confirmed. Blocks another book call.
+  checkoutTokenUsedAt    DateTime?
+  /// Compare-and-set lock so two book requests cannot both reach the supplier.
+  bookingStartedAt       DateTime?
+
+  offerId       String?
+  hotelId       String?
+  rateId        String?
+
+  price         Decimal? @db.Decimal(18, 3)
+  currency      String?
+
+  /// spec: the prebook request body, kept for replay after a 503
+  requestPayload String? @db.LongText
+
+  status        BookingStatus @default(PENDING)
+  expiresAt     DateTime?
+
+  /// Set once the booking call succeeded (spec: bookingId)
+  bookingId     String?
+
+  errorCode     Int?
+  errorMessage  String? @db.Text
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  booking       Booking?
+  payment       Payment?
+  logs          SessionLog[]
+
+  @@index([prebookId])
+  @@index([transactionId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([checkoutTokenExpiresAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Booking — a confirmed reservation
+// ─────────────────────────────────────────────────────────────
+
+model Booking {
+  id            String   @id @default(cuid())
+  /// FK to the checkout session that produced this booking (one session → one booking)
+  prebookSessionId String? @unique
+  clientReference String @unique
+
+  product       Product
+  status        BookingStatus @default(PENDING)
+  environment   String @default("sandbox")
+
+  /// Nuitee booking identifier (spec: /rates/book, /flights/bookings, ...)
+  supplierBookingId String?
+
+  hotelId       String?
+  hotelName     String?
+  rateId        String?
+  offerId       String?
+
+  /// spec: /hotels/rates → roomTypes[].rates[].retailRate
+  totalAmount   Decimal? @db.Decimal(18, 3)
+  currency      String?
+  taxAmount     Decimal? @db.Decimal(18, 3)
+  feesAmount    Decimal? @db.Decimal(18, 3)
+
+  checkin       DateTime?
+  checkout      DateTime?
+  /// spec: guests[] in the book request
+  guests String? @db.LongText
+  /// spec: holder in the book request
+  holder String? @db.LongText
+
+  /// spec: customTags — up to 12 key/value labels persisted with the booking
+  customTags String? @db.LongText
+  metadata String? @db.LongText
+
+  /// Flight-specific
+  flightDetails String? @db.LongText
+  /// Experience-specific
+  experienceDetails String? @db.LongText
+  /// eSIM-specific
+  esimDetails String? @db.LongText
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  prebook       PrebookSession? @relation(fields: [prebookSessionId], references: [id])
+  payment       Payment?
+  logs          SessionLog[]
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  customerId    String?
+
+  @@index([product])
+  @@index([status])
+  @@index([createdAt])
+  @@index([supplierBookingId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Payment
+// ─────────────────────────────────────────────────────────────
+
+model Payment {
+  id            String @id @default(cuid())
+
+  /// spec: pi_3PMY53A4FXPoRk9Y0O7lKP0d_secret_...
+  paymentIntentId String?
+  /// spec: tr_ct_Tyf0s1wik4-h1cQwmLrGP
+  transactionId   String?
+
+  method        PaymentMethod
+  status        PaymentStatus @default(CREATED)
+
+  amount        Decimal? @db.Decimal(18, 3)
+  currency      String?
+
+  /// spec: /rates/book → payment.billingInfo (CREDIT_CARD / CREDIT_CARD_SCHEDULED)
+  billingInfo String? @db.LongText
+
+  /// Refund outcome (spec: /bookings/{id}/cancellations)
+  refundAmount  Decimal? @db.Decimal(18, 3)
+  refundCurrency String?
+  refundedAt    DateTime?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  prebook       PrebookSession? @relation(fields: [prebookId], references: [id])
+  prebookId     String? @unique
+  booking       Booking? @relation(fields: [bookingId], references: [id])
+  bookingId     String? @unique
+
+  @@index([transactionId])
+  @@index([paymentIntentId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Customer & account
+// ─────────────────────────────────────────────────────────────
+
+model Customer {
+  id            String  @id @default(cuid())
+
+  email         String  @unique
+  firstName     String?
+  lastName      String?
+  phone         String?
+
+  /// spec: /bookings/guests
+  nationality   String?
+  /// spec: Loyalty API — points balance
+  loyaltyPoints Int     @default(0)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  bookings      Booking[]
+  vouchers      Voucher[]
+
+  @@index([email])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  AGENT
+  CUSTOMER
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String?
+  role          Role     @default(AGENT)
+  /// Tenant isolation for a multi-agency back-office
+  tenantId      String?
+  locale        String   @default("fr")
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tenant        Tenant?  @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId])
+}
+
+model Tenant {
+  id            String   @id @default(cuid())
+  name          String
+  /// Whitelabel settings (spec: /whitelabel-appearance)
+  branding String? @db.LongText
+  /// spec: commission settings (spec: /commissions/report)
+  commissionPct Float?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  users         User[]
+}
+
+// ─────────────────────────────────────────────────────────────
+// Catalogue cache — static hotel content
+// ─────────────────────────────────────────────────────────────
+
+/// Hotel content is static and worth caching: fetch once, serve many.
+model HotelCache {
+  id            String   @id @default(cuid())
+  hotelId       String   @unique
+
+  name          String?
+  description   String? @db.LongText
+  /// spec: main_photo
+  mainPhoto     String? @db.Text
+  /// spec: thumbnail
+  thumbnail     String? @db.Text
+  /// spec: videoUrl
+  videoUrl      String? @db.Text
+  /// spec: hotelImages[]
+  images String? @db.LongText
+  /// spec: hotelFacilities / facilities
+  facilities String? @db.LongText
+  /// spec: rating, reviewCount, stars
+  rating        Float?
+  reviewCount   Int?
+  stars         Int?
+  address String? @db.Text
+  city          String?
+  country       String?
+
+  /// spec: language parameter used when fetching
+  language      String   @default("en")
+  fetchedAt     DateTime @default(now())
+
+  @@index([hotelId])
+  @@index([city])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Vouchers (spec: Vouchers API)
+// ─────────────────────────────────────────────────────────────
+
+model Voucher {
+  id            String   @id @default(cuid())
+  voucherId     String?  @unique
+  code          String?
+  customerId    String?
+  customer      Customer? @relation(fields: [customerId], references: [id])
+
+  totalValue    Decimal? @db.Decimal(18, 3)
+  currency      String?
+  usedValue     Decimal? @db.Decimal(18, 3)
+  status        String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([code])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Audit trail — every API call, for the back-office
+// ─────────────────────────────────────────────────────────────
+
+model SessionLog {
+  id            String   @id @default(cuid())
+  prebookId     String?
+  bookingId     String?
+
+  step          String   // prebook | payment | book | cancel | rebook | amend
+  endpoint      String?
+  method        String?
+  requestBody String? @db.LongText
+  responseBody String? @db.LongText
+  statusCode    Int?
+  errorCode     Int?
+  errorMessage  String? @db.Text
+  durationMs    Int?
+
+  createdAt     DateTime @default(now())
+
+  prebook       PrebookSession? @relation(fields: [prebookId], references: [id])
+  booking       Booking? @relation(fields: [bookingId], references: [id])
+
+  @@index([prebookId])
+  @@index([step])
+  @@index([createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// OPS — agent correlation for hotel and flight checkout
+// Indexes: transactionId, prebookId, bookingId, (agentId, createdAt)
+// requestJson / responseJson are JSON text. secretKey is redacted.
+// ─────────────────────────────────────────────────────────────
+
+enum OpsProduct {
+  HOTEL
+  FLIGHT
+}
+
+enum OpsStatus {
+  PREBOOKED
+  PAYMENT_PENDING
+  PAID
+  BOOKED
+  FAILED
+}
+
+enum OpsStep {
+  HOTEL_PREBOOK
+  HOTEL_BOOK
+  FLIGHT_PREBOOK
+  FLIGHT_BOOK
+  VOUCHER_CREATE
+  VOUCHER_UPDATE
+}
+
+model Agent {
+  id    String  @id
+  email String? @unique
+  name  String?
+
+  transactions OpsTransaction[]
+  createdAt    DateTime         @default(now())
+}
+
+model OpsTransaction {
+  id              String     @id @default(uuid())
+  productType     OpsProduct
+  agentId         String
+  agent           Agent      @relation(fields: [agentId], references: [id])
+  clientReference String?
+  prebookId       String
+  transactionId   String
+  bookingId       String?
+  voucherCode     String?
+  status          OpsStatus
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  events          OpsEvent[]
+
+  @@index([transactionId])
+  @@index([prebookId])
+  @@index([bookingId])
+  @@index([agentId, createdAt])
+}
+
+model OpsEvent {
+  id               String         @id @default(uuid())
+  opsTransactionId String
+  transaction      OpsTransaction @relation(fields: [opsTransactionId], references: [id])
+  step             OpsStep
+  requestJson      String @db.LongText
+  responseJson     String @db.LongText
+  httpStatus       Int
+  createdAt        DateTime       @default(now())
+
+  @@index([opsTransactionId, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Back-office accounts and action audit (STEP 0)
+// Separate from User: that model keeps OWNER / CUSTOMER.
+// ─────────────────────────────────────────────────────────────
+
+enum AdminRole {
+  AGENT
+  SUPERVISOR
+  ADMIN
+}
+
+enum AuditEnvironment {
+  SANDBOX
+  PRODUCTION
+  UNKNOWN
+}
+
+enum AuditStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  DENIED
+  DRY_RUN
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(AGENT)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+}
+
+model AuditLog {
+  id           String           @id @default(cuid())
+  createdAt    DateTime         @default(now())
+  actorId      String?
+  actorEmail   String?
+  actorRole    AdminRole?
+  action       String
+  targetType   String
+  targetId     String
+  environment  AuditEnvironment
+  status       AuditStatus
+  httpStatus   Int?
+  errorCode    String?
+  errorMessage String? @db.Text
+  before       Json?
+  after        Json?
+  requestId    String
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+/// Atomic office counters. Invoice numbers increment inside a transaction.
+model OfficeCounter {
+  id    String @id
+  value Int
+}
+
+/// Issued office documents. The PDF is rendered from this row, not from a public file.
+model OfficeDocument {
+  id        String   @id
+  bookingId String
+  kind      String
+  product   String
+  number    String   @unique
+  locale    String
+  body      Json
+  legal     Json
+  note      String   @default("") @db.Text
+  createdAt DateTime @default(now())
+
+  @@unique([kind, product, bookingId])
+  @@index([bookingId])
+  @@index([createdAt])
+}
+
+/// Invitation hashes. The raw token is never stored.
+model OfficeInvite {
+  id        String    @id
+  email     String
+  role      String
+  tokenHash String    @default("")
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  delivery  String
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+  @@index([tokenHash])
+}

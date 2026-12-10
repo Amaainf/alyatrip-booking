@@ -25,6 +25,9 @@
 import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { maskText } from "@/lib/audit/mask";
+import { checkoutTtlMs, redactCheckout } from "@/lib/booking/checkout-guard";
+import { sealClientSecret } from "@/lib/booking/secret-box";
 import type { Product } from "@/generated/prisma/enums";
 
 export interface CheckoutContext {
@@ -36,10 +39,12 @@ export interface CheckoutContext {
   prebookId?: string;
   transactionId?: string;
   secretKey?: string;
+  checkoutTokenHash?: string;
+  checkoutTokenExpiresAt?: Date;
   offerId?: string;
   hotelId?: string;
   rateId?: string;
-  price?: number;
+  price?: number | string;
   currency?: string;
 }
 
@@ -63,6 +68,11 @@ export async function savePrebookSession(ctx: CheckoutContext) {
   });
   if (existing) return existing;
 
+  const sealed = ctx.secretKey ? sealClientSecret(ctx.secretKey) : null;
+  if (ctx.secretKey && !sealed) {
+    throw new Error("CLIENT_SECRET_NOT_STORED");
+  }
+
   return prisma.prebookSession.create({
     data: {
       product: ctx.product,
@@ -70,17 +80,19 @@ export async function savePrebookSession(ctx: CheckoutContext) {
       clientReference,
       prebookId: ctx.prebookId,
       transactionId: ctx.transactionId,
-      secretKey: ctx.secretKey,
+      secretKey: sealed,
+      checkoutTokenHash: ctx.checkoutTokenHash,
+      checkoutTokenExpiresAt: ctx.checkoutTokenExpiresAt,
       offerId: ctx.offerId,
       hotelId: ctx.hotelId,
       rateId: ctx.rateId,
       price: ctx.price,
       currency: ctx.currency,
       requestPayload: ctx.requestPayload
-        ? JSON.stringify(ctx.requestPayload)
+        ? JSON.stringify(redactCheckout(ctx.requestPayload))
         : null,
       status: ctx.transactionId ? "AWAITING_PAYMENT" : "PREBOOKED",
-      expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      expiresAt: ctx.checkoutTokenExpiresAt ?? new Date(Date.now() + checkoutTtlMs()),
     },
   });
 }
@@ -108,10 +120,10 @@ export async function logCall(params: {
         endpoint: params.endpoint,
         method: params.method,
         requestBody: params.requestBody
-          ? JSON.stringify(params.requestBody)
+          ? JSON.stringify(redactCheckout(params.requestBody))
           : null,
         responseBody: params.responseBody
-          ? JSON.stringify(params.responseBody)
+          ? JSON.stringify(redactCheckout(params.responseBody))
           : null,
         statusCode: params.statusCode,
         errorCode: params.errorCode,
@@ -201,7 +213,7 @@ export async function markSessionFailed(
 ) {
   const classified = classifyBookingError(error);
   const code = error instanceof NuiteeApiError ? error.body?.code : undefined;
-  const message = error instanceof Error ? error.message : String(error);
+  const message = maskText(error instanceof Error ? error.message : String(error));
 
   await prisma.prebookSession.updateMany({
     where: { clientReference },

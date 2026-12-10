@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { cancelBooking } from "@/lib/nuitee/hotels";
+import { notFound } from "next/navigation";
+import { ActionButton } from "@/components/actions/ActionButton";
+import { IssueDocument } from "@/components/booking/office/IssueDocument";
+import { StayAmendForm } from "@/components/booking/office/StayAmendForm";
 import { loadStayDetail } from "@/lib/booking/office";
+import { penaltyText } from "@/lib/booking/step1";
+import { isNuiteeDryRun } from "@/lib/nuitee/client";
+import { getNuiteeEnvironment } from "@/lib/nuitee/environment";
 
 export const dynamic = "force-dynamic";
 
@@ -13,14 +18,15 @@ export default async function OfficeStay({
   const { bookingId } = await params;
   const stay = await loadStayDetail(bookingId).catch(() => null);
   if (!stay) notFound();
-
-  async function cancel() {
-    "use server";
-    await cancelBooking(bookingId);
-    redirect(`/booking/office/stays/${encodeURIComponent(bookingId)}`);
-  }
+  const env = getNuiteeEnvironment();
+  const writesOpen = env.name === "SANDBOX" && isNuiteeDryRun();
+  const penalty = penaltyText(stay.policies);
 
   const lines = [
+    ["Booking ID fournisseur", stay.id],
+    ["Client ID", "Non disponible"],
+    ["Nom", stay.lastName || "Non disponible"],
+    ["Prénom", stay.firstName || "Non disponible"],
     ["Réservation", stay.id],
     ["Référence client", stay.reference],
     ["Prebook", stay.prebookId],
@@ -41,6 +47,10 @@ export default async function OfficeStay({
     <div>
       <Link href="/booking/office/stays" className="text-[13px] text-ink-500">Séjours</Link>
       <h1 className="mt-2 text-[26px] font-bold text-ink-950">{stay.hotel || stay.id}</h1>
+      <p className="mt-2 flex flex-wrap gap-3 text-[13px]">
+        <Link href={`/booking/office/invoices/${encodeURIComponent(stay.id)}`}>Document</Link>
+        {stay.email ? <Link href={`/booking/office/clients/${encodeURIComponent(stay.email)}`}>Client</Link> : null}
+      </p>
       <p className="mt-3 rounded-lg border border-ink-200 bg-white px-4 py-3 text-[14px] font-medium text-ink-950">
         {stay.verdict}
       </p>
@@ -53,7 +63,7 @@ export default async function OfficeStay({
         ))}
       </dl>
       <h2 className="mt-6 text-[16px] font-semibold text-ink-950">Politique d’annulation</h2>
-      <p className="mt-2 text-[14px] text-ink-700">{stay.refundable}. {stay.penalty}</p>
+      <p className="mt-2 text-[14px] text-ink-700">{stay.refundable}. {penalty}</p>
       {stay.policies.length > 0 ? (
         <ul className="mt-2 text-[13px] text-ink-700">
           {stay.policies.map((line) => (
@@ -61,14 +71,42 @@ export default async function OfficeStay({
           ))}
         </ul>
       ) : null}
+      <p className="mt-4 text-[12px] text-ink-500">
+        <Link href={`/ops/audit?targetType=STAY&targetId=${encodeURIComponent(stay.id)}`}>Journal d&apos;audit</Link>
+      </p>
       {stay.status === "CONFIRMED" ? (
-        <form action={cancel} className="mt-4">
-          <button type="submit" className="rounded-lg border border-rose-300 px-4 py-2 text-[14px] text-rose-700">
-            Annuler la réservation
-          </button>
-          <p className="mt-2 text-[12px] text-ink-500">PUT /bookings/{stay.id}. Affiché seulement si le statut est CONFIRMED.</p>
-        </form>
-      ) : null}
+        <ActionButton
+          endpoint={`/api/ops/stays/${encodeURIComponent(stay.id)}/cancel`}
+          label="Annuler la réservation"
+          confirmLabel="Confirmer l'annulation"
+          consequences="Cette action demande l'annulation du séjour. En simulation, Nuitée ne reçoit rien."
+          targetLabel={stay.hotel || stay.id}
+          targetId={stay.id}
+          production={env.name === "PRODUCTION"}
+          details={[
+            { label: "Hôtel", value: stay.hotel },
+            { label: "Client", value: stay.guest },
+            { label: "Dates", value: `${stay.checkin} → ${stay.checkout}` },
+            { label: "Montant", value: stay.price },
+            { label: "Statut", value: stay.status },
+            { label: "Politique", value: stay.refundable },
+            { label: "Pénalité", value: penalty },
+          ]}
+        />
+      ) : (
+        <p className="mt-4 text-[14px] text-ink-500">Cette réservation n&apos;est pas confirmée. L&apos;annulation n&apos;est pas proposée.</p>
+      )}
+      <IssueDocument bookingId={stay.id} product="stay" />
+      <p className="mt-4 text-[13px] text-ink-500">
+        Amendement disponible ici : titulaire. Les changements de dates, d&apos;occupants ou de chambre ne sont pas proposés : ils ne sont pas branchés, pour éviter un appel fournisseur.
+      </p>
+      <StayAmendForm
+        bookingId={stay.id}
+        guest={stay.guest}
+        email={stay.email}
+        production={env.name === "PRODUCTION"}
+        writesOpen={writesOpen}
+      />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { nuiteeGet } from "@/lib/nuitee/client";
-import { NuiteeApiError } from "@/lib/nuitee/client";
+import { nuiteeGet, NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -9,7 +9,6 @@ const QuerySchema = z.object({
   /** ISO2 country code used to scope the facilities list */
   countryCode: z.string().optional(),
   language: z.string().default("en"),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
 });
 
 /**
@@ -19,6 +18,10 @@ const QuerySchema = z.object({
  * can render real amenity filters instead of hardcoded ones.
  */
 export async function GET(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const url = new URL(req.url);
   const parsed = QuerySchema.safeParse(
     Object.fromEntries(url.searchParams.entries()),
@@ -37,7 +40,7 @@ export async function GET(req: Request) {
     const result = await nuiteeGet<{ data: unknown[] }>(
       "/data/facilities",
       { language: q.language },
-      { environment: q.environment },
+      { environment: server.environment },
     );
 
     // The API returns the flat catalogue:

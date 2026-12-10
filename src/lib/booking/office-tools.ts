@@ -68,12 +68,63 @@ export function loadCurrencies() {
   return live(() => nuiteeGet<unknown>("/data/currencies"));
 }
 
-export function loadCityPrices(countryCode: string, cityName: string) {
+export function loadCityPrices(countryCode: string, cityName: string, fromDate = "", toDate = "") {
   return live(() =>
-    nuiteeGet<unknown>("/prices/city", { countryCode, cityName }),
+    nuiteeGet<unknown>("/prices/city", {
+      countryCode,
+      cityName,
+      ...(fromDate ? { fromDate } : {}),
+      ...(toDate ? { toDate } : {}),
+    }),
+  );
+}
+
+export function loadHotelPrices(hotelIds: string, fromDate = "", toDate = "") {
+  return live(() =>
+    nuiteeGet<unknown>("/prices/hotels", {
+      hotelIds,
+      ...(fromDate ? { fromDate } : {}),
+      ...(toDate ? { toDate } : {}),
+    }),
+  );
+}
+
+export function loadPublicPrice(query: {
+  hotelId: string;
+  checkin: string;
+  checkout: string;
+  adults: number;
+  childrenAges?: string;
+  currency?: string;
+}) {
+  return live(() =>
+    nuiteeGet<unknown>("/prices/public", {
+      hotelId: query.hotelId,
+      checkin: query.checkin,
+      checkout: query.checkout,
+      adults: query.adults,
+      ...(query.childrenAges ? { childrenAges: query.childrenAges } : {}),
+      ...(query.currency ? { currency: query.currency } : {}),
+    }),
   );
 }
 
 export function loadSupply() {
   return live(() => nuiteeGet<unknown>("/supply-customization"));
+}
+
+export function loadGuestPoints(guestId: string) {
+  return live(() => nuiteeGet<unknown>(`/guests/${encodeURIComponent(guestId)}/loyalty-points`));
+}
+
+export function loadMatchJob(jobId: string) {
+  return live(() => nuiteeGet<unknown>(`/hotels/match/async/jobs/${encodeURIComponent(jobId)}/status`));
+}
+
+export function loadHotelJobResult(jobId: string) {
+  return live(() => nuiteeGet<unknown>(`/hotels/match/async/jobs/${encodeURIComponent(jobId)}`));
+}
+
+export function loadRoomJob(jobId: string) {
+  return live(() => nuiteeGet<unknown>(`/rooms/match/async/jobs/${encodeURIComponent(jobId)}`));
 }

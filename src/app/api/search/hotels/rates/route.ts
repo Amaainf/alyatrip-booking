@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { isSimulatedNuiteeBody } from "@/lib/booking/step1";
 import { searchHotelRates } from "@/lib/nuitee/hotels";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -13,7 +15,7 @@ const BodySchema = z.object({
     .array(
       z.object({
         adults: z.number().int().min(1),
-        children: z.array(z.number().int()).optional(),
+        children: z.array(z.number().int().min(0).max(17)).optional(),
       }),
     )
     .min(1),
@@ -25,7 +27,6 @@ const BodySchema = z.object({
   maxRatesPerHotel: z.number().int().optional(),
   roomAmenities: z.array(z.number().int()).optional(),
   bedTypes: z.array(z.string()).optional(),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
 });
 
 /**
@@ -35,6 +36,10 @@ const BodySchema = z.object({
  * the room type, not on the rate itself.
  */
 export async function POST(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
 
   if (!parsed.success) {
@@ -62,8 +67,21 @@ export async function POST(req: Request) {
         roomAmenities: b.roomAmenities,
         bedTypes: b.bedTypes,
       },
-      { environment: b.environment },
+      { environment: server.environment },
     );
+
+    if (isSimulatedNuiteeBody(result) || !Array.isArray(result.data)) {
+      return NextResponse.json(
+        {
+          error: "rates_unavailable",
+          message:
+            "Les chambres ne sont pas chargées. La recherche de tarifs est simulée, donc Nuitée n’a renvoyé aucune chambre à filtrer.",
+          hotels: [],
+          roomTypes: [],
+        },
+        { status: 503 },
+      );
+    }
 
     const hotels = result.data.map((h) => ({
       hotelId: h.hotelId,

@@ -105,3 +105,28 @@ export type OpsTransaction = Prisma.OpsTransactionModel
  * 
  */
 export type OpsEvent = Prisma.OpsEventModel
+/**
+ * Model AdminUser
+ * 
+ */
+export type AdminUser = Prisma.AdminUserModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model OfficeCounter
+ * Atomic office counters. Invoice numbers increment inside a transaction.
+ */
+export type OfficeCounter = Prisma.OfficeCounterModel
+/**
+ * Model OfficeDocument
+ * Issued office documents. The PDF is rendered from this row, not from a public file.
+ */
+export type OfficeDocument = Prisma.OfficeDocumentModel
+/**
+ * Model OfficeInvite
+ * Invitation hashes. The raw token is never stored.
+ */
+export type OfficeInvite = Prisma.OfficeInviteModel

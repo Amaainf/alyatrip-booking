@@ -36,11 +36,14 @@ export class NuiteeApiError extends Error {
   readonly body: NuiteeError | null;
   readonly retryAfter: number | null;
 
+  readonly requestId: string | null;
+
   constructor(
     status: number,
     body: NuiteeError | null,
     retryAfter: number | null,
     endpoint: string,
+    requestId: string | null = null,
   ) {
     super(
       body?.message
@@ -51,6 +54,7 @@ export class NuiteeApiError extends Error {
     this.status = status;
     this.body = body;
     this.retryAfter = retryAfter;
+    this.requestId = requestId;
   }
 
   /** 2001 = no availability found — a business answer, not a failure. */
@@ -71,6 +75,45 @@ export interface NuiteeOptions {
   apiKey?: string;
   /** Extra query string parameters appended to the request. */
   query?: Record<string, string | number | boolean | undefined>;
+}
+
+const WRITE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+/**
+ * These POSTs only read availability and price. While dry-run is on they
+ * still reach the sandbox. Prebook, book, cancel and payment stay simulated.
+ */
+const RATE_READS = new Set([
+  "/hotels/rates",
+  "/hotels/min-rates",
+  "/flights/rates",
+  "/flights/rates/matrix",
+]);
+
+export function isDryRunRateRead(method: string, path: string) {
+  const clean = path.split("?")[0];
+  return method.toUpperCase() === "POST" && RATE_READS.has(clean);
+}
+
+/**
+ * Server-only. A browser parameter cannot turn this off.
+ * Real writes happen only when NUITEE_DRY_RUN is exactly "false".
+ */
+export function isNuiteeDryRun() {
+  return process.env.NUITEE_DRY_RUN !== "false";
+}
+
+function simulatedWrite<T>(method: string, path: string): T {
+  return {
+    dryRun: true,
+    simulated: true,
+    method,
+    path,
+    data: {
+      status: "SIMULATED",
+      message: "DRY_RUN: no request was sent to Nuitee",
+    },
+  } as T;
 }
 
 /** Retry budget: the sandbox allows 5 rps, production 250 rps (spec). */
@@ -134,11 +177,21 @@ export async function nuiteeFetch<T>(
   options: NuiteeOptions = {},
 ): Promise<T> {
   const {
-    environment = "sandbox",
     signal,
     timeoutMs = 30_000,
     apiKey: apiKeyOverride,
   } = options;
+
+  const { query: initQuery, headers: initHeaders, ...rest } = init;
+  const method = (rest.method ?? "GET").toUpperCase();
+  const rateRead = isDryRunRateRead(method, path);
+  if (WRITE_METHODS.has(method) && isNuiteeDryRun() && !rateRead) {
+    return simulatedWrite<T>(method, path);
+  }
+
+  // A browser body cannot point a dry-run rate search at production.
+  const environment =
+    isNuiteeDryRun() && rateRead ? "sandbox" : (options.environment ?? "sandbox");
 
   const apiKey = apiKeyFor(environment, apiKeyOverride);
   if (!apiKey) {
@@ -147,8 +200,6 @@ export async function nuiteeFetch<T>(
         `Set ${environment === "production" ? "LITEAPI_PROD_API_KEY" : "LITEAPI_API_KEY"}.`,
     );
   }
-
-  const { query: initQuery, headers: initHeaders, ...rest } = init;
 
   const base = options.pci
     ? PCI_BASE_URL
@@ -208,15 +259,16 @@ export async function nuiteeFetch<T>(
           : null;
 
       const retryAfter = parseRetryAfter(res.headers.get("retry-after"));
+      const requestId = res.headers.get("x-request-id");
 
       // 429 rate limit, 503 service unavailable → retry with backoff
       if ((res.status === 429 || res.status === 503) && attempt < MAX_RETRIES) {
-        lastError = new NuiteeApiError(res.status, errorBody, retryAfter, path);
+        lastError = new NuiteeApiError(res.status, errorBody, retryAfter, path, requestId);
         await sleep(backoffDelay(attempt, retryAfter), signal);
         continue;
       }
 
-      throw new NuiteeApiError(res.status, errorBody, retryAfter, path);
+      throw new NuiteeApiError(res.status, errorBody, retryAfter, path, requestId);
     } catch (err) {
       // Network / timeout errors → retry
       if (err instanceof NuiteeApiError) throw err;

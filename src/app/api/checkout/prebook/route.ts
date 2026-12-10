@@ -2,75 +2,107 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prebookRate } from "@/lib/nuitee/hotels";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { maskText } from "@/lib/audit/mask";
+import { isSimulatedNuiteeBody, SIMULATED_MESSAGE } from "@/lib/booking/step1";
 import { prisma } from "@/lib/prisma";
-import {
-  logCall,
-  newClientReference,
-  savePrebookSession,
-} from "@/lib/booking/prebook";
+import { logCall, newClientReference, savePrebookSession } from "@/lib/booking/prebook";
+import { issueCheckoutToken, takeSecretReplay } from "@/lib/booking/checkout-guard";
 import { appendOpsEvent } from "@/lib/booking/record";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
+import { moneyJson } from "@/lib/booking/money";
 
 export const runtime = "nodejs";
+
+const REFERENCE = /^[A-Za-z0-9_-]{20,80}$/;
 
 const BodySchema = z.object({
   offerId: z.string().min(1),
   hotelId: z.string().optional(),
   rateId: z.string().optional(),
-  price: z.number().optional(),
+  price: z.union([z.number().finite(), z.string().regex(/^-?\d+(\.\d{1,3})?$/)]).optional(),
   currency: z.string().optional(),
   clientReference: z.string().optional(),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
+  checkoutToken: z.string().optional(),
   usePaymentSdk: z.boolean().default(true),
 });
+
+function safeMessage(error: unknown) {
+  const raw =
+    error instanceof NuiteeApiError
+      ? error.body?.description || error.body?.message || error.message
+      : error instanceof Error
+        ? error.message
+        : "Prebook failed";
+  return maskText(raw).slice(0, 300);
+}
 
 /**
  * POST /api/checkout/prebook
  *
- * Creates the checkout session for a hotel stay.
- *
- * The (prebookId, transactionId) pair returned by Nuitee is persisted
- * BEFORE the guest is sent to the payment form — the spec is explicit that
- * these cannot be retrieved later, and that a lost pair leaves the payment
- * hold stuck for 1-2 business days.
+ * The supplier environment comes from LITEAPI_ENV. A browser `environment`
+ * field is not part of this contract and is ignored.
+ * The client secret is returned to the caller that creates the session, and
+ * once more only when that caller presents the checkout bearer.
  */
 export async function POST(req: Request) {
+  const limited = limitPublicRequest(req, "prebook");
+  if (limited) return limited;
+
   const started = Date.now();
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
-
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "invalid_request", details: parsed.error.flatten() },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   }
 
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
+
   const body = parsed.data;
+  if (body.clientReference && !REFERENCE.test(body.clientReference)) {
+    return NextResponse.json({ error: "invalid_request" }, { status: 400 });
+  }
   const clientReference = body.clientReference ?? newClientReference();
 
-  // Idempotency: the same client reference returns the same session.
   let existing: {
     prebookId: string | null;
     transactionId: string | null;
-    secretKey: string | null;
-    price: number | null;
+    price: import("@/generated/prisma/client").Prisma.Decimal | null;
     currency: string | null;
     status: string;
+    environment: string;
   } | null = null;
   try {
-    existing = await prisma.prebookSession.findUnique({
-      where: { clientReference },
-    });
+    existing = await prisma.prebookSession.findUnique({ where: { clientReference } });
   } catch {
     existing = null;
   }
+
   if (existing?.prebookId) {
+    if (existing.environment !== server.environment) {
+      return NextResponse.json({ error: "checkout_forbidden" }, { status: 403 });
+    }
+    if (!body.checkoutToken) {
+      return NextResponse.json({
+        prebookId: existing.prebookId,
+        price: moneyJson(existing.price),
+        currency: existing.currency,
+        status: existing.status,
+        clientReference,
+        reused: true,
+      });
+    }
+    const secret = await takeSecretReplay(clientReference, body.checkoutToken).catch(() => null);
+    if (!secret) {
+      return NextResponse.json({ error: "checkout_forbidden" }, { status: 403 });
+    }
     return NextResponse.json({
       prebookId: existing.prebookId,
       transactionId: existing.transactionId,
-      secretKey: existing.secretKey,
-      price: existing.price,
+      secretKey: secret,
+      price: moneyJson(existing.price),
       currency: existing.currency,
       status: existing.status,
+      clientReference,
       reused: true,
     });
   }
@@ -82,24 +114,37 @@ export async function POST(req: Request) {
 
   try {
     const response = await prebookRate(
-      {
-        offerId: body.offerId,
-        usePaymentSdk: body.usePaymentSdk,
-      },
-      { environment: body.environment },
+      { offerId: body.offerId, usePaymentSdk: body.usePaymentSdk },
+      { environment: server.environment },
     );
 
-    const data = response.data;
-    let sessionStatus = "PREBOOKED";
+    if (isSimulatedNuiteeBody(response)) {
+      return NextResponse.json({
+        simulated: true,
+        status: "SIMULATED",
+        message: SIMULATED_MESSAGE,
+      });
+    }
 
+    const data = response.data;
+    if (!data.prebookId || !data.transactionId || !data.secretKey) {
+      return NextResponse.json(
+        { error: "prebook_incomplete", message: "Nuitee n'a pas renvoyé le paiement." },
+        { status: 502 },
+      );
+    }
+
+    const grant = issueCheckoutToken();
     try {
-      const session = await savePrebookSession({
+      await savePrebookSession({
         product: "HOTEL",
-        environment: body.environment,
+        environment: server.environment,
         clientReference,
         prebookId: data.prebookId,
         transactionId: data.transactionId,
         secretKey: data.secretKey,
+        checkoutTokenHash: grant.hash,
+        checkoutTokenExpiresAt: grant.expiresAt,
         offerId: body.offerId,
         hotelId: body.hotelId,
         rateId: body.rateId,
@@ -107,9 +152,11 @@ export async function POST(req: Request) {
         currency: data.currency ?? body.currency,
         requestPayload,
       });
-      sessionStatus = session.status;
     } catch {
-      // Stripe can continue from the ids returned below.
+      return NextResponse.json(
+        { error: "session_not_stored", message: "La session de paiement n'a pas été enregistrée." },
+        { status: 503 },
+      );
     }
 
     await logCall({
@@ -118,7 +165,7 @@ export async function POST(req: Request) {
       endpoint: "/rates/prebook",
       method: "POST",
       requestBody: requestPayload,
-      responseBody: { prebookId: data.prebookId, price: data.price },
+      responseBody: { prebookId: data.prebookId, price: moneyJson(data.price) },
       statusCode: 200,
       durationMs: Date.now() - started,
     });
@@ -127,20 +174,16 @@ export async function POST(req: Request) {
       prebookId: data.prebookId,
       transactionId: data.transactionId,
       secretKey: data.secretKey,
-      price: data.price ?? body.price,
+      checkoutToken: grant.token,
+      price: moneyJson(data.price ?? body.price),
       currency: data.currency ?? body.currency,
       clientReference,
-      status: sessionStatus,
+      status: "AWAITING_PAYMENT",
     });
   } catch (error) {
     const status = error instanceof NuiteeApiError ? error.status : 500;
     const code = error instanceof NuiteeApiError ? error.body?.code : undefined;
-    const message =
-      error instanceof NuiteeApiError
-        ? error.body?.description || error.body?.message || error.message
-        : error instanceof Error
-          ? error.message
-          : "Prebook failed";
+    const message = safeMessage(error);
 
     try {
       await appendOpsEvent({
@@ -180,9 +223,7 @@ export async function POST(req: Request) {
         error: "prebook_failed",
         code,
         message,
-        // 2001 = no availability — a business answer, not a failure
-        noAvailability:
-          error instanceof NuiteeApiError && error.isNoAvailability,
+        noAvailability: error instanceof NuiteeApiError && error.isNoAvailability,
       },
       { status },
     );

@@ -12,6 +12,15 @@ import {
   Users,
 } from "lucide-react";
 import SearchFilters from "./SearchFilters";
+import { HotelPartyFields } from "@/components/booking/PartyFields";
+import {
+  decodeHotelParty,
+  defaultHotelRooms,
+  encodeHotelParty,
+  hotelOccupancies,
+  readHotelParty,
+  type HotelRoomDraft,
+} from "@/lib/booking/party";
 import { boardLabel, boardMatches, formatMoney, nightsBetween } from "@/lib/booking/stay";
 
 interface Hotel {
@@ -63,7 +72,27 @@ export default function HotelResults() {
   const country = params.get("countryCode") ?? "";
   const checkin = params.get("checkin") ?? "";
   const checkout = params.get("checkout") ?? "";
-  const adults = params.get("adults") ?? "2";
+  const pricedParty = useMemo(() => readHotelParty(params), [params]);
+  const occupancyKey = encodeHotelParty(pricedParty);
+  const partyKey = `${occupancyKey}|${params.get("adults") ?? ""}`;
+  const [partySeen, setPartySeen] = useState(partyKey);
+  const [hotelRooms, setHotelRooms] = useState<HotelRoomDraft[]>(() =>
+    readHotelParty(params).map((room) => ({
+      adults: room.adults,
+      childAges: [...room.childAges],
+      babyAges: [...room.babyAges],
+    })),
+  );
+  if (partyKey !== partySeen) {
+    setPartySeen(partyKey);
+    setHotelRooms(
+      readHotelParty(params).map((room) => ({
+        adults: room.adults,
+        childAges: [...room.childAges],
+        babyAges: [...room.babyAges],
+      })),
+    );
+  }
 
   // Seed the filters from the URL so a shared link keeps the selection.
   // Adjusting state during render is the React-recommended pattern.
@@ -124,15 +153,14 @@ export default function HotelResults() {
     };
   }, [city, country, minRating, starRating, facilities]);
 
+  const nights = checkin && checkout ? nightsBetween(checkin, checkout) : 0;
+  const canPrice = Boolean(checkin && checkout && hotels.length > 0 && nights > 0);
+  const shownOffers = useMemo(() => (canPrice ? offers : {}), [canPrice, offers]);
+
   useEffect(() => {
-    if (!checkin || !checkout || hotels.length === 0) {
-      setOffers({});
-      return;
-    }
+    if (!canPrice) return;
 
     let cancelled = false;
-    const nights = nightsBetween(checkin, checkout);
-    if (nights <= 0) return;
 
     async function loadRates() {
       setRatesLoading(true);
@@ -144,7 +172,7 @@ export default function HotelResults() {
             hotelIds: hotels.map((h) => h.id),
             checkin,
             checkout,
-            occupancies: [{ adults: Number(adults) || 2 }],
+            occupancies: hotelOccupancies(decodeHotelParty(occupancyKey) ?? defaultHotelRooms()),
             currency: "EUR",
             guestNationality: country.length === 2 ? country : "FR",
             maxRatesPerHotel: 8,
@@ -190,24 +218,22 @@ export default function HotelResults() {
     return () => {
       cancelled = true;
     };
-  }, [hotels, checkin, checkout, adults, country, board, refundable]);
-
-  const nights = checkin && checkout ? nightsBetween(checkin, checkout) : 0;
+  }, [canPrice, hotels, checkin, checkout, occupancyKey, country, board, refundable]);
 
   const visible = useMemo(() => {
     return hotels.filter((h) => {
-      const offer = offers[h.id];
+      const offer = shownOffers[h.id];
       if (!checkin || !checkout) return true;
       if (!offer) {
         if (ratesLoading) return true;
-        return Object.keys(offers).length === 0;
+        return Object.keys(shownOffers).length === 0;
       }
       if (refundable === "yes" && !offer.refundable) return false;
       if (refundable === "no" && offer.refundable) return false;
       if (!boardMatches(board, offer.boardType, offer.boardName)) return false;
       return true;
     });
-  }, [hotels, offers, checkin, checkout, ratesLoading, refundable, board]);
+  }, [hotels, shownOffers, checkin, checkout, ratesLoading, refundable, board]);
 
   const heading = useMemo(() => {
     if (city) return `Properties in ${city}`;
@@ -217,14 +243,14 @@ export default function HotelResults() {
   return (
     <div className="bk-section !pt-10">
       {/* Search bar */}
-      <form className="flex flex-col gap-3 sm:flex-row" action="/booking/hotels">
+      <form className="flex flex-col flex-wrap gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-ink-900/5 sm:flex-row" action="/booking/hotels">
         <label className="bk-field flex-1 sm:max-w-xs">
           <span className="bk-field-label">Destination</span>
           <input
             name="cityName"
             defaultValue={city}
             placeholder="City or hotel"
-            className="bk-field-input"
+            className="bk-control"
           />
         </label>
         <label className="bk-field w-24">
@@ -234,7 +260,7 @@ export default function HotelResults() {
             defaultValue={country}
             placeholder="FR"
             maxLength={2}
-            className="bk-field-input font-mono"
+            className="bk-control font-mono"
           />
         </label>
         <label className="bk-field sm:w-36">
@@ -243,7 +269,7 @@ export default function HotelResults() {
             type="date"
             name="checkin"
             defaultValue={checkin}
-            className="bk-field-input"
+            className="bk-control"
           />
         </label>
         <label className="bk-field sm:w-36">
@@ -252,19 +278,12 @@ export default function HotelResults() {
             type="date"
             name="checkout"
             defaultValue={checkout}
-            className="bk-field-input"
+            className="bk-control"
           />
         </label>
-        <label className="bk-field sm:w-28">
-          <span className="bk-field-label">Guests</span>
-          <select name="adults" defaultValue={adults} className="bk-field-input">
-            {["1", "2", "3", "4"].map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="sm:basis-full">
+          <HotelPartyFields rooms={hotelRooms} onChange={setHotelRooms} />
+        </div>
         <button
           type="submit"
           className="bk-cta justify-center px-6 py-2.5 sm:self-end"
@@ -340,11 +359,12 @@ export default function HotelResults() {
 
           <div className="mt-6 flex flex-col gap-4">
             {visible.map((h) => {
-              const offer = offers[h.id];
+              const offer = shownOffers[h.id];
               const stayQuery = new URLSearchParams();
               if (checkin) stayQuery.set("checkin", checkin);
               if (checkout) stayQuery.set("checkout", checkout);
-              if (adults) stayQuery.set("adults", adults);
+              stayQuery.set("occupancy", occupancyKey);
+              stayQuery.set("adults", String(pricedParty[0]?.adults ?? 2));
               const href = stayQuery.size
                 ? `/booking/hotels/${h.id}?${stayQuery}`
                 : `/booking/hotels/${h.id}`;

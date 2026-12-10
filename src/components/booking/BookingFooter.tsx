@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const COLUMNS = [
   {
@@ -30,6 +33,9 @@ const COLUMNS = [
 ];
 
 export default function BookingFooter() {
+  const path = usePathname();
+  if (path === "/booking/checkout" || path === "/booking/flights/checkout") return null;
+
   return (
     <footer className="mt-auto bg-ink-950 text-ink-300">
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6">

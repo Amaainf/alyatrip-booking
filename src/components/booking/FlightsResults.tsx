@@ -9,6 +9,14 @@ import {
   Plane,
   Users,
 } from "lucide-react";
+import { FlightPartyFields } from "@/components/booking/PartyFields";
+import {
+  flightPartyLabel,
+  flightRatesBody,
+  readFlightParty,
+  saveFlightParty,
+  type FlightParty,
+} from "@/lib/booking/party";
 import { formatMoney } from "@/lib/booking/stay";
 import {
   bagLabel,
@@ -68,8 +76,8 @@ interface Offer {
       fees?: number;
       perPassenger?: {
         adult?: { total?: number; currency?: string };
-        child?: { total?: number };
-        infant?: { total?: number };
+        child?: { total?: number; currency?: string };
+        infant?: { total?: number; currency?: string };
       };
     };
   };
@@ -153,15 +161,6 @@ function formatDate(iso: string | undefined): string | null {
   return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-GB");
 }
 
-function formatPrice(amount: number | undefined, currency?: string): string | null {
-  if (typeof amount !== "number" || Number.isNaN(amount)) return null;
-  return new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency: currency ?? "EUR",
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
-
 type SortKey = "price" | "duration" | "departure";
 
 type StopFilter = "all" | "direct" | "one";
@@ -190,7 +189,14 @@ export default function FlightsResults() {
   const destination = params.get("destination") ?? "";
   const checkin = params.get("checkin") ?? "";
   const returnDate = params.get("returnDate") ?? "";
-  const adults = params.get("adults") ?? "1";
+  const party = useMemo(() => readFlightParty(params), [params]);
+  const partyKey = `${party.adults}|${party.children}|${party.infants}|${party.childrenAges.join(",")}|${party.infantAges.join(",")}|${party.departure}`;
+  const [partySeen, setPartySeen] = useState(partyKey);
+  const [flightParty, setFlightParty] = useState<FlightParty>(party);
+  if (partyKey !== partySeen) {
+    setPartySeen(partyKey);
+    setFlightParty(readFlightParty(params));
+  }
   const airlineQuery = (params.get("airlines") ?? "").toUpperCase();
   const [airlineQuerySeen, setAirlineQuerySeen] = useState(airlineQuery);
   const [airlinesOn, setAirlinesOn] = useState<string[]>(
@@ -244,13 +250,20 @@ export default function FlightsResults() {
         });
       }
 
+      const rates = flightRatesBody(party);
+      if (!rates.ok) {
+        setError(rates.error);
+        setLoading(false);
+        return;
+      }
+
       try {
         const res = await fetch("/api/search/flights", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             legs,
-            adults: Number(adults) || 1,
+            ...rates.body,
             currency: "EUR",
             country: "FR",
           }),
@@ -282,7 +295,7 @@ export default function FlightsResults() {
     return () => {
       cancelled = true;
     };
-  }, [origin, destination, checkin, returnDate, adults]);
+  }, [origin, destination, checkin, returnDate, party]);
 
   /**
    * Resolve the reference data for the codes shown in the results.
@@ -399,12 +412,12 @@ export default function FlightsResults() {
     });
   }, [journeys]);
 
-  const travellerLabel = `${adults} traveller${adults === "1" ? "" : "s"}`;
+  const travellerLabel = flightPartyLabel(party);
 
   return (
     <div className="bk-section !pt-10">
       <form
-        className="flex flex-col gap-3 sm:flex-row"
+        className="flex flex-col flex-wrap gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-ink-900/5 sm:flex-row"
         action="/booking/flights/search"
       >
         <label className="bk-field flex-1 sm:max-w-32">
@@ -414,7 +427,7 @@ export default function FlightsResults() {
             defaultValue={origin}
             placeholder="CDG"
             maxLength={3}
-            className="bk-field-input font-mono uppercase"
+            className="bk-control font-mono uppercase"
           />
         </label>
         <label className="bk-field flex-1 sm:max-w-32">
@@ -424,7 +437,7 @@ export default function FlightsResults() {
             defaultValue={destination}
             placeholder="ALG"
             maxLength={3}
-            className="bk-field-input font-mono uppercase"
+            className="bk-control font-mono uppercase"
           />
         </label>
         <label className="bk-field sm:w-36">
@@ -433,7 +446,7 @@ export default function FlightsResults() {
             type="date"
             name="checkin"
             defaultValue={checkin}
-            className="bk-field-input"
+            className="bk-control"
           />
         </label>
         <label className="bk-field sm:w-36">
@@ -442,19 +455,12 @@ export default function FlightsResults() {
             type="date"
             name="returnDate"
             defaultValue={returnDate}
-            className="bk-field-input"
+            className="bk-control"
           />
         </label>
-        <label className="bk-field sm:w-28">
-          <span className="bk-field-label">Travellers</span>
-          <select name="adults" defaultValue={adults} className="bk-field-input">
-            {["1", "2", "3", "4"].map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="sm:basis-full">
+          <FlightPartyFields party={flightParty} onChange={setFlightParty} />
+        </div>
         {airlinesOn.length > 0 ? (
           <input type="hidden" name="airlines" value={airlinesOn.join(",")} />
         ) : null}
@@ -619,7 +625,6 @@ export default function FlightsResults() {
               ) ?? j.cheapestOffer;
             const segments = j.segments ?? [];
             const price = offer?.pricing?.display;
-            const perAdult = price?.perPassenger?.adult;
             const bags = offer?.baggage?.included ?? [];
             const totalStops = segments.reduce(
               (sum, s) => sum + (s.stopCount ?? 0),
@@ -775,19 +780,28 @@ export default function FlightsResults() {
                       {formatMoney(price?.total, price?.currency)}
                     </div>
                     <div className="text-[11.5px] text-ink-400">total</div>
-                    {perAdult?.total != null ? (
-                      <div className="text-[12px] font-semibold text-ink-800">
-                        {formatMoney(perAdult.total, perAdult.currency ?? price?.currency)}
-                      </div>
-                    ) : null}
-                    {perAdult?.total != null ? (
-                      <div className="text-[11.5px] text-ink-400">par passager</div>
-                    ) : null}
+                    {(
+                      [
+                        ["Adulte", price?.perPassenger?.adult],
+                        ["Enfant", price?.perPassenger?.child],
+                        ["Bébé", price?.perPassenger?.infant],
+                      ] as const
+                    ).map(([label, fare]) =>
+                      fare?.total != null ? (
+                        <div key={label} className="text-[12px] text-ink-700">
+                          {label}{" "}
+                          <span className="font-semibold text-ink-900">
+                            {formatMoney(fare.total, fare.currency ?? price?.currency)}
+                          </span>
+                        </div>
+                      ) : null,
+                    )}
                   </div>
                   {offer?.offerId ? (
                     <button
                       type="button"
                       onClick={() => {
+                        saveFlightParty(party);
                         saveFlightPick(j, offer.offerId);
                         router.push("/booking/flights/offer");
                       }}

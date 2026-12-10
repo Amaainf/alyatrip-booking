@@ -4,14 +4,16 @@
 // OpenAPI specifications. The rest is application-level.
 //
 // Storage notes:
-//   - Money is stored as Float (portable across SQLite and Postgres).
-//     For currency-precise accounting, migrate to a Decimal type on Postgres.
-//   - Structured payloads are stored as JSON strings (same portability
-//     reason). They are serialised with JSON.stringify() on write and
-//     JSON.parse() on read.
-//
-// To switch to Postgres for production, change the datasource provider to
-// "postgresql" and set DATABASE_URL accordingly.
+//   - Money is DECIMAL(18, 3). Scale 3 stores ISO 4217 currencies with 0, 2 or 3
+//     minor units. Amounts are not rounded to two decimals. commissionPct and
+//     rating stay Float: they are not money.
+//   - Structured payloads are stored as JSON strings. They are serialised
+//     with JSON.stringify() on write and JSON.parse() on read.
+//   - This schema is the PostgreSQL reference. Do not change its provider.
+//   - Hostinger MariaDB uses prisma/mariadb/schema.prisma and prisma/mariadb/migrations.
+//     Those migrations must never be applied to this database.
+//   - PrebookSession.secretKey stores the Stripe PaymentIntent client secret
+//     sealed with AUTH_SECRET. The checkout bearer is stored only as a hash.
 
 generator client {
   provider = "prisma-client"
@@ -85,18 +87,27 @@ model PrebookSession {
   prebookId     String?
   /// Only returned when usePaymentSdk is true (spec)
   transactionId String?
-  /// Stripe PaymentIntent client secret — sensitive, never logged (spec)
-  secretKey     String?
+  /// Stripe PaymentIntent client secret, sealed at rest. Never logged (spec).
+  secretKey     String? @db.Text // payload
+  /// SHA-256 of the one-time checkout bearer. The raw token is not stored.
+  checkoutTokenHash      String?
+  checkoutTokenExpiresAt DateTime?
+  /// Set when the secret is disclosed again after the create response.
+  secretRetrievedAt      DateTime?
+  /// Set once the supplier booking is confirmed. Blocks another book call.
+  checkoutTokenUsedAt    DateTime?
+  /// Compare-and-set lock so two book requests cannot both reach the supplier.
+  bookingStartedAt       DateTime?
 
   offerId       String?
   hotelId       String?
   rateId        String?
 
-  price         Float?
+  price         Decimal? @db.Decimal(18, 3)
   currency      String?
 
   /// spec: the prebook request body, kept for replay after a 503
-  requestPayload String?
+  requestPayload String? @db.Text // payload
 
   status        BookingStatus @default(PENDING)
   expiresAt     DateTime?
@@ -105,7 +116,7 @@ model PrebookSession {
   bookingId     String?
 
   errorCode     Int?
-  errorMessage  String?
+  errorMessage  String? @db.Text
 
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
@@ -118,6 +129,7 @@ model PrebookSession {
   @@index([transactionId])
   @@index([status])
   @@index([createdAt])
+  @@index([checkoutTokenExpiresAt])
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -143,28 +155,28 @@ model Booking {
   offerId       String?
 
   /// spec: /hotels/rates → roomTypes[].rates[].retailRate
-  totalAmount   Float?
+  totalAmount   Decimal? @db.Decimal(18, 3)
   currency      String?
-  taxAmount     Float?
-  feesAmount    Float?
+  taxAmount     Decimal? @db.Decimal(18, 3)
+  feesAmount    Decimal? @db.Decimal(18, 3)
 
   checkin       DateTime?
   checkout      DateTime?
   /// spec: guests[] in the book request
-  guests String?
+  guests String? @db.Text // payload
   /// spec: holder in the book request
-  holder String?
+  holder String? @db.Text // payload
 
   /// spec: customTags — up to 12 key/value labels persisted with the booking
-  customTags String?
-  metadata String?
+  customTags String? @db.Text // payload
+  metadata String? @db.Text // payload
 
   /// Flight-specific
-  flightDetails String?
+  flightDetails String? @db.Text // payload
   /// Experience-specific
-  experienceDetails String?
+  experienceDetails String? @db.Text // payload
   /// eSIM-specific
-  esimDetails String?
+  esimDetails String? @db.Text // payload
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -196,14 +208,14 @@ model Payment {
   method        PaymentMethod
   status        PaymentStatus @default(CREATED)
 
-  amount        Float?
+  amount        Decimal? @db.Decimal(18, 3)
   currency      String?
 
   /// spec: /rates/book → payment.billingInfo (CREDIT_CARD / CREDIT_CARD_SCHEDULED)
-  billingInfo String?
+  billingInfo String? @db.Text // payload
 
   /// Refund outcome (spec: /bookings/{id}/cancellations)
-  refundAmount  Float?
+  refundAmount  Decimal? @db.Decimal(18, 3)
   refundCurrency String?
   refundedAt    DateTime?
 
@@ -274,7 +286,7 @@ model Tenant {
   id            String   @id @default(cuid())
   name          String
   /// Whitelabel settings (spec: /whitelabel-appearance)
-  branding String?
+  branding String? @db.Text // payload
   /// spec: commission settings (spec: /commissions/report)
   commissionPct Float?
 
@@ -294,22 +306,22 @@ model HotelCache {
   hotelId       String   @unique
 
   name          String?
-  description   String?
+  description   String? @db.Text // payload
   /// spec: main_photo
-  mainPhoto     String?
+  mainPhoto     String? @db.Text
   /// spec: thumbnail
-  thumbnail     String?
+  thumbnail     String? @db.Text
   /// spec: videoUrl
-  videoUrl      String?
+  videoUrl      String? @db.Text
   /// spec: hotelImages[]
-  images String?
+  images String? @db.Text // payload
   /// spec: hotelFacilities / facilities
-  facilities String?
+  facilities String? @db.Text // payload
   /// spec: rating, reviewCount, stars
   rating        Float?
   reviewCount   Int?
   stars         Int?
-  address String?
+  address String? @db.Text
   city          String?
   country       String?
 
@@ -332,9 +344,9 @@ model Voucher {
   customerId    String?
   customer      Customer? @relation(fields: [customerId], references: [id])
 
-  totalValue    Float?
+  totalValue    Decimal? @db.Decimal(18, 3)
   currency      String?
-  usedValue     Float?
+  usedValue     Decimal? @db.Decimal(18, 3)
   status        String?
 
   createdAt     DateTime @default(now())
@@ -355,11 +367,11 @@ model SessionLog {
   step          String   // prebook | payment | book | cancel | rebook | amend
   endpoint      String?
   method        String?
-  requestBody String?
-  responseBody String?
+  requestBody String? @db.Text // payload
+  responseBody String? @db.Text // payload
   statusCode    Int?
   errorCode     Int?
-  errorMessage  String?
+  errorMessage  String? @db.Text
   durationMs    Int?
 
   createdAt     DateTime @default(now())
@@ -435,10 +447,108 @@ model OpsEvent {
   opsTransactionId String
   transaction      OpsTransaction @relation(fields: [opsTransactionId], references: [id])
   step             OpsStep
-  requestJson      String
-  responseJson     String
+  requestJson      String @db.Text // payload
+  responseJson     String @db.Text // payload
   httpStatus       Int
   createdAt        DateTime       @default(now())
 
   @@index([opsTransactionId, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Back-office accounts and action audit (STEP 0)
+// Separate from User: that model keeps OWNER / CUSTOMER.
+// ─────────────────────────────────────────────────────────────
+
+enum AdminRole {
+  AGENT
+  SUPERVISOR
+  ADMIN
+}
+
+enum AuditEnvironment {
+  SANDBOX
+  PRODUCTION
+  UNKNOWN
+}
+
+enum AuditStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  DENIED
+  DRY_RUN
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(AGENT)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+}
+
+model AuditLog {
+  id           String           @id @default(cuid())
+  createdAt    DateTime         @default(now())
+  actorId      String?
+  actorEmail   String?
+  actorRole    AdminRole?
+  action       String
+  targetType   String
+  targetId     String
+  environment  AuditEnvironment
+  status       AuditStatus
+  httpStatus   Int?
+  errorCode    String?
+  errorMessage String? @db.Text
+  before       Json?
+  after        Json?
+  requestId    String
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+/// Atomic office counters. Invoice numbers increment inside a transaction.
+model OfficeCounter {
+  id    String @id
+  value Int
+}
+
+/// Issued office documents. The PDF is rendered from this row, not from a public file.
+model OfficeDocument {
+  id        String   @id
+  bookingId String
+  kind      String
+  product   String
+  number    String   @unique
+  locale    String
+  body      Json
+  legal     Json
+  note      String   @default("") @db.Text
+  createdAt DateTime @default(now())
+
+  @@unique([kind, product, bookingId])
+  @@index([bookingId])
+  @@index([createdAt])
+}
+
+/// Invitation hashes. The raw token is never stored.
+model OfficeInvite {
+  id        String    @id
+  email     String
+  role      String
+  tokenHash String    @default("")
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  delivery  String
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+  @@index([tokenHash])
 }

@@ -53,6 +53,19 @@
   --color-sand-800: #734e37;
   --color-sand-900: #5f4131;
   --color-sand-950: #372218;
+
+  /* Premium Travel — bureau only. Public pages keep ink / gold / sand. */
+  --color-travel-deep: #102c2a;
+  --color-travel-emerald: #176b5b;
+  --color-travel-gold: #d5ad70;
+  --color-travel-ivory: #f6f3ec;
+  --color-travel-slate: #253b3a;
+  --color-travel-muted: #71817d;
+  --color-travel-line: #e6e3da;
+  --color-travel-ok: #16845b;
+  --color-travel-warn: #d99a35;
+  --color-travel-err: #c94b4b;
+  --color-travel-info: #3979b8;
 }
 
 @layer base {

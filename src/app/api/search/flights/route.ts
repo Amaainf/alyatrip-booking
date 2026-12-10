@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { isSimulatedNuiteeBody } from "@/lib/booking/step1";
 import { searchFlightRates } from "@/lib/nuitee/flights";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -23,7 +25,37 @@ const BodySchema = z.object({
     .optional(),
   country: z.string().optional(),
   currency: z.string().default("EUR"),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
+}).superRefine((body, ctx) => {
+  const children = body.children ?? 0;
+  const infants = body.infants ?? 0;
+  if (body.childrenAges && body.childrenAges.length !== children) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["childrenAges"],
+      message: "childrenAges length must equal children",
+    });
+  }
+  if (body.infantAges && body.infantAges.length !== infants) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["infantAges"],
+      message: "infantAges length must equal infants",
+    });
+  }
+  if (body.childrenAges?.some((age) => age < 2 || age > 11)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["childrenAges"],
+      message: "child age must be from 2 to 11",
+    });
+  }
+  if (body.infantAges?.some((age) => age < 0 || age > 1)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["infantAges"],
+      message: "infant age must be under 2",
+    });
+  }
 });
 
 /**
@@ -33,6 +65,10 @@ const BodySchema = z.object({
  * sends two legs.
  */
 export async function POST(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
 
   if (!parsed.success) {
@@ -57,8 +93,19 @@ export async function POST(req: Request) {
         country: b.country,
         currency: b.currency,
       },
-      { environment: b.environment },
+      { environment: server.environment },
     );
+
+    if (isSimulatedNuiteeBody(result) || !Array.isArray(result.data)) {
+      return NextResponse.json(
+        {
+          error: "search_unavailable",
+          message:
+            "La recherche de vols est simulée. Aucun tarif n’a été demandé à Nuitée.",
+        },
+        { status: 503 },
+      );
+    }
 
     // The API nests the itineraries: data[].journeys[]
     const journeys = (result.data ?? []).flatMap((d) => d.journeys ?? []);

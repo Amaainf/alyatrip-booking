@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { boardLabel, boardMatches } from "@/lib/booking/stay";
+import { hotelOccupancies, hotelPartyLabel, readHotelParty } from "@/lib/booking/party";
+import { boardLabel, boardMatches, formatMoney } from "@/lib/booking/stay";
 import {
   ArrowLeft,
   BedDouble,
@@ -200,16 +201,6 @@ function stripHtml(value: string): string {
     .trim();
 }
 
-function formatMoney(amount?: number, currency?: string): string | null {
-  if (typeof amount !== "number" || Number.isNaN(amount)) return null;
-  const value = new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency: currency ?? "EUR",
-    maximumFractionDigits: 2,
-  }).format(amount);
-  return value;
-}
-
 function formatDate(value?: string): string | null {
   if (!value) return null;
   const d = new Date(value.replace(" ", "T"));
@@ -319,9 +310,15 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
   const [boardFilter, setBoardFilter] = useState<string | null>(null);
   const [refundFilter, setRefundFilter] = useState<"all" | "yes" | "no">("all");
   const [pickedRateId, setPickedRateId] = useState<string | null>(null);
-  const [reviews, setReviews] = useState<GuestReview[] | null>(null);
-  const [sentiment, setSentiment] = useState<ReviewSentiment | null>(null);
-  const [reviewTotal, setReviewTotal] = useState<number | null>(null);
+  const [reviewPack, setReviewPack] = useState<{
+    hotelId: string;
+    reviews: GuestReview[];
+    sentiment: ReviewSentiment | null;
+    total: number | null;
+  } | null>(null);
+  const reviews = reviewPack?.hotelId === hotelId ? reviewPack.reviews : null;
+  const sentiment = reviewPack?.hotelId === hotelId ? reviewPack.sentiment : null;
+  const reviewTotal = reviewPack?.hotelId === hotelId ? reviewPack.total : null;
   const [reviewsLoading, setReviewsLoading] = useState(false);
   const [reviewsError, setReviewsError] = useState<string | null>(null);
 
@@ -353,7 +350,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
       const checkout =
         searchParams.get("checkout") ||
         new Date(Date.now() + 86400000 * 33).toISOString().slice(0, 10);
-      const adults = Number(searchParams.get("adults") || "2") || 2;
+      const occupancies = hotelOccupancies(readHotelParty(searchParams));
 
       try {
         const detailRes = await fetch(
@@ -371,7 +368,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
             hotelIds: [hotelId],
             checkin,
             checkout,
-            occupancies: [{ adults }],
+            occupancies,
             currency: "EUR",
             guestNationality: "FR",
           }),
@@ -408,37 +405,38 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
   }, [hotelId, searchParams]);
 
   useEffect(() => {
-    setReviews(null);
-    setSentiment(null);
-    setReviewTotal(null);
-  }, [hotelId]);
-
-  useEffect(() => {
     if (tab !== "reviews" || reviews !== null) return;
     let cancelled = false;
-    setReviewsLoading(true);
-    setReviewsError(null);
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setReviewsLoading(true);
+      setReviewsError(null);
 
-    fetch(`/api/hotels/${encodeURIComponent(hotelId)}/reviews`)
-      .then(async (res) => {
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.message ?? "Avis indisponibles");
-        if (cancelled) return;
-        setReviews(json.reviews ?? []);
-        setSentiment(json.sentiment ?? null);
-        setReviewTotal(json.total ?? null);
-      })
-      .catch((e) => {
-        if (!cancelled) {
-          setReviewsError(e instanceof Error ? e.message : "Avis indisponibles");
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setReviewsLoading(false);
-      });
+      fetch(`/api/hotels/${encodeURIComponent(hotelId)}/reviews`)
+        .then(async (res) => {
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.message ?? "Avis indisponibles");
+          if (cancelled) return;
+          setReviewPack({
+            hotelId,
+            reviews: json.reviews ?? [],
+            sentiment: json.sentiment ?? null,
+            total: json.total ?? null,
+          });
+        })
+        .catch((e) => {
+          if (!cancelled) {
+            setReviewsError(e instanceof Error ? e.message : "Avis indisponibles");
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setReviewsLoading(false);
+        });
+    }, 0);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [tab, hotelId, reviews]);
 
@@ -528,7 +526,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
 
   function payRoom(item: (typeof roomOffers)[number]) {
     const total = item.rate.retailRate?.total?.[0];
-    const adults = Number(searchParams.get("adults") || "2") || 2;
+    const party = readHotelParty(searchParams);
     sessionStorage.setItem(
       "alya-hotel",
       JSON.stringify({
@@ -542,7 +540,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         currency: total?.currency,
         checkin: stay.checkin,
         checkout: stay.checkout,
-        adults,
+        occupancyLabel: hotelPartyLabel(party),
       }),
     );
     const q = new URLSearchParams({
@@ -1153,7 +1151,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         <p className="mt-1 text-[13px] text-ink-500">
           {stay.checkin} → {stay.checkout}
           {stayNights > 0 ? ` · ${stayNights} nuit${stayNights > 1 ? "s" : ""}` : ""}
-          {searchParams.get("adults") ? ` · ${searchParams.get("adults")} adultes` : ""}
+          {` · ${hotelPartyLabel(readHotelParty(searchParams))}`}
         </p>
       ) : null}
 
@@ -1176,10 +1174,11 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
           const refundable =
             rate.cancellationPolicies?.refundableTag === "RFN";
           const taxes = rate.retailRate?.taxesAndFees ?? [];
-          const perNight =
+          const perNightText =
             total?.amount != null && stayNights > 0
               ? formatMoney(total.amount / stayNights, total.currency)
               : null;
+          const perNight = perNightText && perNightText !== "—" ? perNightText : null;
 
           return (
             <div

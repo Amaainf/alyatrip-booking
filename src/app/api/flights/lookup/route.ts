@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAirline, getAirport } from "@/lib/nuitee/flights";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -10,7 +11,6 @@ const QuerySchema = z.object({
   airlines: z.string().optional(),
   /** airport codes, comma separated (e.g. "CDG,ALG") */
   airports: z.string().optional(),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
 });
 
 function splitCodes(value?: string): string[] {
@@ -34,6 +34,10 @@ function splitCodes(value?: string): string[] {
  * the results list.
  */
 export async function GET(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const url = new URL(req.url);
   const parsed = QuerySchema.safeParse(
     Object.fromEntries(url.searchParams.entries()),
@@ -59,7 +63,7 @@ export async function GET(req: Request) {
       Promise.all(
         airlineCodes.map(async (code) => {
           try {
-            return await getAirline(code, { environment: q.environment });
+            return await getAirline(code, { environment: server.environment });
           } catch {
             return null;
           }
@@ -68,7 +72,7 @@ export async function GET(req: Request) {
       Promise.all(
         airportCodes.map(async (code) => {
           try {
-            return await getAirport(code, { environment: q.environment });
+            return await getAirport(code, { environment: server.environment });
           } catch {
             return null;
           }

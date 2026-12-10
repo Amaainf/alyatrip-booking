@@ -27,13 +27,13 @@ export type AggregateVoucher = {
 }
 
 export type VoucherAvgAggregateOutputType = {
-  totalValue: number | null
-  usedValue: number | null
+  totalValue: runtime.Decimal | null
+  usedValue: runtime.Decimal | null
 }
 
 export type VoucherSumAggregateOutputType = {
-  totalValue: number | null
-  usedValue: number | null
+  totalValue: runtime.Decimal | null
+  usedValue: runtime.Decimal | null
 }
 
 export type VoucherMinAggregateOutputType = {
@@ -41,9 +41,9 @@ export type VoucherMinAggregateOutputType = {
   voucherId: string | null
   code: string | null
   customerId: string | null
-  totalValue: number | null
+  totalValue: runtime.Decimal | null
   currency: string | null
-  usedValue: number | null
+  usedValue: runtime.Decimal | null
   status: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -54,9 +54,9 @@ export type VoucherMaxAggregateOutputType = {
   voucherId: string | null
   code: string | null
   customerId: string | null
-  totalValue: number | null
+  totalValue: runtime.Decimal | null
   currency: string | null
-  usedValue: number | null
+  usedValue: runtime.Decimal | null
   status: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -218,9 +218,9 @@ export type VoucherGroupByOutputType = {
   voucherId: string | null
   code: string | null
   customerId: string | null
-  totalValue: number | null
+  totalValue: runtime.Decimal | null
   currency: string | null
-  usedValue: number | null
+  usedValue: runtime.Decimal | null
   status: string | null
   createdAt: Date
   updatedAt: Date
@@ -254,9 +254,9 @@ export type VoucherWhereInput = {
   voucherId?: Prisma.StringNullableFilter<"Voucher"> | string | null
   code?: Prisma.StringNullableFilter<"Voucher"> | string | null
   customerId?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  totalValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  totalValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  usedValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  usedValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.StringNullableFilter<"Voucher"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
@@ -285,9 +285,9 @@ export type VoucherWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.VoucherWhereInput | Prisma.VoucherWhereInput[]
   code?: Prisma.StringNullableFilter<"Voucher"> | string | null
   customerId?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  totalValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  totalValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  usedValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  usedValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.StringNullableFilter<"Voucher"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
@@ -320,9 +320,9 @@ export type VoucherScalarWhereWithAggregatesInput = {
   voucherId?: Prisma.StringNullableWithAggregatesFilter<"Voucher"> | string | null
   code?: Prisma.StringNullableWithAggregatesFilter<"Voucher"> | string | null
   customerId?: Prisma.StringNullableWithAggregatesFilter<"Voucher"> | string | null
-  totalValue?: Prisma.FloatNullableWithAggregatesFilter<"Voucher"> | number | null
+  totalValue?: Prisma.DecimalNullableWithAggregatesFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableWithAggregatesFilter<"Voucher"> | string | null
-  usedValue?: Prisma.FloatNullableWithAggregatesFilter<"Voucher"> | number | null
+  usedValue?: Prisma.DecimalNullableWithAggregatesFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.StringNullableWithAggregatesFilter<"Voucher"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Voucher"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Voucher"> | Date | string
@@ -332,9 +332,9 @@ export type VoucherCreateInput = {
   id?: string
   voucherId?: string | null
   code?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -346,9 +346,9 @@ export type VoucherUncheckedCreateInput = {
   voucherId?: string | null
   code?: string | null
   customerId?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -358,9 +358,9 @@ export type VoucherUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,9 +372,9 @@ export type VoucherUncheckedUpdateInput = {
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -385,9 +385,9 @@ export type VoucherCreateManyInput = {
   voucherId?: string | null
   code?: string | null
   customerId?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -397,9 +397,9 @@ export type VoucherUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -410,9 +410,9 @@ export type VoucherUncheckedUpdateManyInput = {
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -523,9 +523,9 @@ export type VoucherCreateWithoutCustomerInput = {
   id?: string
   voucherId?: string | null
   code?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -535,9 +535,9 @@ export type VoucherUncheckedCreateWithoutCustomerInput = {
   id?: string
   voucherId?: string | null
   code?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -577,9 +577,9 @@ export type VoucherScalarWhereInput = {
   voucherId?: Prisma.StringNullableFilter<"Voucher"> | string | null
   code?: Prisma.StringNullableFilter<"Voucher"> | string | null
   customerId?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  totalValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  totalValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Voucher"> | string | null
-  usedValue?: Prisma.FloatNullableFilter<"Voucher"> | number | null
+  usedValue?: Prisma.DecimalNullableFilter<"Voucher"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.StringNullableFilter<"Voucher"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Voucher"> | Date | string
@@ -589,9 +589,9 @@ export type VoucherCreateManyCustomerInput = {
   id?: string
   voucherId?: string | null
   code?: string | null
-  totalValue?: number | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  usedValue?: number | null
+  usedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -601,9 +601,9 @@ export type VoucherUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -613,9 +613,9 @@ export type VoucherUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -625,9 +625,9 @@ export type VoucherUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   voucherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  usedValue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  usedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -711,9 +711,9 @@ export type $VoucherPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     voucherId: string | null
     code: string | null
     customerId: string | null
-    totalValue: number | null
+    totalValue: runtime.Decimal | null
     currency: string | null
-    usedValue: number | null
+    usedValue: runtime.Decimal | null
     status: string | null
     createdAt: Date
     updatedAt: Date
@@ -1145,9 +1145,9 @@ export interface VoucherFieldRefs {
   readonly voucherId: Prisma.FieldRef<"Voucher", 'String'>
   readonly code: Prisma.FieldRef<"Voucher", 'String'>
   readonly customerId: Prisma.FieldRef<"Voucher", 'String'>
-  readonly totalValue: Prisma.FieldRef<"Voucher", 'Float'>
+  readonly totalValue: Prisma.FieldRef<"Voucher", 'Decimal'>
   readonly currency: Prisma.FieldRef<"Voucher", 'String'>
-  readonly usedValue: Prisma.FieldRef<"Voucher", 'Float'>
+  readonly usedValue: Prisma.FieldRef<"Voucher", 'Decimal'>
   readonly status: Prisma.FieldRef<"Voucher", 'String'>
   readonly createdAt: Prisma.FieldRef<"Voucher", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Voucher", 'DateTime'>

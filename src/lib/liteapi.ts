@@ -40,6 +40,7 @@ export async function liteapiFetch<T>(
   baseUrl: string,
   path: string,
   init: { method?: string; body?: unknown; query?: Record<string, string | number | undefined> } = {},
+  options?: { environment?: "sandbox" | "production" },
 ): Promise<LiteResult<T>> {
   const host = baseUrl === HOTEL_BASE ? "book" : baseUrl === VOUCHER_BASE ? "analytics" : "api";
   try {
@@ -51,7 +52,7 @@ export async function liteapiFetch<T>(
         headers: init.body ? { "Content-Type": "application/json" } : undefined,
         body: init.body ? JSON.stringify(redact(init.body)) : undefined,
       },
-      { host },
+      { host, environment: options?.environment },
     );
     return { ok: true, status: 200, data };
   } catch (err) {
@@ -87,8 +88,8 @@ export function bookFlight(payload: unknown) {
   return liteapiFetch<unknown>(FLIGHT_BASE, "/flights/bookings", { method: "POST", body: payload });
 }
 
-export function createVoucher(payload: unknown) {
-  return liteapiFetch<unknown>(VOUCHER_BASE, "/vouchers", { method: "POST", body: payload });
+export function createVoucher(payload: unknown, environment?: "sandbox" | "production") {
+  return liteapiFetch<unknown>(VOUCHER_BASE, "/vouchers", { method: "POST", body: payload }, { environment });
 }
 
 export function listVouchers(page = 1, limit = 20) {
@@ -99,15 +100,26 @@ export function getVoucher(id: string) {
   return liteapiFetch<unknown>(VOUCHER_BASE, `/vouchers/${encodeURIComponent(id)}`);
 }
 
-export function updateVoucher(id: string, payload: unknown) {
-  return liteapiFetch<unknown>(VOUCHER_BASE, `/vouchers/${encodeURIComponent(id)}`, { method: "PUT", body: payload });
+export function updateVoucher(id: string, payload: unknown, environment?: "sandbox" | "production") {
+  return liteapiFetch<unknown>(
+    VOUCHER_BASE,
+    `/vouchers/${encodeURIComponent(id)}`,
+    { method: "PUT", body: payload },
+    { environment },
+  );
 }
 
-export function setVoucherStatus(id: string, status: "active" | "inactive") {
-  return liteapiFetch<unknown>(VOUCHER_BASE, `/vouchers/${encodeURIComponent(id)}/status`, {
-    method: "PUT",
-    body: { status },
-  });
+export function setVoucherStatus(
+  id: string,
+  status: "active" | "inactive",
+  environment?: "sandbox" | "production",
+) {
+  return liteapiFetch<unknown>(
+    VOUCHER_BASE,
+    `/vouchers/${encodeURIComponent(id)}/status`,
+    { method: "PUT", body: { status } },
+    { environment },
+  );
 }
 
 export function listVoucherHistory() {

@@ -27,15 +27,15 @@ export type AggregateBooking = {
 }
 
 export type BookingAvgAggregateOutputType = {
-  totalAmount: number | null
-  taxAmount: number | null
-  feesAmount: number | null
+  totalAmount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
+  feesAmount: runtime.Decimal | null
 }
 
 export type BookingSumAggregateOutputType = {
-  totalAmount: number | null
-  taxAmount: number | null
-  feesAmount: number | null
+  totalAmount: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
+  feesAmount: runtime.Decimal | null
 }
 
 export type BookingMinAggregateOutputType = {
@@ -50,10 +50,10 @@ export type BookingMinAggregateOutputType = {
   hotelName: string | null
   rateId: string | null
   offerId: string | null
-  totalAmount: number | null
+  totalAmount: runtime.Decimal | null
   currency: string | null
-  taxAmount: number | null
-  feesAmount: number | null
+  taxAmount: runtime.Decimal | null
+  feesAmount: runtime.Decimal | null
   checkin: Date | null
   checkout: Date | null
   guests: string | null
@@ -80,10 +80,10 @@ export type BookingMaxAggregateOutputType = {
   hotelName: string | null
   rateId: string | null
   offerId: string | null
-  totalAmount: number | null
+  totalAmount: runtime.Decimal | null
   currency: string | null
-  taxAmount: number | null
-  feesAmount: number | null
+  taxAmount: runtime.Decimal | null
+  feesAmount: runtime.Decimal | null
   checkin: Date | null
   checkout: Date | null
   guests: string | null
@@ -331,10 +331,10 @@ export type BookingGroupByOutputType = {
   hotelName: string | null
   rateId: string | null
   offerId: string | null
-  totalAmount: number | null
+  totalAmount: runtime.Decimal | null
   currency: string | null
-  taxAmount: number | null
-  feesAmount: number | null
+  taxAmount: runtime.Decimal | null
+  feesAmount: runtime.Decimal | null
   checkin: Date | null
   checkout: Date | null
   guests: string | null
@@ -384,10 +384,10 @@ export type BookingWhereInput = {
   hotelName?: Prisma.StringNullableFilter<"Booking"> | string | null
   rateId?: Prisma.StringNullableFilter<"Booking"> | string | null
   offerId?: Prisma.StringNullableFilter<"Booking"> | string | null
-  totalAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  totalAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Booking"> | string | null
-  taxAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
-  feesAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  taxAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkout?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   guests?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -455,10 +455,10 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   hotelName?: Prisma.StringNullableFilter<"Booking"> | string | null
   rateId?: Prisma.StringNullableFilter<"Booking"> | string | null
   offerId?: Prisma.StringNullableFilter<"Booking"> | string | null
-  totalAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  totalAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Booking"> | string | null
-  taxAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
-  feesAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  taxAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkout?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   guests?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -527,10 +527,10 @@ export type BookingScalarWhereWithAggregatesInput = {
   hotelName?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   rateId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   offerId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
-  totalAmount?: Prisma.FloatNullableWithAggregatesFilter<"Booking"> | number | null
+  totalAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
-  taxAmount?: Prisma.FloatNullableWithAggregatesFilter<"Booking"> | number | null
-  feesAmount?: Prisma.FloatNullableWithAggregatesFilter<"Booking"> | number | null
+  taxAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   checkout?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   guests?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
@@ -556,10 +556,10 @@ export type BookingCreateInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -589,10 +589,10 @@ export type BookingUncheckedCreateInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -620,10 +620,10 @@ export type BookingUpdateInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -653,10 +653,10 @@ export type BookingUncheckedUpdateInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -685,10 +685,10 @@ export type BookingCreateManyInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -714,10 +714,10 @@ export type BookingUpdateManyMutationInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,10 +743,10 @@ export type BookingUncheckedUpdateManyInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -995,10 +995,10 @@ export type BookingCreateWithoutPrebookInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1026,10 +1026,10 @@ export type BookingUncheckedCreateWithoutPrebookInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1073,10 +1073,10 @@ export type BookingUpdateWithoutPrebookInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1104,10 +1104,10 @@ export type BookingUncheckedUpdateWithoutPrebookInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1135,10 +1135,10 @@ export type BookingCreateWithoutPaymentInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1167,10 +1167,10 @@ export type BookingUncheckedCreateWithoutPaymentInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1213,10 +1213,10 @@ export type BookingUpdateWithoutPaymentInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1245,10 +1245,10 @@ export type BookingUncheckedUpdateWithoutPaymentInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1275,10 +1275,10 @@ export type BookingCreateWithoutCustomerInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1307,10 +1307,10 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1367,10 +1367,10 @@ export type BookingScalarWhereInput = {
   hotelName?: Prisma.StringNullableFilter<"Booking"> | string | null
   rateId?: Prisma.StringNullableFilter<"Booking"> | string | null
   offerId?: Prisma.StringNullableFilter<"Booking"> | string | null
-  totalAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  totalAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringNullableFilter<"Booking"> | string | null
-  taxAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
-  feesAmount?: Prisma.FloatNullableFilter<"Booking"> | number | null
+  taxAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.DecimalNullableFilter<"Booking"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   checkout?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   guests?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -1396,10 +1396,10 @@ export type BookingCreateWithoutLogsInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1428,10 +1428,10 @@ export type BookingUncheckedCreateWithoutLogsInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1474,10 +1474,10 @@ export type BookingUpdateWithoutLogsInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1506,10 +1506,10 @@ export type BookingUncheckedUpdateWithoutLogsInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1537,10 +1537,10 @@ export type BookingCreateManyCustomerInput = {
   hotelName?: string | null
   rateId?: string | null
   offerId?: string | null
-  totalAmount?: number | null
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string | null
-  taxAmount?: number | null
-  feesAmount?: number | null
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Date | string | null
   checkout?: Date | string | null
   guests?: string | null
@@ -1565,10 +1565,10 @@ export type BookingUpdateWithoutCustomerInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1597,10 +1597,10 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1628,10 +1628,10 @@ export type BookingUncheckedUpdateManyWithoutCustomerInput = {
   hotelName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   offerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  totalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  feesAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  feesAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   checkin?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   checkout?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   guests?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1851,10 +1851,10 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     /**
      * spec: /hotels/rates → roomTypes[].rates[].retailRate
      */
-    totalAmount: number | null
+    totalAmount: runtime.Decimal | null
     currency: string | null
-    taxAmount: number | null
-    feesAmount: number | null
+    taxAmount: runtime.Decimal | null
+    feesAmount: runtime.Decimal | null
     checkin: Date | null
     checkout: Date | null
     /**
@@ -2323,10 +2323,10 @@ export interface BookingFieldRefs {
   readonly hotelName: Prisma.FieldRef<"Booking", 'String'>
   readonly rateId: Prisma.FieldRef<"Booking", 'String'>
   readonly offerId: Prisma.FieldRef<"Booking", 'String'>
-  readonly totalAmount: Prisma.FieldRef<"Booking", 'Float'>
+  readonly totalAmount: Prisma.FieldRef<"Booking", 'Decimal'>
   readonly currency: Prisma.FieldRef<"Booking", 'String'>
-  readonly taxAmount: Prisma.FieldRef<"Booking", 'Float'>
-  readonly feesAmount: Prisma.FieldRef<"Booking", 'Float'>
+  readonly taxAmount: Prisma.FieldRef<"Booking", 'Decimal'>
+  readonly feesAmount: Prisma.FieldRef<"Booking", 'Decimal'>
   readonly checkin: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly checkout: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly guests: Prisma.FieldRef<"Booking", 'String'>

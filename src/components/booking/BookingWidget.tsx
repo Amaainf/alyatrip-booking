@@ -2,7 +2,17 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Building2, Plane, Search, Sparkles } from "lucide-react";
+import { Building2, Plane, Search } from "lucide-react";
+import { FlightPartyFields, HotelPartyFields } from "@/components/booking/PartyFields";
+import {
+  defaultFlightParty,
+  defaultHotelRooms,
+  encodeHotelParty,
+  flightRatesBody,
+  flightSearchParams,
+  type FlightParty,
+  type HotelRoomDraft,
+} from "@/lib/booking/party";
 
 type Tab = "hotels" | "flights";
 
@@ -23,8 +33,8 @@ export default function BookingWidget() {
   const [country, setCountry] = useState("");
   const [checkin, setCheckin] = useState(isoDate(30));
   const [checkout, setCheckout] = useState(isoDate(33));
-  const [guests, setGuests] = useState("2");
-  const [rooms, setRooms] = useState("1");
+  const [hotelRooms, setHotelRooms] = useState<HotelRoomDraft[]>(defaultHotelRooms);
+  const [flightParty, setFlightParty] = useState<FlightParty>(defaultFlightParty);
 
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
@@ -39,17 +49,20 @@ export default function BookingWidget() {
       if (country.trim()) p.set("countryCode", country.trim());
       if (checkin) p.set("checkin", checkin);
       if (checkout) p.set("checkout", checkout);
-      p.set("adults", guests);
-      p.set("rooms", rooms);
+      p.set("occupancy", encodeHotelParty(hotelRooms));
+      p.set("adults", String(hotelRooms[0]?.adults ?? 2));
       router.push(`/booking/hotels?${p}`);
       return;
     }
 
+    const party: FlightParty = { ...flightParty, departure: checkin };
+    const rates = flightRatesBody(party);
+    if (!rates.ok) return;
     const p = new URLSearchParams({
       origin: origin.trim().toUpperCase(),
       destination: destination.trim().toUpperCase(),
       checkin,
-      adults: guests,
+      ...flightSearchParams(party),
     });
     if (tripType === "round") p.set("returnDate", checkout);
     router.push(`/booking/flights/search?${p}`);
@@ -59,7 +72,7 @@ export default function BookingWidget() {
     <div className="bk-widget">
       <form onSubmit={search} className="bk-widget-panel">
         {/* Tabs */}
-        <div className="flex flex-wrap gap-1 border-b border-ink-100 p-2">
+        <div className="flex flex-wrap gap-1 px-2 pt-1">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -74,11 +87,10 @@ export default function BookingWidget() {
           ))}
         </div>
 
-        {/* Fields */}
         <div className="grid gap-1 p-2 md:grid-cols-12">
           {tab === "hotels" ? (
             <>
-              <label className="bk-field md:col-span-3">
+              <label className="bk-field md:col-span-8">
                 <span className="bk-field-label">Destination</span>
                 <input
                   value={city}
@@ -87,7 +99,7 @@ export default function BookingWidget() {
                   className="bk-field-input"
                 />
               </label>
-              <label className="bk-field md:col-span-1">
+              <label className="bk-field md:col-span-4">
                 <span className="bk-field-label">Country</span>
                 <input
                   value={country}
@@ -97,24 +109,29 @@ export default function BookingWidget() {
                   className="bk-field-input font-mono"
                 />
               </label>
-              <label className="bk-field md:col-span-2">
-                <span className="bk-field-label">Guests</span>
-                <select
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className="bk-field-input"
-                >
-                  {["1", "2", "3", "4", "5", "6"].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === "1" ? "guest" : "guests"}
-                    </option>
-                  ))}
-                </select>
+              <label className="bk-field md:col-span-6">
+                <span className="bk-field-label">Check-in</span>
+                <input
+                  type="date"
+                  value={checkin}
+                  onChange={(e) => setCheckin(e.target.value)}
+                  className="bk-hero-input"
+                />
               </label>
+              <label className="bk-field md:col-span-6">
+                <span className="bk-field-label">Check-out</span>
+                <input
+                  type="date"
+                  value={checkout}
+                  onChange={(e) => setCheckout(e.target.value)}
+                  className="bk-hero-input"
+                />
+              </label>
+              <div className="md:col-span-12">
+                <HotelPartyFields tone="dark" rooms={hotelRooms} onChange={setHotelRooms} />
+              </div>
             </>
-          ) : null}
-
-          {tab === "flights" ? (
+          ) : (
             <>
               <label className="bk-field md:col-span-3">
                 <span className="bk-field-label">From</span>
@@ -136,114 +153,66 @@ export default function BookingWidget() {
                   className="bk-field-input font-mono"
                 />
               </label>
-              <label className="bk-field md:col-span-2">
-                <span className="bk-field-label">Travellers</span>
-                <select
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  className="bk-field-input"
-                >
-                  {["1", "2", "3", "4"].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === "1" ? "adult" : "adults"}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="bk-field md:col-span-2">
+              <div className="bk-field md:col-span-6">
                 <span className="bk-field-label">Trip</span>
-                <div className="flex gap-3 pt-1">
+                <div className="flex h-11 items-center gap-4">
                   {(["round", "oneway"] as const).map((t) => (
-                    <label key={t} className="flex items-center gap-1.5 text-[13px]">
+                    <label key={t} className="flex items-center gap-1.5 text-[13px] text-white/80">
                       <input
                         type="radio"
                         name="trip"
                         checked={tripType === t}
                         onChange={() => setTripType(t)}
-                        className="accent-ink-950"
+                        className="accent-white"
                       />
                       {t === "round" ? "Round trip" : "One way"}
                     </label>
                   ))}
                 </div>
               </div>
+              <label className="bk-field md:col-span-6">
+                <span className="bk-field-label">Departure</span>
+                <input
+                  type="date"
+                  value={checkin}
+                  onChange={(e) => setCheckin(e.target.value)}
+                  className="bk-hero-input"
+                />
+              </label>
+              {tripType === "round" ? (
+                <label className="bk-field md:col-span-6">
+                  <span className="bk-field-label">Return</span>
+                  <input
+                    type="date"
+                    value={checkout}
+                    onChange={(e) => setCheckout(e.target.value)}
+                    className="bk-hero-input"
+                  />
+                </label>
+              ) : null}
+              <div className="md:col-span-12">
+                <FlightPartyFields
+                  tone="dark"
+                  party={{ ...flightParty, departure: checkin }}
+                  onChange={setFlightParty}
+                />
+              </div>
             </>
-          ) : null}
+          )}
 
-          {/* Dates — shared */}
-          {tab !== "flights" ? (
-            <label className="bk-field md:col-span-2">
-              <span className="bk-field-label">Check-in</span>
-              <input
-                type="date"
-                value={checkin}
-                onChange={(e) => setCheckin(e.target.value)}
-                className="bk-field-input"
-              />
-            </label>
-          ) : null}
-
-          {tab === "hotels" || tab === "flights" ? (
-            <label className="bk-field md:col-span-2">
-              <span className="bk-field-label">
-                {tab === "flights" ? "Departure" : "Check-out"}
-              </span>
-              <input
-                type="date"
-                value={tab === "flights" ? checkin : checkout}
-                onChange={(e) =>
-                  tab === "flights"
-                    ? setCheckin(e.target.value)
-                    : setCheckout(e.target.value)
-                }
-                className="bk-field-input"
-              />
-            </label>
-          ) : null}
-
-          {tab === "flights" ? (
-            <label className="bk-field md:col-span-2">
-              <span className="bk-field-label">Return</span>
-              <input
-                type="date"
-                value={checkout}
-                onChange={(e) => setCheckout(e.target.value)}
-                className="bk-field-input"
-              />
-            </label>
-          ) : null}
-
-          {tab === "hotels" ? (
-            <label className="bk-field md:col-span-1">
-              <span className="bk-field-label">Rooms</span>
-              <select
-                value={rooms}
-                onChange={(e) => setRooms(e.target.value)}
-                className="bk-field-input"
-              >
-                {["1", "2", "3", "4"].map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-
-          <button
-            type="submit"
-            className="bk-cta justify-center px-6 py-3 md:col-span-2 md:self-stretch"
-          >
-            <Search className="h-4 w-4" />
-            Search
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 md:col-span-12">
+            <p className="text-[12px] text-white/40">
+              Live availability and rates.
+            </p>
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-ink-950 transition hover:bg-white/90"
+            >
+              <Search className="h-4 w-4" />
+              Search
+            </button>
+          </div>
         </div>
-
-        <p className="flex items-center gap-1.5 px-3 pb-2 text-[11.5px] text-ink-400">
-          <Sparkles className="h-3 w-3" />
-          Live availability and rates, updated in real time. Airport transfers
-          can be added to any stay.
-        </p>
       </form>
     </div>
   );

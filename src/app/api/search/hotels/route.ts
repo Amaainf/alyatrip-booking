@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { searchHotels } from "@/lib/nuitee/hotels";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -25,7 +26,6 @@ const QuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(200).default(20),
   offset: z.coerce.number().int().min(0).optional(),
   language: z.string().optional(),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
 });
 
 /**
@@ -34,6 +34,10 @@ const QuerySchema = z.object({
  * The API key never leaves the server: the browser calls this route.
  */
 export async function GET(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const url = new URL(req.url);
   const parsed = QuerySchema.safeParse(
     Object.fromEntries(url.searchParams.entries()),
@@ -71,7 +75,7 @@ export async function GET(req: Request) {
         offset: q.offset,
         language: q.language,
       },
-      { environment: q.environment },
+      { environment: server.environment },
     );
 
     return NextResponse.json({

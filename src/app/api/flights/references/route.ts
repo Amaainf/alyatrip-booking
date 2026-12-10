@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { searchAirports, listAirlines } from "@/lib/nuitee/flights";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -9,7 +10,6 @@ const QuerySchema = z.object({
   /** airport search term, e.g. "MRS" or "Marseille" */
   q: z.string().optional(),
   limit: z.coerce.number().int().min(1).max(50).default(10),
-  environment: z.enum(["sandbox", "production"]).default("sandbox"),
 });
 
 /**
@@ -19,6 +19,10 @@ const QuerySchema = z.object({
  * from the Flights API reference data.
  */
 export async function GET(req: Request) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const url = new URL(req.url);
   const parsed = QuerySchema.safeParse(
     Object.fromEntries(url.searchParams.entries()),
@@ -35,8 +39,8 @@ export async function GET(req: Request) {
 
   try {
     const [airports, airlines] = await Promise.all([
-      searchAirports({ q: q.q, limit: q.limit }, { environment: q.environment }),
-      listAirlines({ limit: q.limit }, { environment: q.environment }),
+      searchAirports({ q: q.q, limit: q.limit }, { environment: server.environment }),
+      listAirlines({ limit: q.limit }, { environment: server.environment }),
     ]);
 
     return NextResponse.json({

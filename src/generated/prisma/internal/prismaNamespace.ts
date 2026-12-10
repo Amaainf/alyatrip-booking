@@ -408,7 +408,12 @@ export const ModelName = {
   SessionLog: 'SessionLog',
   Agent: 'Agent',
   OpsTransaction: 'OpsTransaction',
-  OpsEvent: 'OpsEvent'
+  OpsEvent: 'OpsEvent',
+  AdminUser: 'AdminUser',
+  AuditLog: 'AuditLog',
+  OfficeCounter: 'OfficeCounter',
+  OfficeDocument: 'OfficeDocument',
+  OfficeInvite: 'OfficeInvite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "prebookSession" | "booking" | "payment" | "customer" | "user" | "tenant" | "hotelCache" | "voucher" | "sessionLog" | "agent" | "opsTransaction" | "opsEvent"
+    modelProps: "prebookSession" | "booking" | "payment" | "customer" | "user" | "tenant" | "hotelCache" | "voucher" | "sessionLog" | "agent" | "opsTransaction" | "opsEvent" | "adminUser" | "auditLog" | "officeCounter" | "officeDocument" | "officeInvite"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1321,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AdminUser: {
+      payload: Prisma.$AdminUserPayload<ExtArgs>
+      fields: Prisma.AdminUserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdminUserFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdminUserFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        findFirst: {
+          args: Prisma.AdminUserFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdminUserFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        findMany: {
+          args: Prisma.AdminUserFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>[]
+        }
+        create: {
+          args: Prisma.AdminUserCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        createMany: {
+          args: Prisma.AdminUserCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdminUserCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>[]
+        }
+        delete: {
+          args: Prisma.AdminUserDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        update: {
+          args: Prisma.AdminUserUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdminUserDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdminUserUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdminUserUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdminUserUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminUserPayload>
+        }
+        aggregate: {
+          args: Prisma.AdminUserAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdminUser>
+        }
+        groupBy: {
+          args: Prisma.AdminUserGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminUserGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdminUserCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminUserCountAggregateOutputType> | number
+        }
+      }
+    }
+    AuditLog: {
+      payload: Prisma.$AuditLogPayload<ExtArgs>
+      fields: Prisma.AuditLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AuditLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AuditLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        findFirst: {
+          args: Prisma.AuditLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AuditLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        findMany: {
+          args: Prisma.AuditLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+        }
+        create: {
+          args: Prisma.AuditLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        createMany: {
+          args: Prisma.AuditLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AuditLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+        }
+        delete: {
+          args: Prisma.AuditLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        update: {
+          args: Prisma.AuditLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.AuditLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AuditLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AuditLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.AuditLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuditLogPayload>
+        }
+        aggregate: {
+          args: Prisma.AuditLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuditLog>
+        }
+        groupBy: {
+          args: Prisma.AuditLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AuditLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfficeCounter: {
+      payload: Prisma.$OfficeCounterPayload<ExtArgs>
+      fields: Prisma.OfficeCounterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfficeCounterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfficeCounterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        findFirst: {
+          args: Prisma.OfficeCounterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfficeCounterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        findMany: {
+          args: Prisma.OfficeCounterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>[]
+        }
+        create: {
+          args: Prisma.OfficeCounterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        createMany: {
+          args: Prisma.OfficeCounterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfficeCounterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>[]
+        }
+        delete: {
+          args: Prisma.OfficeCounterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        update: {
+          args: Prisma.OfficeCounterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfficeCounterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfficeCounterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfficeCounterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>[]
+        }
+        upsert: {
+          args: Prisma.OfficeCounterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeCounterPayload>
+        }
+        aggregate: {
+          args: Prisma.OfficeCounterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfficeCounter>
+        }
+        groupBy: {
+          args: Prisma.OfficeCounterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeCounterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfficeCounterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeCounterCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfficeDocument: {
+      payload: Prisma.$OfficeDocumentPayload<ExtArgs>
+      fields: Prisma.OfficeDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfficeDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfficeDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.OfficeDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfficeDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.OfficeDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.OfficeDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.OfficeDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfficeDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.OfficeDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        update: {
+          args: Prisma.OfficeDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfficeDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfficeDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfficeDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.OfficeDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.OfficeDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfficeDocument>
+        }
+        groupBy: {
+          args: Prisma.OfficeDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfficeDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfficeInvite: {
+      payload: Prisma.$OfficeInvitePayload<ExtArgs>
+      fields: Prisma.OfficeInviteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfficeInviteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfficeInviteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        findFirst: {
+          args: Prisma.OfficeInviteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfficeInviteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        findMany: {
+          args: Prisma.OfficeInviteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>[]
+        }
+        create: {
+          args: Prisma.OfficeInviteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        createMany: {
+          args: Prisma.OfficeInviteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfficeInviteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>[]
+        }
+        delete: {
+          args: Prisma.OfficeInviteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        update: {
+          args: Prisma.OfficeInviteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        deleteMany: {
+          args: Prisma.OfficeInviteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfficeInviteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfficeInviteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>[]
+        }
+        upsert: {
+          args: Prisma.OfficeInviteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfficeInvitePayload>
+        }
+        aggregate: {
+          args: Prisma.OfficeInviteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfficeInvite>
+        }
+        groupBy: {
+          args: Prisma.OfficeInviteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeInviteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfficeInviteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfficeInviteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1363,6 +1738,11 @@ export const PrebookSessionScalarFieldEnum = {
   prebookId: 'prebookId',
   transactionId: 'transactionId',
   secretKey: 'secretKey',
+  checkoutTokenHash: 'checkoutTokenHash',
+  checkoutTokenExpiresAt: 'checkoutTokenExpiresAt',
+  secretRetrievedAt: 'secretRetrievedAt',
+  checkoutTokenUsedAt: 'checkoutTokenUsedAt',
+  bookingStartedAt: 'bookingStartedAt',
   offerId: 'offerId',
   hotelId: 'hotelId',
   rateId: 'rateId',
@@ -1575,12 +1955,101 @@ export const OpsEventScalarFieldEnum = {
 export type OpsEventScalarFieldEnum = (typeof OpsEventScalarFieldEnum)[keyof typeof OpsEventScalarFieldEnum]
 
 
+export const AdminUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  active: 'active',
+  createdAt: 'createdAt',
+  lastLoginAt: 'lastLoginAt'
+} as const
+
+export type AdminUserScalarFieldEnum = (typeof AdminUserScalarFieldEnum)[keyof typeof AdminUserScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  actorId: 'actorId',
+  actorEmail: 'actorEmail',
+  actorRole: 'actorRole',
+  action: 'action',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  environment: 'environment',
+  status: 'status',
+  httpStatus: 'httpStatus',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  before: 'before',
+  after: 'after',
+  requestId: 'requestId'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const OfficeCounterScalarFieldEnum = {
+  id: 'id',
+  value: 'value'
+} as const
+
+export type OfficeCounterScalarFieldEnum = (typeof OfficeCounterScalarFieldEnum)[keyof typeof OfficeCounterScalarFieldEnum]
+
+
+export const OfficeDocumentScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  kind: 'kind',
+  product: 'product',
+  number: 'number',
+  locale: 'locale',
+  body: 'body',
+  legal: 'legal',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type OfficeDocumentScalarFieldEnum = (typeof OfficeDocumentScalarFieldEnum)[keyof typeof OfficeDocumentScalarFieldEnum]
+
+
+export const OfficeInviteScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  role: 'role',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  revokedAt: 'revokedAt',
+  delivery: 'delivery',
+  createdAt: 'createdAt'
+} as const
+
+export type OfficeInviteScalarFieldEnum = (typeof OfficeInviteScalarFieldEnum)[keyof typeof OfficeInviteScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1597,6 +2066,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1634,16 +2112,30 @@ export type ListEnumProductFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
- * Reference to a field of type 'Float'
+ * Reference to a field of type 'DateTime'
  */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
 /**
- * Reference to a field of type 'Float[]'
+ * Reference to a field of type 'DateTime[]'
  */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1658,20 +2150,6 @@ export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'BookingStatus[]'
  */
 export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
 
 
@@ -1732,6 +2210,20 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'OpsProduct'
  */
 export type EnumOpsProductFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OpsProduct'>
@@ -1770,6 +2262,69 @@ export type EnumOpsStepFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
  * Reference to a field of type 'OpsStep[]'
  */
 export type ListEnumOpsStepFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OpsStep[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AdminRole'
+ */
+export type EnumAdminRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminRole'>
+    
+
+
+/**
+ * Reference to a field of type 'AdminRole[]'
+ */
+export type ListEnumAdminRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminRole[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'AuditEnvironment'
+ */
+export type EnumAuditEnvironmentFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditEnvironment'>
+    
+
+
+/**
+ * Reference to a field of type 'AuditEnvironment[]'
+ */
+export type ListEnumAuditEnvironmentFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditEnvironment[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AuditStatus'
+ */
+export type EnumAuditStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AuditStatus[]'
+ */
+export type ListEnumAuditStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 /**
@@ -1935,6 +2490,11 @@ export type GlobalOmitConfig = {
   agent?: Prisma.AgentOmit
   opsTransaction?: Prisma.OpsTransactionOmit
   opsEvent?: Prisma.OpsEventOmit
+  adminUser?: Prisma.AdminUserOmit
+  auditLog?: Prisma.AuditLogOmit
+  officeCounter?: Prisma.OfficeCounterOmit
+  officeDocument?: Prisma.OfficeDocumentOmit
+  officeInvite?: Prisma.OfficeInviteOmit
 }
 
 /* Types for Logging */

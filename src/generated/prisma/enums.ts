@@ -98,3 +98,32 @@ export const OpsStep = {
 } as const
 
 export type OpsStep = (typeof OpsStep)[keyof typeof OpsStep]
+
+
+export const AdminRole = {
+  AGENT: 'AGENT',
+  SUPERVISOR: 'SUPERVISOR',
+  ADMIN: 'ADMIN'
+} as const
+
+export type AdminRole = (typeof AdminRole)[keyof typeof AdminRole]
+
+
+export const AuditEnvironment = {
+  SANDBOX: 'SANDBOX',
+  PRODUCTION: 'PRODUCTION',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type AuditEnvironment = (typeof AuditEnvironment)[keyof typeof AuditEnvironment]
+
+
+export const AuditStatus = {
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  DENIED: 'DENIED',
+  DRY_RUN: 'DRY_RUN'
+} as const
+
+export type AuditStatus = (typeof AuditStatus)[keyof typeof AuditStatus]

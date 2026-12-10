@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Plane, ShieldCheck, Sparkles } from "lucide-react";
 import BookingHomeHero from "@/components/booking/BookingHomeHero";
-import BookingWidget from "@/components/booking/BookingWidget";
 import FeaturedHotels from "@/components/booking/FeaturedHotels";
 
 export const metadata: Metadata = {
@@ -37,7 +36,6 @@ export default function BookingHomePage() {
   return (
     <>
       <BookingHomeHero />
-      <BookingWidget />
 
       {/* Story */}
       <section className="bk-section">

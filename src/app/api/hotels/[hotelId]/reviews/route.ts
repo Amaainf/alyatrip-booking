@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getHotelReviews } from "@/lib/nuitee/hotels";
 import { NuiteeApiError } from "@/lib/nuitee/client";
+import { limitPublicRequest, serverCheckoutEnvironment } from "@/lib/http/public-guard";
 
 export const runtime = "nodejs";
 
@@ -27,17 +28,25 @@ interface RawSentiment {
  * French translation is requested; the API then returns at most 10 reviews.
  */
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ hotelId: string }> },
 ) {
+  const limited = limitPublicRequest(req, "search");
+  if (limited) return limited;
+  const server = serverCheckoutEnvironment();
+  if (!server.ok) return server.response;
   const { hotelId } = await params;
 
   try {
-    const result = await getHotelReviews(hotelId, {
-      limit: 10,
-      getSentiment: true,
-      language: "fr",
-    });
+    const result = await getHotelReviews(
+      hotelId,
+      {
+        limit: 10,
+        getSentiment: true,
+        language: "fr",
+      },
+      { environment: server.environment },
+    );
     const body = result as {
       data?: RawReview[];
       total?: number;

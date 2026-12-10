@@ -62,7 +62,12 @@ export const ModelName = {
   SessionLog: 'SessionLog',
   Agent: 'Agent',
   OpsTransaction: 'OpsTransaction',
-  OpsEvent: 'OpsEvent'
+  OpsEvent: 'OpsEvent',
+  AdminUser: 'AdminUser',
+  AuditLog: 'AuditLog',
+  OfficeCounter: 'OfficeCounter',
+  OfficeDocument: 'OfficeDocument',
+  OfficeInvite: 'OfficeInvite'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -89,6 +94,11 @@ export const PrebookSessionScalarFieldEnum = {
   prebookId: 'prebookId',
   transactionId: 'transactionId',
   secretKey: 'secretKey',
+  checkoutTokenHash: 'checkoutTokenHash',
+  checkoutTokenExpiresAt: 'checkoutTokenExpiresAt',
+  secretRetrievedAt: 'secretRetrievedAt',
+  checkoutTokenUsedAt: 'checkoutTokenUsedAt',
+  bookingStartedAt: 'bookingStartedAt',
   offerId: 'offerId',
   hotelId: 'hotelId',
   rateId: 'rateId',
@@ -301,12 +311,101 @@ export const OpsEventScalarFieldEnum = {
 export type OpsEventScalarFieldEnum = (typeof OpsEventScalarFieldEnum)[keyof typeof OpsEventScalarFieldEnum]
 
 
+export const AdminUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  active: 'active',
+  createdAt: 'createdAt',
+  lastLoginAt: 'lastLoginAt'
+} as const
+
+export type AdminUserScalarFieldEnum = (typeof AdminUserScalarFieldEnum)[keyof typeof AdminUserScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  actorId: 'actorId',
+  actorEmail: 'actorEmail',
+  actorRole: 'actorRole',
+  action: 'action',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  environment: 'environment',
+  status: 'status',
+  httpStatus: 'httpStatus',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  before: 'before',
+  after: 'after',
+  requestId: 'requestId'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const OfficeCounterScalarFieldEnum = {
+  id: 'id',
+  value: 'value'
+} as const
+
+export type OfficeCounterScalarFieldEnum = (typeof OfficeCounterScalarFieldEnum)[keyof typeof OfficeCounterScalarFieldEnum]
+
+
+export const OfficeDocumentScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  kind: 'kind',
+  product: 'product',
+  number: 'number',
+  locale: 'locale',
+  body: 'body',
+  legal: 'legal',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type OfficeDocumentScalarFieldEnum = (typeof OfficeDocumentScalarFieldEnum)[keyof typeof OfficeDocumentScalarFieldEnum]
+
+
+export const OfficeInviteScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  role: 'role',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  revokedAt: 'revokedAt',
+  delivery: 'delivery',
+  createdAt: 'createdAt'
+} as const
+
+export type OfficeInviteScalarFieldEnum = (typeof OfficeInviteScalarFieldEnum)[keyof typeof OfficeInviteScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -323,4 +422,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
