@@ -13,7 +13,7 @@ export interface SessionToken {
 }
 
 function secretKey() {
-  const value = process.env.AUTH_SECRET;
+  const value = process.env["AUTH_SECRET"];
   if (!value || value.length < 32) return null;
   return new TextEncoder().encode(value);
 }

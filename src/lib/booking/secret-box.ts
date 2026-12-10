@@ -3,7 +3,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:
 const PREFIX = "enc:v1:";
 
 function sealingKey() {
-  const secret = process.env.AUTH_SECRET;
+  const secret = process.env["AUTH_SECRET"];
   if (!secret || secret.length < 32) return null;
   return createHash("sha256").update(`alya-prebook-secret:${secret}`).digest();
 }
