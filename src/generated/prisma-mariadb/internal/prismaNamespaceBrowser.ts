@@ -67,7 +67,11 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   OfficeCounter: 'OfficeCounter',
   OfficeDocument: 'OfficeDocument',
-  OfficeInvite: 'OfficeInvite'
+  OfficeInvite: 'OfficeInvite',
+  TravelOffer: 'TravelOffer',
+  TravelDeparture: 'TravelDeparture',
+  TravelInquiry: 'TravelInquiry',
+  TravelReservation: 'TravelReservation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -385,6 +389,102 @@ export const OfficeInviteScalarFieldEnum = {
 export type OfficeInviteScalarFieldEnum = (typeof OfficeInviteScalarFieldEnum)[keyof typeof OfficeInviteScalarFieldEnum]
 
 
+export const TravelOfferScalarFieldEnum = {
+  id: 'id',
+  service: 'service',
+  title: 'title',
+  slug: 'slug',
+  destination: 'destination',
+  country: 'country',
+  transport: 'transport',
+  carrierName: 'carrierName',
+  hotelName: 'hotelName',
+  hotelDistanceMeters: 'hotelDistanceMeters',
+  omraCities: 'omraCities',
+  roomType: 'roomType',
+  priceAdult: 'priceAdult',
+  priceChild: 'priceChild',
+  priceInfant: 'priceInfant',
+  currency: 'currency',
+  summary: 'summary',
+  description: 'description',
+  itinerary: 'itinerary',
+  included: 'included',
+  excluded: 'excluded',
+  conditions: 'conditions',
+  meals: 'meals',
+  guide: 'guide',
+  lodgingNote: 'lodgingNote',
+  coverImage: 'coverImage',
+  images: 'images',
+  published: 'published',
+  featured: 'featured',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelOfferScalarFieldEnum = (typeof TravelOfferScalarFieldEnum)[keyof typeof TravelOfferScalarFieldEnum]
+
+
+export const TravelDepartureScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departAt: 'departAt',
+  returnAt: 'returnAt',
+  seatsTotal: 'seatsTotal',
+  seatsLeft: 'seatsLeft',
+  label: 'label',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelDepartureScalarFieldEnum = (typeof TravelDepartureScalarFieldEnum)[keyof typeof TravelDepartureScalarFieldEnum]
+
+
+export const TravelInquiryScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  message: 'message',
+  adults: 'adults',
+  children: 'children',
+  infants: 'infants',
+  status: 'status',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelInquiryScalarFieldEnum = (typeof TravelInquiryScalarFieldEnum)[keyof typeof TravelInquiryScalarFieldEnum]
+
+
+export const TravelReservationScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  adults: 'adults',
+  children: 'children',
+  infants: 'infants',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  payMode: 'payMode',
+  paidAt: 'paidAt',
+  note: 'note',
+  reference: 'reference',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelReservationScalarFieldEnum = (typeof TravelReservationScalarFieldEnum)[keyof typeof TravelReservationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -655,4 +755,69 @@ export const OfficeInviteOrderByRelevanceFieldEnum = {
 } as const
 
 export type OfficeInviteOrderByRelevanceFieldEnum = (typeof OfficeInviteOrderByRelevanceFieldEnum)[keyof typeof OfficeInviteOrderByRelevanceFieldEnum]
+
+
+export const TravelOfferOrderByRelevanceFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  destination: 'destination',
+  country: 'country',
+  carrierName: 'carrierName',
+  hotelName: 'hotelName',
+  omraCities: 'omraCities',
+  roomType: 'roomType',
+  currency: 'currency',
+  summary: 'summary',
+  description: 'description',
+  itinerary: 'itinerary',
+  included: 'included',
+  excluded: 'excluded',
+  conditions: 'conditions',
+  meals: 'meals',
+  guide: 'guide',
+  lodgingNote: 'lodgingNote',
+  coverImage: 'coverImage',
+  images: 'images'
+} as const
+
+export type TravelOfferOrderByRelevanceFieldEnum = (typeof TravelOfferOrderByRelevanceFieldEnum)[keyof typeof TravelOfferOrderByRelevanceFieldEnum]
+
+
+export const TravelDepartureOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  label: 'label'
+} as const
+
+export type TravelDepartureOrderByRelevanceFieldEnum = (typeof TravelDepartureOrderByRelevanceFieldEnum)[keyof typeof TravelDepartureOrderByRelevanceFieldEnum]
+
+
+export const TravelInquiryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  message: 'message',
+  note: 'note'
+} as const
+
+export type TravelInquiryOrderByRelevanceFieldEnum = (typeof TravelInquiryOrderByRelevanceFieldEnum)[keyof typeof TravelInquiryOrderByRelevanceFieldEnum]
+
+
+export const TravelReservationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  currency: 'currency',
+  note: 'note',
+  reference: 'reference'
+} as const
+
+export type TravelReservationOrderByRelevanceFieldEnum = (typeof TravelReservationOrderByRelevanceFieldEnum)[keyof typeof TravelReservationOrderByRelevanceFieldEnum]
 

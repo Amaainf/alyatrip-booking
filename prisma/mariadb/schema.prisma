@@ -552,3 +552,158 @@ model OfficeInvite {
   @@index([email])
   @@index([tokenHash])
 }
+
+// ─────────────────────────────────────────────────────────────
+// Local travel catalogue — Voyage organisé + Omra (not Nuitee)
+// ─────────────────────────────────────────────────────────────
+
+enum TravelService {
+  ORGANIZED
+  OMRA
+}
+
+enum TravelTransport {
+  FLIGHT
+  BUS
+}
+
+enum TravelInquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+enum TravelReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  PAID
+}
+
+enum TravelPayMode {
+  TRANSFER
+  AGENCY
+}
+
+model TravelOffer {
+  id          String          @id @default(cuid())
+  service     TravelService
+  title       String
+  slug        String          @unique
+  destination String
+  country     String
+  transport   TravelTransport
+  carrierName String?
+
+  hotelName           String?
+  hotelDistanceMeters Int?
+  omraCities          String?
+  roomType            String?
+
+  priceAdult  Decimal @db.Decimal(18, 3)
+  priceChild  Decimal @db.Decimal(18, 3)
+  priceInfant Decimal @db.Decimal(18, 3)
+  currency    String  @default("DZD")
+
+  summary     String  @db.Text
+  description String  @db.LongText
+  itinerary   String  @db.LongText
+  included    String  @db.LongText
+  excluded    String  @db.LongText
+  conditions  String  @db.LongText
+  meals       String? @db.Text
+  guide       String? @db.Text
+  lodgingNote String? @db.Text
+
+  coverImage String? @db.Text
+  images     String? @db.LongText
+
+  published Boolean @default(false)
+  featured  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  departures   TravelDeparture[]
+  inquiries    TravelInquiry[]
+  reservations TravelReservation[]
+
+  @@index([service, published])
+  @@index([featured])
+  @@index([destination])
+}
+
+model TravelDeparture {
+  id         String      @id @default(cuid())
+  offerId    String
+  offer      TravelOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  departAt   DateTime
+  returnAt   DateTime?
+  seatsTotal Int
+  seatsLeft  Int
+  label      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  inquiries    TravelInquiry[]
+  reservations TravelReservation[]
+
+  @@index([offerId, departAt])
+  @@index([seatsLeft])
+}
+
+model TravelInquiry {
+  id          String           @id @default(cuid())
+  offerId     String
+  offer       TravelOffer      @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  departureId String?
+  departure   TravelDeparture? @relation(fields: [departureId], references: [id], onDelete: SetNull)
+
+  fullName String
+  phone    String
+  email    String?
+  message  String? @db.Text
+  adults   Int     @default(1)
+  children Int     @default(0)
+  infants  Int     @default(0)
+  status   TravelInquiryStatus @default(NEW)
+  note     String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([offerId, status])
+  @@index([createdAt])
+}
+
+model TravelReservation {
+  id          String          @id @default(cuid())
+  offerId     String
+  offer       TravelOffer     @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  departureId String
+  departure   TravelDeparture @relation(fields: [departureId], references: [id], onDelete: Restrict)
+
+  fullName String
+  phone    String
+  email    String?
+  adults   Int
+  children Int     @default(0)
+  infants  Int     @default(0)
+
+  amount   Decimal @db.Decimal(18, 3)
+  currency String  @default("DZD")
+
+  status    TravelReservationStatus @default(PENDING)
+  payMode   TravelPayMode?
+  paidAt    DateTime?
+  note      String? @db.Text
+  reference String  @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([offerId, status])
+  @@index([departureId])
+  @@index([createdAt])
+}

@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Plane } from "lucide-react";
+import { ArrowLeft, ChevronRight, Plane } from "lucide-react";
 import { formatMoney } from "@/lib/booking/stay";
 import {
   bagLabel,
@@ -186,12 +186,9 @@ export default function FlightOffer() {
         </div>
         <div className="text-right">
           <p className="text-[22px] font-bold text-ink-950">{formatMoney(total, currency)}</p>
-          <button
-            type="button"
-            onClick={pay}
-            className="mt-2 rounded-lg bg-nc-900 px-5 py-2.5 text-[14px] font-semibold text-white"
-          >
-            Payer
+          <button type="button" onClick={pay} className="result-btn result-btn-primary mt-2">
+            Réserver
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -335,12 +332,9 @@ export default function FlightOffer() {
             {formatMoney(total, currency)}
             <span className="ml-2 text-[12px] font-medium text-ink-400">tarif + bagages choisis</span>
           </p>
-          <button
-            type="button"
-            onClick={pay}
-            className="rounded-lg bg-nc-900 px-5 py-2.5 text-[14px] font-medium text-white"
-          >
-            Payer
+          <button type="button" onClick={pay} className="result-btn result-btn-primary">
+            Continuer vers le paiement
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </section>
@@ -353,12 +347,9 @@ export default function FlightOffer() {
               {offer.fare?.family || "Tarif"}
             </span>
           </p>
-          <button
-            type="button"
-            onClick={pay}
-            className="rounded-lg bg-nc-900 px-6 py-3 text-[15px] font-semibold text-white"
-          >
-            Payer
+          <button type="button" onClick={pay} className="result-btn result-btn-primary px-6 py-3 text-[15px]">
+            Réserver maintenant
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>

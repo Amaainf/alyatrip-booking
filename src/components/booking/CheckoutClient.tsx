@@ -1,6 +1,14 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import {
+  BedDouble,
+  CalendarDays,
+  CreditCard,
+  Lock,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import { formatMoney } from "@/lib/booking/stay";
 
@@ -82,7 +90,7 @@ export default function CheckoutClient({ offerId, hotelId, rateId }: Props) {
       phone: text("phone"),
     };
     if (holder.firstName.length < 2 || holder.lastName.length < 2) {
-      setError("Prénom et nom : au moins 2 lettres. Nuitee refuse « Test ».");
+      setError("Prénom et nom : au moins 2 lettres. AlyaTrip refuse « Test ».");
       return;
     }
     setSubmitting(true);
@@ -106,10 +114,10 @@ export default function CheckoutClient({ offerId, hotelId, rateId }: Props) {
       const json = await res.json();
       if (!res.ok) throw new Error(json.message ?? "Pré-réservation refusée");
       if (json.simulated || json.status === "SIMULATED") {
-        throw new Error(json.message ?? "Simulation. Nuitée n'a pas confirmé ce séjour.");
+        throw new Error(json.message ?? "Simulation. AlyaTrip n'a pas confirmé ce séjour.");
       }
       if (!json.secretKey || !json.prebookId || !json.transactionId || !json.checkoutToken) {
-        throw new Error("Nuitee n'a pas renvoyé le paiement.");
+        throw new Error("AlyaTrip n'a pas renvoyé le paiement.");
       }
       const session: PaySession = {
         prebookId: json.prebookId,
@@ -147,59 +155,97 @@ export default function CheckoutClient({ offerId, hotelId, rateId }: Props) {
   const total = formatMoney(pay?.price ?? pick?.amount, pay?.currency ?? pick?.currency);
 
   return (
-    <div>
-      <h1 className="text-[26px] font-bold text-ink-950">Client et paiement</h1>
-      <p className="mt-2 text-[14px] text-ink-600">
-        {pick?.hotelName || "Hôtel"}
-        {pick?.roomName ? ` · ${pick.roomName}` : ""}
-        {pick?.checkin && pick?.checkout ? ` · ${pick.checkin} → ${pick.checkout}` : ""}
-      </p>
-      {pick?.occupancyLabel ? (
-        <p className="mt-1 text-[14px] text-ink-700">{pick.occupancyLabel}</p>
-      ) : null}
-      <p className="mt-1 text-[13px] text-ink-500">
-        Ce total est celui renvoyé pour cette occupation. Il n’est pas recalculé ici.
-      </p>
-      <p className="mt-2 text-[14px] text-ink-500">
-        Carte de test Stripe : 4242 4242 4242 4242, une date future, CVC 123.
-      </p>
+    <div className="checkout-pro">
+      <div className="checkout-pro-head">
+        <p className="bk-eyebrow">Paiement sécurisé</p>
+        <h1>Client et paiement</h1>
+        <p className="checkout-pro-secure">
+          <Lock size={14} /> Paiement chiffré via Alya Dev Trip Connector / Stripe
+        </p>
+      </div>
 
-      {!pay ? (
-        <form onSubmit={submit} className="mt-6 rounded-xl border border-ink-200 bg-white p-4 sm:p-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field name="firstName" label="Prénom" />
-            <Field name="lastName" label="Nom" />
-            <Field name="email" label="E-mail" type="email" className="sm:col-span-2" />
-            <Field name="phone" label="Téléphone" placeholder="+213555123456" className="sm:col-span-2" />
-          </div>
-          {error ? (
-            <p className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[13px] text-rose-700">
-              {error}
+      <div className="checkout-pro-grid">
+        <aside className="checkout-summary-card">
+          <p className="checkout-summary-label">Votre séjour</p>
+          <h2>{pick?.hotelName || "Hôtel"}</h2>
+          {pick?.roomName ? (
+            <p className="checkout-summary-room">
+              <BedDouble size={14} /> {pick.roomName}
             </p>
           ) : null}
-          <div className="mt-5 flex flex-col gap-3 border-t border-ink-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[18px] font-bold text-ink-950">{total}</p>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="rounded-lg bg-nc-900 px-6 py-3 text-[15px] font-semibold text-white disabled:opacity-60"
-            >
-              {submitting ? "Vérification…" : "Payer"}
-            </button>
+          {pick?.checkin && pick?.checkout ? (
+            <p className="checkout-summary-meta">
+              <CalendarDays size={14} /> {pick.checkin} → {pick.checkout}
+            </p>
+          ) : null}
+          {pick?.occupancyLabel ? (
+            <p className="checkout-summary-meta">
+              <Users size={14} /> {pick.occupancyLabel}
+            </p>
+          ) : null}
+          <div className="checkout-summary-total">
+            <span>Total</span>
+            <strong>{total}</strong>
           </div>
-        </form>
-      ) : (
-        <div className="mt-6 rounded-xl border border-ink-200 bg-white p-5">
-          <p className="text-[14px] font-semibold text-ink-900">{total} à payer</p>
-          <p className="mt-1 mb-4 text-[12.5px] text-ink-500">
-            4242 4242 4242 4242 · date future · CVC 123
+          <p className="checkout-summary-note">
+            Total renvoyé pour cette occupation — non recalculé ici.
           </p>
-          <CheckoutForm
-            clientSecret={pay.secretKey}
-            returnUrl={`${window.location.origin}/booking/confirmation?prebookId=${encodeURIComponent(pay.prebookId)}&clientReference=${encodeURIComponent(pay.clientReference)}`}
-          />
+          <div className="checkout-pay-brands" aria-label="Cartes acceptées">
+            <span className="is-visa">VISA</span>
+            <span className="is-mc">Mastercard</span>
+            <span className="is-amex">AMEX</span>
+            <span className="is-stripe">Stripe</span>
+          </div>
+        </aside>
+
+        <div className="checkout-main-card">
+          {!pay ? (
+            <form onSubmit={submit}>
+              <div className="checkout-step-title">
+                <ShieldCheck size={16} />
+                <h2>Coordonnées du client</h2>
+              </div>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <Field name="firstName" label="Prénom" />
+                <Field name="lastName" label="Nom" />
+                <Field name="email" label="E-mail" type="email" className="sm:col-span-2" />
+                <Field name="phone" label="Téléphone" placeholder="+213555123456" className="sm:col-span-2" />
+              </div>
+              {error ? (
+                <p className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[13px] text-rose-700">
+                  {error}
+                </p>
+              ) : null}
+              <div className="checkout-actions">
+                <div>
+                  <p className="checkout-actions-total">{total}</p>
+                  <p className="text-[12px] text-ink-500">Étape suivante : carte bancaire</p>
+                </div>
+                <button type="submit" disabled={submitting} className="checkout-pay-btn">
+                  <CreditCard size={16} />
+                  {submitting ? "Vérification…" : "Continuer vers le paiement"}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div>
+              <div className="checkout-step-title">
+                <Lock size={16} />
+                <h2>Carte bancaire</h2>
+              </div>
+              <p className="mt-2 text-[13px] text-ink-500">
+                {total} à payer · sandbox : 4242 4242 4242 4242 · date future · CVC 123
+              </p>
+              <div className="mt-5">
+                <CheckoutForm
+                  clientSecret={pay.secretKey}
+                  returnUrl={`${window.location.origin}/booking/confirmation?prebookId=${encodeURIComponent(pay.prebookId)}&clientReference=${encodeURIComponent(pay.clientReference)}`}
+                />
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -218,15 +264,14 @@ function Field({
   className?: string;
 }) {
   return (
-    <label className={`text-[13px] text-ink-600 ${className ?? ""}`}>
-      {label}
+    <label className={`checkout-field ${className ?? ""}`}>
+      <span>{label}</span>
       <input
         name={name}
         type={type}
         required
         placeholder={placeholder}
         autoComplete={name === "phone" ? "tel" : name}
-        className="bk-control mt-1"
       />
     </label>
   );

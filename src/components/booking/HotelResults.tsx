@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Loader2,
+  ChevronRight,
   MapPin,
   Search,
   SlidersHorizontal,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import SearchFilters from "./SearchFilters";
 import { HotelPartyFields } from "@/components/booking/PartyFields";
+import { TravelBrandLoader } from "@/components/booking/TravelBrandLoader";
 import {
   decodeHotelParty,
   defaultHotelRooms,
@@ -236,8 +237,8 @@ export default function HotelResults() {
   }, [hotels, shownOffers, checkin, checkout, ratesLoading, refundable, board]);
 
   const heading = useMemo(() => {
-    if (city) return `Properties in ${city}`;
-    return "All properties";
+    if (city) return `Hôtels à ${city}`;
+    return "Tous les établissements";
   }, [city]);
 
   return (
@@ -249,7 +250,7 @@ export default function HotelResults() {
           <input
             name="cityName"
             defaultValue={city}
-            placeholder="City or hotel"
+            placeholder="Ville ou hôtel"
             className="bk-control"
           />
         </label>
@@ -264,7 +265,7 @@ export default function HotelResults() {
           />
         </label>
         <label className="bk-field sm:w-36">
-          <span className="bk-field-label">Check-in</span>
+          <span className="bk-field-label">Arrivée</span>
           <input
             type="date"
             name="checkin"
@@ -273,7 +274,7 @@ export default function HotelResults() {
           />
         </label>
         <label className="bk-field sm:w-36">
-          <span className="bk-field-label">Check-out</span>
+          <span className="bk-field-label">Départ</span>
           <input
             type="date"
             name="checkout"
@@ -289,7 +290,7 @@ export default function HotelResults() {
           className="bk-cta justify-center px-6 py-2.5 sm:self-end"
         >
           <Search className="h-4 w-4" />
-          Search
+          Rechercher
         </button>
       </form>
 
@@ -302,7 +303,7 @@ export default function HotelResults() {
             className="mb-3 inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3.5 py-2 text-[13px] font-medium text-ink-700 lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
-            Filters
+            Filtres
           </button>
           <div className={showFilters ? "block" : "hidden lg:block"}>
             <SearchFilters
@@ -327,16 +328,19 @@ export default function HotelResults() {
             </h2>
             {!loading && visible.length > 0 ? (
               <p className="text-[13px] text-ink-500">
-                {visible.length} properties found
+                {visible.length} établissement{visible.length > 1 ? "s" : ""} trouvé
+                {visible.length > 1 ? "s" : ""}
                 {ratesLoading ? " · prix en cours" : ""}
               </p>
             ) : null}
           </div>
 
           {loading ? (
-            <div className="mt-8 flex items-center gap-2 text-[14px] text-ink-400">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Searching…
+            <div className="mt-6">
+              <TravelBrandLoader
+                title="Recherche d’hôtels en cours"
+                subtitle="Scan Booking · Agoda · Expedia · Hotels.com · Alya Dev Trip Connector…"
+              />
             </div>
           ) : null}
 
@@ -349,108 +353,121 @@ export default function HotelResults() {
           {!loading && !error && visible.length === 0 ? (
             <div className="mt-6 rounded-xl border border-ink-200 bg-white px-5 py-10 text-center">
               <p className="text-[15px] font-medium text-ink-800">
-                No properties match these filters
+                Aucun établissement ne correspond à ces filtres
               </p>
               <p className="mt-1.5 text-[13.5px] text-ink-500">
-                Try removing an amenity or widening your dates.
+                Retirez un filtre ou élargissez vos dates.
               </p>
             </div>
           ) : null}
 
           <div className="mt-6 flex flex-col gap-4">
-            {visible.map((h) => {
-              const offer = shownOffers[h.id];
-              const stayQuery = new URLSearchParams();
-              if (checkin) stayQuery.set("checkin", checkin);
-              if (checkout) stayQuery.set("checkout", checkout);
-              stayQuery.set("occupancy", occupancyKey);
-              stayQuery.set("adults", String(pricedParty[0]?.adults ?? 2));
-              const href = stayQuery.size
-                ? `/booking/hotels/${h.id}?${stayQuery}`
-                : `/booking/hotels/${h.id}`;
-              const perNight =
-                offer?.total != null && nights > 0 ? offer.total / nights : null;
+            {!loading
+              ? visible.map((h) => {
+                  const offer = shownOffers[h.id];
+                  const stayQuery = new URLSearchParams();
+                  if (checkin) stayQuery.set("checkin", checkin);
+                  if (checkout) stayQuery.set("checkout", checkout);
+                  stayQuery.set("occupancy", occupancyKey);
+                  stayQuery.set("adults", String(pricedParty[0]?.adults ?? 2));
+                  const href = stayQuery.size
+                    ? `/booking/hotels/${h.id}?${stayQuery}`
+                    : `/booking/hotels/${h.id}`;
+                  const perNight =
+                    offer?.total != null && nights > 0 ? offer.total / nights : null;
 
-              return (
-              <Link
-                key={h.id}
-                href={href}
-                className="bk-card group flex flex-col overflow-hidden sm:flex-row"
-              >
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-ink-100 sm:aspect-auto sm:w-64">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={h.mainPhoto}
-                    alt={h.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
+                  return (
+                    <article
+                      key={h.id}
+                      className="bk-card group flex flex-col overflow-hidden sm:flex-row"
+                    >
+                      <Link
+                        href={href}
+                        className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-ink-100 sm:aspect-auto sm:w-64"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={h.mainPhoto}
+                          alt={h.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      </Link>
 
-                <div className="flex flex-1 flex-col justify-center p-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {h.stars ? (
-                      <span className="bk-badge bg-ink-950 text-white">
-                        {h.stars}-star
-                      </span>
-                    ) : null}
-                    <span className="flex items-center gap-1 text-[13px] text-ink-600">
-                      <Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" />
-                      {h.rating}
-                      <span className="text-ink-400">
-                        ({h.reviewCount.toLocaleString()})
-                      </span>
-                    </span>
-                  </div>
+                      <div className="flex flex-1 flex-col justify-center gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {h.stars ? (
+                              <span className="bk-badge bg-ink-950 text-white">{h.stars}★</span>
+                            ) : null}
+                            <span className="flex items-center gap-1 text-[13px] text-ink-600">
+                              <Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" />
+                              {h.rating}
+                              <span className="text-ink-400">({h.reviewCount.toLocaleString()})</span>
+                            </span>
+                          </div>
 
-                  <h3 className="mt-2 text-[17px] font-semibold text-ink-900">
-                    {h.name}
-                  </h3>
+                          <h3 className="mt-2 text-[17px] font-semibold text-ink-900">
+                            <Link href={href} className="hover:underline">
+                              {h.name}
+                            </Link>
+                          </h3>
 
-                  <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-ink-500">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-ink-400" />
-                    {h.address}, {h.city}
-                  </p>
+                          <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-ink-500">
+                            <MapPin className="h-3.5 w-3.5 shrink-0 text-ink-400" />
+                            {h.address}, {h.city}
+                          </p>
 
-                  {offer ? (
-                    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-500">
-                      <span className="font-medium text-ink-700">{offer.roomName}</span>
-                      <span>{boardLabel(offer.boardType, offer.boardName)}</span>
-                      <span className={offer.refundable ? "text-emerald-700" : "text-ink-400"}>
-                        {offer.refundable ? "Remboursable" : "Non remboursable"}
-                      </span>
-                    </p>
-                  ) : (
-                    <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-400">
-                      <Users className="h-3.5 w-3.5" />
-                      {checkin && checkout
-                        ? ratesLoading
-                          ? "Prix en cours…"
-                          : "Pas de tarif pour ces dates"
-                        : "Choisissez des dates pour voir le prix"}
-                    </p>
-                  )}
-                  </div>
+                          {offer ? (
+                            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-500">
+                              <span className="font-medium text-ink-700">{offer.roomName}</span>
+                              <span>{boardLabel(offer.boardType, offer.boardName)}</span>
+                              <span className={offer.refundable ? "text-emerald-700" : "text-ink-400"}>
+                                {offer.refundable ? "Remboursable" : "Non remboursable"}
+                              </span>
+                            </p>
+                          ) : (
+                            <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-400">
+                              <Users className="h-3.5 w-3.5" />
+                              {checkin && checkout
+                                ? ratesLoading
+                                  ? "Prix en cours…"
+                                  : "Pas de tarif pour ces dates"
+                                : "Choisissez des dates pour voir le prix"}
+                            </p>
+                          )}
+                        </div>
 
-                  {offer?.total != null ? (
-                    <div className="mt-4 shrink-0 border-t border-ink-100 pt-3 sm:mt-0 sm:border-0 sm:pt-0 sm:text-right">
-                      <p className="text-[20px] font-bold text-ink-950">
-                        {formatMoney(perNight, offer.currency)}
-                      </p>
-                      <p className="text-[12px] text-ink-500">par chambre / nuit</p>
-                      <p className="mt-1 text-[13.5px] font-semibold text-ink-800">
-                        {formatMoney(offer.total, offer.currency)}
-                      </p>
-                      <p className="text-[12px] text-ink-400">
-                        séjour · {nights} nuit{nights > 1 ? "s" : ""}
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
-              </Link>
-              );
-            })}
+                        <div className="mt-1 flex shrink-0 flex-col gap-2 border-t border-ink-100 pt-3 sm:mt-0 sm:min-w-[11.5rem] sm:border-0 sm:pt-0 sm:items-end">
+                          {offer?.total != null ? (
+                            <div className="sm:text-right">
+                              <p className="text-[20px] font-bold text-ink-950">
+                                {formatMoney(perNight, offer.currency)}
+                              </p>
+                              <p className="text-[12px] text-ink-500">par chambre / nuit</p>
+                              <p className="mt-1 text-[13.5px] font-semibold text-ink-800">
+                                {formatMoney(offer.total, offer.currency)}
+                              </p>
+                              <p className="text-[12px] text-ink-400">
+                                séjour · {nights} nuit{nights > 1 ? "s" : ""}
+                              </p>
+                            </div>
+                          ) : null}
+                          <div className="flex flex-wrap gap-2 sm:justify-end">
+                            <Link href={href} className="result-btn result-btn-ghost">
+                              Voir l’hôtel
+                            </Link>
+                            <Link href={href} className="result-btn result-btn-primary">
+                              {offer?.total != null ? "Réserver" : "Choisir"}
+                              <ChevronRight className="h-4 w-4" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })
+              : null}
           </div>
         </div>
       </div>

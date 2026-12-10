@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,27 +12,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const poppins = Poppins({
+  variable: "--font-alya-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "AlyaTrip — Hotels & flights",
+    default: "AlyaTrip — Hôtels & vols",
     template: "%s · AlyaTrip",
   },
   description:
-    "Book hotels and flights with live availability, secure payment and instant confirmation.",
+    "Réservez hôtels et vols avec disponibilité live, paiement sécurisé et confirmation immédiate.",
   openGraph: {
-    title: "AlyaTrip — Hotels & flights",
+    title: "AlyaTrip — Hôtels & vols",
     description:
-      "Live availability, secure payment and instant confirmation, powered by Nuitee Connect.",
+      "Disponibilité live, paiement sécurisé et confirmation immédiate — AlyaTrip.",
     type: "website",
+    locale: "fr_DZ",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="fr"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

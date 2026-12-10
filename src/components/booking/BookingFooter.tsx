@@ -5,30 +5,46 @@ import { usePathname } from "next/navigation";
 
 const COLUMNS = [
   {
-    title: "Company",
+    title: "AlyaTrip",
     links: [
-      { label: "About us", href: "/booking/about" },
-      { label: "Our story", href: "/booking/about" },
-      { label: "Testimonials", href: "/booking/about" },
-      { label: "Facilities", href: "/booking/about" },
+      { label: "À propos", href: "/booking/about" },
+      { label: "Documentation", href: "/booking/documentation" },
+      { label: "Doc technique 2026", href: "/booking/documentation/technique" },
+      { label: "Wishlist", href: "/booking/wishlist" },
+      { label: "HotelDZ Tech", href: "/booking/hoteldz" },
     ],
   },
   {
-    title: "Travel",
+    title: "Voyages",
     links: [
-      { label: "Hotels", href: "/booking/hotels" },
-      { label: "Flights", href: "/booking/flights" },
-      { label: "Manage booking", href: "/booking/manage" },
+      { label: "Hôtels", href: "/booking/hotels" },
+      { label: "Vols", href: "/booking/flights" },
+      { label: "Voyages organisés", href: "/booking/packages" },
+      { label: "Omra", href: "/booking/omra" },
+      { label: "Gérer ma réservation", href: "/booking/manage" },
     ],
   },
   {
-    title: "Support",
+    title: "Assistance",
     links: [
       { label: "Contact", href: "/booking/contact" },
-      { label: "Manage booking", href: "/booking/manage" },
       { label: "FAQ", href: "/booking/faq" },
-      { label: "API documentation", href: "https://docs.alyatrip.com/doc" },
+      { label: "Documentation API", href: "https://docs.alyatrip.com/doc" },
+      { label: "alyatrip.com", href: "https://alyatrip.com/" },
     ],
+  },
+];
+
+const PARTNERS = [
+  {
+    label: "HotelDZ Tech",
+    href: "https://hoteldz.tech/",
+    blurb: "Partenaire technologique — réservation hôtelière DZ",
+  },
+  {
+    label: "Alya Dev Trip",
+    href: "https://alyatrip.com/",
+    blurb: "Studio & connecteur — Constantine",
   },
 ];
 
@@ -50,8 +66,14 @@ export default function BookingFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ink-400">
-              Hotels and flights — live availability and instant confirmation,
-              powered by Nuitee Connect.
+              Alya Trip · Constantine. Hôtels, vols, voyages & Omra — Alya Dev
+              Trip Connector · Stripe · SATIM/CIB.
+            </p>
+            <p className="mt-3 text-[13px] text-ink-500">
+              UV 20 Cité 400 Logts Local 11 ·{" "}
+              <a href="tel:+213550108856" className="hover:text-gold-400">
+                0550 10 88 56
+              </a>
             </p>
           </div>
 
@@ -87,19 +109,50 @@ export default function BookingFooter() {
           ))}
         </div>
 
+        <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <p className="text-[11px] font-semibold tracking-[0.12em] text-ink-500 uppercase">
+            Partenaires technologiques
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {PARTNERS.map((partner) => (
+              <a
+                key={partner.href}
+                href={partner.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl border border-white/10 bg-ink-900/40 px-4 py-3 transition hover:border-gold-500/40 hover:bg-ink-900"
+              >
+                <span className="block text-[15px] font-semibold text-white">{partner.label}</span>
+                <span className="mt-1 block text-[12.5px] text-ink-400">{partner.blurb}</span>
+                <span className="mt-2 block text-[12px] font-medium text-gold-400">
+                  {partner.href.replace("https://", "")}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-[12.5px] text-ink-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} AlyaTrip. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} AlyaTrip. Tous droits réservés.</p>
           <p>
-            Built on{" "}
+            Propulsé par{" "}
             <a
-              href="https://www.nuitee.com"
+              href="https://alyatrip.com"
               target="_blank"
               rel="noreferrer"
               className="text-ink-400 transition hover:text-gold-400"
             >
-              Nuitee Connect
+              Alya Dev Trip
             </a>{" "}
-            — live availability, rates and booking.
+            &{" "}
+            <a
+              href="https://hoteldz.tech"
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink-400 transition hover:text-gold-400"
+            >
+              HotelDZ Tech
+            </a>
           </p>
         </div>
       </div>

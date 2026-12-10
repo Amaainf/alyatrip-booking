@@ -6,10 +6,13 @@ import { Menu, X, Phone, Mail } from "lucide-react";
 import { useState } from "react";
 
 const NAV = [
-  { href: "/booking", label: "Home" },
-  { href: "/booking/hotels", label: "Hotels" },
-  { href: "/booking/flights", label: "Flights" },
-  { href: "/booking/about", label: "About us" },
+  { href: "/booking", label: "Accueil" },
+  { href: "/booking/hotels", label: "Hôtels" },
+  { href: "/booking/flights", label: "Vols" },
+  { href: "/booking/packages", label: "Voyages" },
+  { href: "/booking/omra", label: "Omra" },
+  { href: "/booking/about", label: "À propos" },
+  { href: "/booking/faq", label: "FAQ" },
   { href: "/booking/contact", label: "Contact" },
 ];
 
@@ -18,42 +21,37 @@ export default function BookingHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header>
-      {/* Top bar */}
+    <header className="alya-site-header sticky top-0 z-50">
       <div className="bk-topbar hidden text-[12.5px] md:block">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-2.5">
           <div className="flex items-center gap-6">
-            <a href="tel:+12345678900" className="flex items-center gap-1.5 transition">
+            <a href="tel:+213550108856" className="flex items-center gap-1.5 transition">
               <Phone className="h-3.5 w-3.5" />
-              +1 (234) 567 89 00
+              +213 550 10 88 56
             </a>
-            <a href="mailto:islademare@email.com" className="flex items-center gap-1.5 transition">
+            <a href="mailto:contact@alyatrip.com" className="flex items-center gap-1.5 transition">
               <Mail className="h-3.5 w-3.5" />
-              ISLADEMARE@EMAIL.COM
+              contact@alyatrip.com
             </a>
           </div>
           <div className="flex items-center gap-5">
             <Link href="/booking/manage" className="transition">
-              Manage booking
+              Gérer ma réservation
             </Link>
             <Link href="/booking/office" className="transition">
-              Backoffice
+              Back-office
             </Link>
-            <a
-              href="https://docs.alyatrip.com/doc"
-              className="transition"
-            >
-              API docs
+            <a href="https://docs.alyatrip.com/doc" className="transition">
+              Docs API
             </a>
           </div>
         </div>
       </div>
 
-      {/* Nav */}
       <div className="bk-nav">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/booking" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold-500 text-[15px] font-bold text-ink-950">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold-500 text-[15px] font-bold text-ink-950 transition group-hover:scale-105">
               A
             </span>
             <span className="text-[21px] font-semibold tracking-tight text-white">
@@ -82,12 +80,13 @@ export default function BookingHeader() {
 
           <div className="flex items-center gap-3">
             <Link href="/booking/hotels" className="bk-cta hidden lg:inline-flex">
-              Book your stay
+              Réserver un séjour
             </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle menu"
+              aria-label="Ouvrir le menu"
+              aria-expanded={open}
               className="rounded-lg p-2 text-white transition hover:bg-white/10 lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -108,6 +107,13 @@ export default function BookingHeader() {
                   {item.label}
                 </Link>
               ))}
+              <Link
+                href="/booking/hotels"
+                onClick={() => setOpen(false)}
+                className="bk-cta mt-2 justify-center"
+              >
+                Réserver un séjour
+              </Link>
             </nav>
           </div>
         ) : null}

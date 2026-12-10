@@ -130,3 +130,23 @@ export type OfficeDocument = Prisma.OfficeDocumentModel
  * Invitation hashes. The raw token is never stored.
  */
 export type OfficeInvite = Prisma.OfficeInviteModel
+/**
+ * Model TravelOffer
+ * 
+ */
+export type TravelOffer = Prisma.TravelOfferModel
+/**
+ * Model TravelDeparture
+ * 
+ */
+export type TravelDeparture = Prisma.TravelDepartureModel
+/**
+ * Model TravelInquiry
+ * 
+ */
+export type TravelInquiry = Prisma.TravelInquiryModel
+/**
+ * Model TravelReservation
+ * 
+ */
+export type TravelReservation = Prisma.TravelReservationModel

@@ -413,7 +413,11 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   OfficeCounter: 'OfficeCounter',
   OfficeDocument: 'OfficeDocument',
-  OfficeInvite: 'OfficeInvite'
+  OfficeInvite: 'OfficeInvite',
+  TravelOffer: 'TravelOffer',
+  TravelDeparture: 'TravelDeparture',
+  TravelInquiry: 'TravelInquiry',
+  TravelReservation: 'TravelReservation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -429,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "prebookSession" | "booking" | "payment" | "customer" | "user" | "tenant" | "hotelCache" | "voucher" | "sessionLog" | "agent" | "opsTransaction" | "opsEvent" | "adminUser" | "auditLog" | "officeCounter" | "officeDocument" | "officeInvite"
+    modelProps: "prebookSession" | "booking" | "payment" | "customer" | "user" | "tenant" | "hotelCache" | "voucher" | "sessionLog" | "agent" | "opsTransaction" | "opsEvent" | "adminUser" | "auditLog" | "officeCounter" | "officeDocument" | "officeInvite" | "travelOffer" | "travelDeparture" | "travelInquiry" | "travelReservation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1691,6 +1695,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TravelOffer: {
+      payload: Prisma.$TravelOfferPayload<ExtArgs>
+      fields: Prisma.TravelOfferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TravelOfferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TravelOfferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        findFirst: {
+          args: Prisma.TravelOfferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TravelOfferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        findMany: {
+          args: Prisma.TravelOfferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>[]
+        }
+        create: {
+          args: Prisma.TravelOfferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        createMany: {
+          args: Prisma.TravelOfferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TravelOfferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>[]
+        }
+        delete: {
+          args: Prisma.TravelOfferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        update: {
+          args: Prisma.TravelOfferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        deleteMany: {
+          args: Prisma.TravelOfferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TravelOfferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TravelOfferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>[]
+        }
+        upsert: {
+          args: Prisma.TravelOfferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelOfferPayload>
+        }
+        aggregate: {
+          args: Prisma.TravelOfferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTravelOffer>
+        }
+        groupBy: {
+          args: Prisma.TravelOfferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelOfferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TravelOfferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelOfferCountAggregateOutputType> | number
+        }
+      }
+    }
+    TravelDeparture: {
+      payload: Prisma.$TravelDeparturePayload<ExtArgs>
+      fields: Prisma.TravelDepartureFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TravelDepartureFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TravelDepartureFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        findFirst: {
+          args: Prisma.TravelDepartureFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TravelDepartureFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        findMany: {
+          args: Prisma.TravelDepartureFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>[]
+        }
+        create: {
+          args: Prisma.TravelDepartureCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        createMany: {
+          args: Prisma.TravelDepartureCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TravelDepartureCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>[]
+        }
+        delete: {
+          args: Prisma.TravelDepartureDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        update: {
+          args: Prisma.TravelDepartureUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        deleteMany: {
+          args: Prisma.TravelDepartureDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TravelDepartureUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TravelDepartureUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>[]
+        }
+        upsert: {
+          args: Prisma.TravelDepartureUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelDeparturePayload>
+        }
+        aggregate: {
+          args: Prisma.TravelDepartureAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTravelDeparture>
+        }
+        groupBy: {
+          args: Prisma.TravelDepartureGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelDepartureGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TravelDepartureCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelDepartureCountAggregateOutputType> | number
+        }
+      }
+    }
+    TravelInquiry: {
+      payload: Prisma.$TravelInquiryPayload<ExtArgs>
+      fields: Prisma.TravelInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TravelInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TravelInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.TravelInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TravelInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.TravelInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.TravelInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.TravelInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TravelInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.TravelInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        update: {
+          args: Prisma.TravelInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.TravelInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TravelInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TravelInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.TravelInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.TravelInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTravelInquiry>
+        }
+        groupBy: {
+          args: Prisma.TravelInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TravelInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
+    TravelReservation: {
+      payload: Prisma.$TravelReservationPayload<ExtArgs>
+      fields: Prisma.TravelReservationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TravelReservationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TravelReservationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        findFirst: {
+          args: Prisma.TravelReservationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TravelReservationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        findMany: {
+          args: Prisma.TravelReservationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>[]
+        }
+        create: {
+          args: Prisma.TravelReservationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        createMany: {
+          args: Prisma.TravelReservationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TravelReservationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>[]
+        }
+        delete: {
+          args: Prisma.TravelReservationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        update: {
+          args: Prisma.TravelReservationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        deleteMany: {
+          args: Prisma.TravelReservationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TravelReservationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TravelReservationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>[]
+        }
+        upsert: {
+          args: Prisma.TravelReservationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TravelReservationPayload>
+        }
+        aggregate: {
+          args: Prisma.TravelReservationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTravelReservation>
+        }
+        groupBy: {
+          args: Prisma.TravelReservationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelReservationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TravelReservationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TravelReservationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2029,6 +2329,102 @@ export const OfficeInviteScalarFieldEnum = {
 export type OfficeInviteScalarFieldEnum = (typeof OfficeInviteScalarFieldEnum)[keyof typeof OfficeInviteScalarFieldEnum]
 
 
+export const TravelOfferScalarFieldEnum = {
+  id: 'id',
+  service: 'service',
+  title: 'title',
+  slug: 'slug',
+  destination: 'destination',
+  country: 'country',
+  transport: 'transport',
+  carrierName: 'carrierName',
+  hotelName: 'hotelName',
+  hotelDistanceMeters: 'hotelDistanceMeters',
+  omraCities: 'omraCities',
+  roomType: 'roomType',
+  priceAdult: 'priceAdult',
+  priceChild: 'priceChild',
+  priceInfant: 'priceInfant',
+  currency: 'currency',
+  summary: 'summary',
+  description: 'description',
+  itinerary: 'itinerary',
+  included: 'included',
+  excluded: 'excluded',
+  conditions: 'conditions',
+  meals: 'meals',
+  guide: 'guide',
+  lodgingNote: 'lodgingNote',
+  coverImage: 'coverImage',
+  images: 'images',
+  published: 'published',
+  featured: 'featured',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelOfferScalarFieldEnum = (typeof TravelOfferScalarFieldEnum)[keyof typeof TravelOfferScalarFieldEnum]
+
+
+export const TravelDepartureScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departAt: 'departAt',
+  returnAt: 'returnAt',
+  seatsTotal: 'seatsTotal',
+  seatsLeft: 'seatsLeft',
+  label: 'label',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelDepartureScalarFieldEnum = (typeof TravelDepartureScalarFieldEnum)[keyof typeof TravelDepartureScalarFieldEnum]
+
+
+export const TravelInquiryScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  message: 'message',
+  adults: 'adults',
+  children: 'children',
+  infants: 'infants',
+  status: 'status',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelInquiryScalarFieldEnum = (typeof TravelInquiryScalarFieldEnum)[keyof typeof TravelInquiryScalarFieldEnum]
+
+
+export const TravelReservationScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  departureId: 'departureId',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  adults: 'adults',
+  children: 'children',
+  infants: 'infants',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  payMode: 'payMode',
+  paidAt: 'paidAt',
+  note: 'note',
+  reference: 'reference',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TravelReservationScalarFieldEnum = (typeof TravelReservationScalarFieldEnum)[keyof typeof TravelReservationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2327,6 +2723,76 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
+
+/**
+ * Reference to a field of type 'TravelService'
+ */
+export type EnumTravelServiceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelService'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelService[]'
+ */
+export type ListEnumTravelServiceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelService[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelTransport'
+ */
+export type EnumTravelTransportFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelTransport'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelTransport[]'
+ */
+export type ListEnumTravelTransportFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelTransport[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelInquiryStatus'
+ */
+export type EnumTravelInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelInquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelInquiryStatus[]'
+ */
+export type ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelInquiryStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelReservationStatus'
+ */
+export type EnumTravelReservationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelReservationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelReservationStatus[]'
+ */
+export type ListEnumTravelReservationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelReservationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelPayMode'
+ */
+export type EnumTravelPayModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelPayMode'>
+    
+
+
+/**
+ * Reference to a field of type 'TravelPayMode[]'
+ */
+export type ListEnumTravelPayModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TravelPayMode[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2495,6 +2961,10 @@ export type GlobalOmitConfig = {
   officeCounter?: Prisma.OfficeCounterOmit
   officeDocument?: Prisma.OfficeDocumentOmit
   officeInvite?: Prisma.OfficeInviteOmit
+  travelOffer?: Prisma.TravelOfferOmit
+  travelDeparture?: Prisma.TravelDepartureOmit
+  travelInquiry?: Prisma.TravelInquiryOmit
+  travelReservation?: Prisma.TravelReservationOmit
 }
 
 /* Types for Logging */

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CheckoutClient from "@/components/booking/CheckoutClient";
+import { TravelBrandLoader } from "@/components/booking/TravelBrandLoader";
 
 export const metadata: Metadata = {
   title: "Checkout",
@@ -19,23 +20,21 @@ export default async function CheckoutPage({
   };
 
   return (
-    <div className="mx-auto max-w-[900px] px-4 py-10 sm:px-6 sm:py-14">
-      <Suspense fallback={<CheckoutSkeleton />}>
+    <div className="mx-auto max-w-[980px] px-4 py-10 sm:px-6 sm:py-14">
+      <Suspense
+        fallback={
+          <TravelBrandLoader
+            title="Préparation du paiement"
+            subtitle="Connexion sécurisée Alya Dev Trip Connector · Stripe · Visa · Mastercard…"
+          />
+        }
+      >
         <CheckoutClient
           offerId={get("offerId") ?? ""}
           hotelId={get("hotelId") ?? ""}
           rateId={get("rateId") ?? ""}
         />
       </Suspense>
-    </div>
-  );
-}
-
-function CheckoutSkeleton() {
-  return (
-    <div className="animate-pulse">
-      <div className="h-8 w-48 rounded-lg bg-ink-100" />
-      <div className="mt-6 h-64 rounded-xl bg-ink-100" />
     </div>
   );
 }

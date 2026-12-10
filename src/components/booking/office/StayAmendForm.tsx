@@ -56,7 +56,7 @@ export function StayAmendForm({
       ) : (
         <div className="mt-3 rounded-xl border border-ink-200 bg-white p-4">
           <p className="text-[14px] text-ink-700">
-            Vérifiez le nouveau nom. La simulation n&apos;écrit rien chez Nuitée et ne confirme un changement que si le fournisseur le renvoie.
+            Vérifiez le nouveau nom. La simulation n&apos;écrit rien chez AlyaTrip et ne confirme un changement que si le fournisseur le renvoie.
           </p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <input className="rounded-lg border border-ink-200 px-3 py-2 text-[14px]" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Prénom" autoComplete="off" />

@@ -212,7 +212,7 @@ export function HotelPartyFields({
       {dark ? null : (
       <p className="mt-3 text-[12px] leading-5 text-ink-500">
         Contrat hôtel : une occupation par chambre, avec les adultes et les âges des enfants.
-        Un bébé est un âge 0 ou 1 dans cette liste. Le prix affiché est celui renvoyé par Nuitée.
+        Un bébé est un âge 0 ou 1 dans cette liste. Le prix affiché est celui renvoyé par AlyaTrip.
       </p>
       )}
       <input type="hidden" name="occupancy" value={encodeHotelParty(rooms)} />

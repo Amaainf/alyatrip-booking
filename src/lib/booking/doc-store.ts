@@ -10,7 +10,7 @@ export interface StoredDocument {
   docId: string;
   bookingId: string;
   kind: DocumentKind;
-  product: "stay" | "flight" | "voucher";
+  product: "stay" | "flight" | "voucher" | "travel" | "omra";
   number: string;
   createdAt: string;
   locale: "fr" | "en";

@@ -48,3 +48,6 @@ next-env.d.ts
 
 # confirmed bookings saved on disk
 /storage
+
+# uploaded travel offer images
+/public/uploads

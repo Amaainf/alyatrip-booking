@@ -81,7 +81,7 @@ export default function HotelConfirmation() {
             json.message ??
               (json.amountMismatch
                 ? "Le montant renvoyé ne correspond pas à la session. Le séjour n'est pas marqué confirmé."
-                : "Nuitée n'a pas confirmé ce séjour."),
+                : "AlyaTrip n'a pas confirmé ce séjour."),
           );
           return;
         }

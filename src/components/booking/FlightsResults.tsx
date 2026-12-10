@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowUpDown,
+  ChevronRight,
   Clock,
-  Loader2,
   Plane,
   Users,
 } from "lucide-react";
 import { FlightPartyFields } from "@/components/booking/PartyFields";
+import { TravelBrandLoader } from "@/components/booking/TravelBrandLoader";
 import {
   flightPartyLabel,
   flightRatesBody,
@@ -559,10 +560,10 @@ export default function FlightsResults() {
         </aside>
         <div>
         {loading ? (
-          <div className="flex items-center gap-2 text-[14px] text-ink-400">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Searching flights…
-          </div>
+          <TravelBrandLoader
+            title="Recherche de vols en cours"
+            subtitle="Scan AH · TK · QR · EK · AF · BA · LH · AlyaTrip Flights…"
+          />
         ) : null}
 
         {error ? (
@@ -575,11 +576,11 @@ export default function FlightsResults() {
           <div className="rounded-xl border border-ink-200 bg-white px-5 py-10 text-center">
             <p className="text-[15px] font-medium text-ink-800">
               {journeys.length === 0
-                ? "No flights found on this route"
+                ? "Aucun vol trouvé sur cette route"
                 : "Aucun vol pour ces filtres"}
             </p>
             <p className="mt-1.5 text-[13.5px] text-ink-500">
-              Try another date or a different destination.
+              Essayez une autre date ou une autre destination.
             </p>
           </div>
         ) : null}
@@ -594,9 +595,9 @@ export default function FlightsResults() {
               <ArrowUpDown className="h-3.5 w-3.5 text-ink-400" />
               {(
                 [
-                  { key: "price", label: "Price" },
-                  { key: "duration", label: "Duration" },
-                  { key: "departure", label: "Departure" },
+                  { key: "price", label: "Prix" },
+                  { key: "duration", label: "Durée" },
+                  { key: "departure", label: "Départ" },
                 ] as const
               ).map((o) => (
                 <button
@@ -798,17 +799,31 @@ export default function FlightsResults() {
                     )}
                   </div>
                   {offer?.offerId ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        saveFlightParty(party);
-                        saveFlightPick(j, offer.offerId);
-                        router.push("/booking/flights/offer");
-                      }}
-                      className="rounded-lg bg-nc-900 px-5 py-2.5 text-[13.5px] font-medium text-white transition hover:bg-nc-800"
-                    >
-                      Voir
-                    </button>
+                    <div className="flex flex-wrap gap-2 sm:justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          saveFlightParty(party);
+                          saveFlightPick(j, offer.offerId);
+                          router.push("/booking/flights/offer");
+                        }}
+                        className="result-btn result-btn-ghost"
+                      >
+                        Voir le tarif
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          saveFlightParty(party);
+                          saveFlightPick(j, offer.offerId);
+                          router.push("/booking/flights/checkout");
+                        }}
+                        className="result-btn result-btn-primary"
+                      >
+                        Réserver
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   ) : null}
                 </div>
               </div>

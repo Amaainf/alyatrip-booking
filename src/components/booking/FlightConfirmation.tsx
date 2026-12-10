@@ -69,7 +69,7 @@ export default function FlightConfirmation() {
             json.message ??
               (json.amountMismatch
                 ? "Le montant renvoyé ne correspond pas à la session. Le billet n'est pas marqué confirmé."
-                : "Nuitée n'a pas confirmé ce billet."),
+                : "AlyaTrip n'a pas confirmé ce billet."),
           );
           return;
         }

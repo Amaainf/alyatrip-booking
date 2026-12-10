@@ -127,3 +127,46 @@ export const AuditStatus = {
 } as const
 
 export type AuditStatus = (typeof AuditStatus)[keyof typeof AuditStatus]
+
+
+export const TravelService = {
+  ORGANIZED: 'ORGANIZED',
+  OMRA: 'OMRA'
+} as const
+
+export type TravelService = (typeof TravelService)[keyof typeof TravelService]
+
+
+export const TravelTransport = {
+  FLIGHT: 'FLIGHT',
+  BUS: 'BUS'
+} as const
+
+export type TravelTransport = (typeof TravelTransport)[keyof typeof TravelTransport]
+
+
+export const TravelInquiryStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type TravelInquiryStatus = (typeof TravelInquiryStatus)[keyof typeof TravelInquiryStatus]
+
+
+export const TravelReservationStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  PAID: 'PAID'
+} as const
+
+export type TravelReservationStatus = (typeof TravelReservationStatus)[keyof typeof TravelReservationStatus]
+
+
+export const TravelPayMode = {
+  TRANSFER: 'TRANSFER',
+  AGENCY: 'AGENCY'
+} as const
+
+export type TravelPayMode = (typeof TravelPayMode)[keyof typeof TravelPayMode]

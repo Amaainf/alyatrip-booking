@@ -17,8 +17,8 @@ import {
 type Tab = "hotels" | "flights";
 
 const TABS: { id: Tab; label: string; icon: typeof Building2 }[] = [
-  { id: "hotels", label: "Hotels", icon: Building2 },
-  { id: "flights", label: "Flights", icon: Plane },
+  { id: "hotels", label: "Hôtels", icon: Building2 },
+  { id: "flights", label: "Vols", icon: Plane },
 ];
 
 function isoDate(offsetDays: number): string {
@@ -95,22 +95,22 @@ export default function BookingWidget() {
                 <input
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="City or hotel name"
+                  placeholder="Ville ou nom d’hôtel"
                   className="bk-field-input"
                 />
               </label>
               <label className="bk-field md:col-span-4">
-                <span className="bk-field-label">Country</span>
+                <span className="bk-field-label">Pays</span>
                 <input
                   value={country}
                   onChange={(e) => setCountry(e.target.value.toUpperCase())}
-                  placeholder="FR"
+                  placeholder="DZ"
                   maxLength={2}
                   className="bk-field-input font-mono"
                 />
               </label>
               <label className="bk-field md:col-span-6">
-                <span className="bk-field-label">Check-in</span>
+                <span className="bk-field-label">Arrivée</span>
                 <input
                   type="date"
                   value={checkin}
@@ -119,7 +119,7 @@ export default function BookingWidget() {
                 />
               </label>
               <label className="bk-field md:col-span-6">
-                <span className="bk-field-label">Check-out</span>
+                <span className="bk-field-label">Départ</span>
                 <input
                   type="date"
                   value={checkout}
@@ -134,27 +134,27 @@ export default function BookingWidget() {
           ) : (
             <>
               <label className="bk-field md:col-span-3">
-                <span className="bk-field-label">From</span>
+                <span className="bk-field-label">De</span>
                 <input
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value.toUpperCase())}
-                  placeholder="MRS"
+                  placeholder="ALG"
                   maxLength={3}
                   className="bk-field-input font-mono"
                 />
               </label>
               <label className="bk-field md:col-span-3">
-                <span className="bk-field-label">To</span>
+                <span className="bk-field-label">Vers</span>
                 <input
                   value={destination}
                   onChange={(e) => setDestination(e.target.value.toUpperCase())}
-                  placeholder="LIS"
+                  placeholder="IST"
                   maxLength={3}
                   className="bk-field-input font-mono"
                 />
               </label>
               <div className="bk-field md:col-span-6">
-                <span className="bk-field-label">Trip</span>
+                <span className="bk-field-label">Trajet</span>
                 <div className="flex h-11 items-center gap-4">
                   {(["round", "oneway"] as const).map((t) => (
                     <label key={t} className="flex items-center gap-1.5 text-[13px] text-white/80">
@@ -165,13 +165,13 @@ export default function BookingWidget() {
                         onChange={() => setTripType(t)}
                         className="accent-white"
                       />
-                      {t === "round" ? "Round trip" : "One way"}
+                      {t === "round" ? "Aller-retour" : "Aller simple"}
                     </label>
                   ))}
                 </div>
               </div>
               <label className="bk-field md:col-span-6">
-                <span className="bk-field-label">Departure</span>
+                <span className="bk-field-label">Départ</span>
                 <input
                   type="date"
                   value={checkin}
@@ -181,7 +181,7 @@ export default function BookingWidget() {
               </label>
               {tripType === "round" ? (
                 <label className="bk-field md:col-span-6">
-                  <span className="bk-field-label">Return</span>
+                  <span className="bk-field-label">Retour</span>
                   <input
                     type="date"
                     value={checkout}
@@ -202,14 +202,14 @@ export default function BookingWidget() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 md:col-span-12">
             <p className="text-[12px] text-white/40">
-              Live availability and rates.
+              Disponibilité et tarifs en direct.
             </p>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-ink-950 transition hover:bg-white/90"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-ink-950 transition hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98]"
             >
               <Search className="h-4 w-4" />
-              Search
+              Rechercher
             </button>
           </div>
         </div>

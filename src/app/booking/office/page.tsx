@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { BedDouble, Plane, RotateCcw, Users } from "lucide-react";
+import { BedDouble, MapPinned, MoonStar, Plane, RotateCcw, Users } from "lucide-react";
 import { countBuckets, dayCounts, inPeriod, moneyLabel, moneyLines, paymentBucket, periodRange } from "@/lib/booking/dashboard";
 import { loadFinance } from "@/lib/booking/finance";
 import { loadClients, loadFlights, loadStays, type FlightRow, type StayRow } from "@/lib/booking/office";
 import { explainOfficeError } from "@/lib/booking/office-errors";
 import { listOpsEvents } from "@/lib/booking/record";
+import { listInquiries, listOffers, listReservations } from "@/lib/travel/store";
+import { seedTravelCatalogue } from "@/lib/travel/catalog-seed";
+import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 
 export const dynamic = "force-dynamic";
 
@@ -96,11 +99,26 @@ export default async function OfficeHome({
   const query = await searchParams;
   const period = one(query.period) || "all";
   const range = periodRange(period, one(query.from), one(query.to));
-  const [{ stays, flights }, finance, events] = await Promise.all([
+  const [{ stays, flights }, finance, events, travel] = await Promise.all([
     loadRows(),
     loadFinance(),
     listOpsEvents().catch(() => []),
+    (async () => {
+      await ensureMariaDbSchema().catch(() => undefined);
+      await seedTravelCatalogue().catch(() => undefined);
+      const [offers, inquiries, reservations] = await Promise.all([
+        listOffers({}).catch(() => []),
+        listInquiries().catch(() => []),
+        listReservations().catch(() => []),
+      ]);
+      return { offers, inquiries, reservations };
+    })(),
   ]);
+  const organizedOffers = travel.offers.filter((o) => o.service === "ORGANIZED");
+  const omraOffers = travel.offers.filter((o) => o.service === "OMRA");
+  const travelPending = travel.reservations.filter((r) => r.status === "PENDING").length;
+  const travelPaid = travel.reservations.filter((r) => r.status === "PAID").length;
+  const travelNewDevis = travel.inquiries.filter((r) => r.status === "NEW").length;
   const stayAll: StayRow[] = stays.ok ? stays.rows : [];
   const flightAll: FlightRow[] = flights.ok ? flights.rows : [];
   const stayRows = stayAll.filter((row) => inPeriod(row.created, range));
@@ -171,6 +189,34 @@ export default async function OfficeHome({
         <Stat label="Séjours en attente" value={stays.ok ? String(stayStatus.pending) : "Données indisponibles"} source="Statut fournisseur en attente" />
         <Stat label="Séjours annulés" value={stays.ok ? String(stayStatus.cancelled) : "Données indisponibles"} source="Statut fournisseur annulé" />
         <Stat label="Vols confirmés" value={flights.ok ? String(flightStatus.confirmed) : "Données indisponibles"} source="Statut dossier vol" />
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat
+          label="Voyages organisés"
+          href="/booking/office/packages"
+          icon={<MapPinned size={15} />}
+          value={String(organizedOffers.length)}
+          source={`${organizedOffers.filter((o) => o.published).length} publiées · catalogue local`}
+        />
+        <Stat
+          label="Omra"
+          href="/booking/office/omra"
+          icon={<MoonStar size={15} />}
+          value={String(omraOffers.length)}
+          source={`${omraOffers.filter((o) => o.published).length} publiées · hors connecteur`}
+        />
+        <Stat
+          label="Devis voyage/Omra"
+          href="/booking/office/packages"
+          value={String(travel.inquiries.length)}
+          source={`${travelNewDevis} nouveaux`}
+        />
+        <Stat
+          label="Résas voyage/Omra"
+          href="/booking/office/packages"
+          value={String(travel.reservations.length)}
+          source={`${travelPending} en attente · ${travelPaid} payées`}
+        />
       </div>
       <div className="mt-3 grid gap-3 lg:grid-cols-2">
         <article className="rounded-xl border border-ink-200 bg-white p-4">

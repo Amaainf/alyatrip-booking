@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Plane } from "lucide-react";
+import { Plane } from "lucide-react";
+import { TravelBrandLoader } from "@/components/booking/TravelBrandLoader";
 
 interface Airport {
   iata: string;
@@ -64,10 +65,10 @@ export default function FlightsDirectory() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 py-10 text-[14px] text-ink-400">
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Loading airports and airlines…
-      </div>
+      <TravelBrandLoader
+        title="Chargement aéroports & compagnies"
+        subtitle="Référentiel IATA · AH · TK · QR · EK · AF · BA · LH…"
+      />
     );
   }
 

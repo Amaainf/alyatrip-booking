@@ -10,7 +10,7 @@ const NIGHT_EARTH = "https://unpkg.com/three-globe/example/img/earth-night.jpg";
 const NIGHT = "#0a0f1c";
 
 const PIN_COLOR = {
-  hotel: "#3b82f6",
+  hotel: "#c2812f",
   airline: "#10b981",
 } as const;
 
@@ -403,7 +403,7 @@ export default function WorldPartnersGlobe({ backdrop = false }: { backdrop?: bo
       {backdrop ? null : (
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-1 text-[13px] text-slate-400">
         <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full border-2 border-[#3b82f6]" />
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-gold-500" />
           Hotels
         </span>
         <span className="inline-flex items-center gap-2">

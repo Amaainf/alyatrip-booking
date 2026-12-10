@@ -113,7 +113,7 @@ export default async function OfficeFlight({
           endpoint={`/api/ops/flights/${encodeURIComponent(flight.id)}/cancel`}
           label={flight.tickets.length ? "Annuler le billet" : "Annuler la réservation"}
           confirmLabel="Confirmer l'annulation"
-          consequences={flight.tickets.length ? "Le billet est demandé en annulation. Les frais affichés viennent du devis. En simulation, Nuitée ne reçoit rien." : "La réservation est demandée en annulation. Aucun numéro de billet n'est affiché. En simulation, Nuitée ne reçoit rien."}
+          consequences={flight.tickets.length ? "Le billet est demandé en annulation. Les frais affichés viennent du devis. En simulation, AlyaTrip ne reçoit rien." : "La réservation est demandée en annulation. Aucun numéro de billet n'est affiché. En simulation, AlyaTrip ne reçoit rien."}
           targetLabel={flight.route || flight.id}
           targetId={flight.id}
           production={env.name === "PRODUCTION"}

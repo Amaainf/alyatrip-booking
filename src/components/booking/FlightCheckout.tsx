@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { CreditCard, Lock, Plane, ShieldCheck, Users } from "lucide-react";
 import CheckoutForm from "@/components/checkout/CheckoutForm";
 import { formatMoney } from "@/lib/booking/stay";
 import {
@@ -99,10 +100,10 @@ export default function FlightCheckout() {
       if (!res.ok) throw new Error(json.message ?? "Pré-réservation refusée");
 
       if (json.simulated || json.status === "SIMULATED") {
-        throw new Error(json.message ?? "Simulation. Nuitée n'a pas confirmé ce billet.");
+        throw new Error(json.message ?? "Simulation. AlyaTrip n'a pas confirmé ce billet.");
       }
       if (!json.secretKey || !json.prebookId || !json.transactionId || !json.checkoutToken) {
-        throw new Error("Nuitee n'a pas renvoyé le paiement.");
+        throw new Error("AlyaTrip n'a pas renvoyé le paiement.");
       }
       const session: PaySession = {
         prebookId: json.prebookId,
@@ -145,86 +146,142 @@ export default function FlightCheckout() {
   }
 
   const slots = flightPassengerSlots(party);
+  const total = formatMoney(pay?.price, pay?.currency);
 
   return (
-    <div className="mx-auto max-w-[760px] px-4 py-10">
-      <h1 className="text-[26px] font-bold text-ink-950">Passagers et paiement</h1>
-      <p className="mt-2 text-[14px] text-ink-600">{flightPartyLabel(party)}</p>
-      <p className="mt-1 text-[13px] text-ink-500">
-        Chaque personne du décompte a sa fiche. Le total affiché ensuite est celui renvoyé par Nuitée.
-      </p>
-      <p className="mt-2 text-[14px] text-ink-500">
-        Carte de test Stripe : 4242 4242 4242 4242, une date future, CVC 123.
-      </p>
-
-      {!pay ? (
-        <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
-          <section className="rounded-xl border border-ink-200 bg-white p-4 sm:p-5">
-            <h2 className="text-[15px] font-semibold text-ink-950">Contact</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Field name="email" label="E-mail" type="email" className="sm:col-span-2" />
-              <Field name="phoneCountryCode" label="Indicatif" placeholder="213" />
-              <Field name="phoneNumber" label="Téléphone" />
-            </div>
-          </section>
-
-          {slots.map((slot, index) => (
-            <section key={`${slot.band}-${index}`} className="rounded-xl border border-ink-200 bg-white p-4 sm:p-5">
-              <h2 className="text-[15px] font-semibold text-ink-950">{slot.label}</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <Field name={`p${index}_firstName`} label="Prénom" />
-                <Field name={`p${index}_lastName`} label="Nom" />
-                <Field name={`p${index}_birthday`} label="Date de naissance" type="date" />
-                <label className="text-[13px] font-medium text-ink-700">
-                  Sexe
-                  <select name={`p${index}_gender`} required className="bk-control mt-1">
-                    <option value="M">Homme</option>
-                    <option value="F">Femme</option>
-                  </select>
-                </label>
-                <Field name={`p${index}_nationality`} label="Nationalité" placeholder="DZ" maxLength={2} />
-                <label className="text-[13px] font-medium text-ink-700">
-                  Document de voyage
-                  <select name={`p${index}_documentType`} required className="bk-control mt-1">
-                    <option value="passport">Passeport</option>
-                    <option value="id">Carte d’identité</option>
-                  </select>
-                </label>
-                <Field name={`p${index}_documentNumber`} label="Numéro du document" />
-                <Field name={`p${index}_documentIssueCountry`} label="Pays d’émission" placeholder="DZ" maxLength={2} />
-                <Field name={`p${index}_documentExpiry`} label="Expiration" type="date" className="sm:col-span-2" />
-              </div>
-            </section>
-          ))}
-
-          {error ? (
-            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[13px] text-rose-700">
-              {error}
-            </p>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded-lg bg-nc-900 px-5 py-3 text-[15px] font-semibold text-white disabled:opacity-60"
-          >
-            {submitting ? "Vérification du tarif…" : "Payer"}
-          </button>
-        </form>
-      ) : (
-        <div className="mt-6 rounded-xl border border-ink-200 bg-white p-5">
-          <p className="text-[14px] font-semibold text-ink-900">
-            {formatMoney(pay.price, pay.currency)} à payer
+    <div className="mx-auto max-w-[980px] px-4 py-10 sm:px-6 sm:py-14">
+      <div className="checkout-pro">
+        <div className="checkout-pro-head">
+          <p className="bk-eyebrow">Paiement sécurisé</p>
+          <h1>Passagers et paiement</h1>
+          <p className="checkout-pro-secure">
+            <Lock size={14} /> Paiement chiffré via Alya Dev Trip Connector / Stripe
           </p>
-          <p className="mt-1 mb-4 text-[12.5px] text-ink-500">
-            4242 4242 4242 4242 · date future · CVC 123
-          </p>
-          <CheckoutForm
-            clientSecret={pay.secretKey}
-            returnUrl={`${window.location.origin}/booking/flights/confirmation?prebookId=${encodeURIComponent(pay.prebookId)}&clientReference=${encodeURIComponent(pay.clientReference)}`}
-          />
         </div>
-      )}
+
+        <div className="checkout-pro-grid">
+          <aside className="checkout-summary-card">
+            <p className="checkout-summary-label">Votre vol</p>
+            <h2>Billet AlyaTrip</h2>
+            <p className="checkout-summary-meta">
+              <Plane size={14} /> Offre sélectionnée
+            </p>
+            <p className="checkout-summary-meta">
+              <Users size={14} /> {flightPartyLabel(party)}
+            </p>
+            <div className="checkout-summary-total">
+              <span>Total</span>
+              <strong>{pay ? total : "—"}</strong>
+            </div>
+            <p className="checkout-summary-note">
+              Total affiché après vérification AlyaTrip — non estimé ici.
+            </p>
+            <div className="checkout-pay-brands" aria-label="Cartes acceptées">
+              <span className="is-visa">VISA</span>
+              <span className="is-mc">Mastercard</span>
+              <span className="is-amex">AMEX</span>
+              <span className="is-stripe">Stripe</span>
+            </div>
+          </aside>
+
+          <div className="checkout-main-card">
+            {!pay ? (
+              <form onSubmit={submit} className="flex flex-col gap-4">
+                <div className="checkout-step-title">
+                  <ShieldCheck size={16} />
+                  <h2>Contact & passagers</h2>
+                </div>
+                <p className="text-[13px] text-ink-500">
+                  Chaque personne du décompte a sa fiche. Le total s’affiche après vérification.
+                </p>
+
+                <section className="rounded-xl border border-[#ebe8e1] bg-[#faf9f6] p-4">
+                  <h3 className="text-[14px] font-semibold text-ink-950">Contact</h3>
+                  <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                    <Field name="email" label="E-mail" type="email" className="sm:col-span-2" />
+                    <Field name="phoneCountryCode" label="Indicatif" placeholder="213" />
+                    <Field name="phoneNumber" label="Téléphone" />
+                  </div>
+                </section>
+
+                {slots.map((slot, index) => (
+                  <section
+                    key={`${slot.band}-${index}`}
+                    className="rounded-xl border border-[#ebe8e1] bg-[#faf9f6] p-4"
+                  >
+                    <h3 className="text-[14px] font-semibold text-ink-950">{slot.label}</h3>
+                    <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                      <Field name={`p${index}_firstName`} label="Prénom" />
+                      <Field name={`p${index}_lastName`} label="Nom" />
+                      <Field name={`p${index}_birthday`} label="Date de naissance" type="date" />
+                      <label className="checkout-field">
+                        <span>Sexe</span>
+                        <select name={`p${index}_gender`} required>
+                          <option value="M">Homme</option>
+                          <option value="F">Femme</option>
+                        </select>
+                      </label>
+                      <Field name={`p${index}_nationality`} label="Nationalité" placeholder="DZ" maxLength={2} />
+                      <label className="checkout-field">
+                        <span>Document de voyage</span>
+                        <select name={`p${index}_documentType`} required>
+                          <option value="passport">Passeport</option>
+                          <option value="id">Carte d’identité</option>
+                        </select>
+                      </label>
+                      <Field name={`p${index}_documentNumber`} label="Numéro du document" />
+                      <Field
+                        name={`p${index}_documentIssueCountry`}
+                        label="Pays d’émission"
+                        placeholder="DZ"
+                        maxLength={2}
+                      />
+                      <Field
+                        name={`p${index}_documentExpiry`}
+                        label="Expiration"
+                        type="date"
+                        className="sm:col-span-2"
+                      />
+                    </div>
+                  </section>
+                ))}
+
+                {error ? (
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[13px] text-rose-700">
+                    {error}
+                  </p>
+                ) : null}
+
+                <div className="checkout-actions">
+                  <div>
+                    <p className="text-[12px] text-ink-500">Étape suivante : carte bancaire</p>
+                  </div>
+                  <button type="submit" disabled={submitting} className="checkout-pay-btn">
+                    <CreditCard size={16} />
+                    {submitting ? "Vérification du tarif…" : "Continuer vers le paiement"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div>
+                <div className="checkout-step-title">
+                  <Lock size={16} />
+                  <h2>Carte bancaire</h2>
+                </div>
+                <p className="mt-2 text-[13px] text-ink-500">
+                  {total} à payer · sandbox : 4242 4242 4242 4242 · date future · CVC 123
+                </p>
+                <div className="mt-5">
+                  <CheckoutForm
+                    clientSecret={pay.secretKey}
+                    returnUrl={`${window.location.origin}/booking/flights/confirmation?prebookId=${encodeURIComponent(pay.prebookId)}&clientReference=${encodeURIComponent(pay.clientReference)}`}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -245,15 +302,15 @@ function Field({
   className?: string;
 }) {
   return (
-    <label className={`text-[13px] text-ink-600 ${className ?? ""}`}>
-      {label}
+    <label className={`checkout-field ${className ?? ""}`}>
+      <span>{label}</span>
       <input
         name={name}
         type={type}
         required
         placeholder={placeholder}
         maxLength={maxLength}
-        className="bk-control mt-1"
+        autoComplete={name.includes("firstName") ? "given-name" : name.includes("lastName") ? "family-name" : undefined}
       />
     </label>
   );

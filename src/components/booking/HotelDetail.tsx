@@ -27,6 +27,7 @@ import {
   Wifi,
   Zap,
 } from "lucide-react";
+import { TravelBrandLoader } from "@/components/booking/TravelBrandLoader";
 
 /* ─────────────────────────────────────────────────────────────
    API payload types (mirrors src/lib/nuitee/hotels.ts)
@@ -553,10 +554,10 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-[14px] text-ink-500">
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Loading the property…
-      </div>
+      <TravelBrandLoader
+        title="Chargement de l'établissement"
+        subtitle="Agrégation Booking.com · Agoda · Tripadvisor et disponibilités partenaires…"
+      />
     );
   }
 
@@ -718,7 +719,7 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
         <div className="min-w-0">
           {tab === "hotel" && descriptionParagraphs.length > 0 ? (
             <section>
-              <h2 className="bk-heading !text-[20px]">About the property</h2>
+              <h2 className="bk-heading !text-[20px]">À propos de l’établissement</h2>
               <div className="mt-3 space-y-3 text-[14.5px] leading-relaxed text-ink-600">
                 {descriptionParagraphs.map((p, i) => (
                   <p key={i}>{p}</p>
@@ -1253,9 +1254,9 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
                   setPickedRateId(rate.rateId);
                   payRoom({ rt, rate });
                 }}
-                className="shrink-0 rounded-lg bg-nc-900 px-5 py-2.5 text-[13.5px] font-medium text-white"
+                className="result-btn result-btn-primary shrink-0"
               >
-                Payer
+                Réserver
               </button>
             </div>
           );
@@ -1276,9 +1277,9 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
             <button
               type="button"
               onClick={() => payRoom(picked)}
-              className="shrink-0 rounded-lg bg-nc-900 px-6 py-3 text-[15px] font-semibold text-white"
+              className="result-btn result-btn-primary shrink-0 px-6 py-3 text-[15px]"
             >
-              Payer
+              Réserver maintenant
             </button>
           </div>
         </div>

@@ -21,6 +21,8 @@ import {
   Tags,
   Ticket,
   Users,
+  MapPinned,
+  MoonStar,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,6 +30,8 @@ const LINKS: { href: string; label: string; icon: LucideIcon; exact?: boolean; a
   { href: "/booking/office", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { href: "/booking/office/stays", label: "Séjours", icon: BedDouble },
   { href: "/booking/office/flights", label: "Vols", icon: Plane },
+  { href: "/booking/office/packages", label: "Voyages", icon: MapPinned },
+  { href: "/booking/office/omra", label: "Omra", icon: MoonStar },
   { href: "/booking/office/clients", label: "Clients", icon: Users },
   { href: "/booking/office/invoices", label: "Documents", icon: FileText },
   { href: "/booking/office/vouchers", label: "Bons", icon: Ticket },
@@ -46,6 +50,8 @@ const CRUMB: Record<string, string> = {
   office: "Bureau",
   stays: "Séjours",
   flights: "Vols",
+  packages: "Voyages",
+  omra: "Omra",
   clients: "Clients",
   invoices: "Documents",
   vouchers: "Bons",

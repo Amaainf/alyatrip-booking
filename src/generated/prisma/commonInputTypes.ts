@@ -562,6 +562,118 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
 }
 
+export type EnumTravelServiceFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelService | Prisma.EnumTravelServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel> | $Enums.TravelService
+}
+
+export type EnumTravelTransportFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelTransport | Prisma.EnumTravelTransportFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel> | $Enums.TravelTransport
+}
+
+export type DecimalFilter<$PrismaModel = never> = {
+  equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  notIn?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  lt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  lte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type EnumTravelServiceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelService | Prisma.EnumTravelServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelServiceWithAggregatesFilter<$PrismaModel> | $Enums.TravelService
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel>
+}
+
+export type EnumTravelTransportWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelTransport | Prisma.EnumTravelTransportFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelTransportWithAggregatesFilter<$PrismaModel> | $Enums.TravelTransport
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel>
+}
+
+export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  notIn?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  lt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  lte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDecimalWithAggregatesFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _min?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type EnumTravelInquiryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelInquiryStatus | Prisma.EnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel> | $Enums.TravelInquiryStatus
+}
+
+export type EnumTravelInquiryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelInquiryStatus | Prisma.EnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelInquiryStatusWithAggregatesFilter<$PrismaModel> | $Enums.TravelInquiryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel>
+}
+
+export type EnumTravelReservationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelReservationStatus | Prisma.EnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel> | $Enums.TravelReservationStatus
+}
+
+export type EnumTravelPayModeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelPayMode | Prisma.EnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel> | $Enums.TravelPayMode | null
+}
+
+export type EnumTravelReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelReservationStatus | Prisma.EnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelReservationStatusWithAggregatesFilter<$PrismaModel> | $Enums.TravelReservationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel>
+}
+
+export type EnumTravelPayModeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelPayMode | Prisma.EnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTravelPayModeNullableWithAggregatesFilter<$PrismaModel> | $Enums.TravelPayMode | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1056,6 +1168,118 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumTravelServiceFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelService | Prisma.EnumTravelServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel> | $Enums.TravelService
+}
+
+export type NestedEnumTravelTransportFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelTransport | Prisma.EnumTravelTransportFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel> | $Enums.TravelTransport
+}
+
+export type NestedDecimalFilter<$PrismaModel = never> = {
+  equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  notIn?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  lt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  lte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NestedEnumTravelServiceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelService | Prisma.EnumTravelServiceFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelService[] | Prisma.ListEnumTravelServiceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelServiceWithAggregatesFilter<$PrismaModel> | $Enums.TravelService
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelServiceFilter<$PrismaModel>
+}
+
+export type NestedEnumTravelTransportWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelTransport | Prisma.EnumTravelTransportFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelTransport[] | Prisma.ListEnumTravelTransportFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelTransportWithAggregatesFilter<$PrismaModel> | $Enums.TravelTransport
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelTransportFilter<$PrismaModel>
+}
+
+export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  notIn?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
+  lt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  lte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDecimalWithAggregatesFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _min?: Prisma.NestedDecimalFilter<$PrismaModel>
+  _max?: Prisma.NestedDecimalFilter<$PrismaModel>
+}
+
+export type NestedEnumTravelInquiryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelInquiryStatus | Prisma.EnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel> | $Enums.TravelInquiryStatus
+}
+
+export type NestedEnumTravelInquiryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelInquiryStatus | Prisma.EnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelInquiryStatus[] | Prisma.ListEnumTravelInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelInquiryStatusWithAggregatesFilter<$PrismaModel> | $Enums.TravelInquiryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelInquiryStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTravelReservationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelReservationStatus | Prisma.EnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel> | $Enums.TravelReservationStatus
+}
+
+export type NestedEnumTravelPayModeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelPayMode | Prisma.EnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel> | $Enums.TravelPayMode | null
+}
+
+export type NestedEnumTravelReservationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelReservationStatus | Prisma.EnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TravelReservationStatus[] | Prisma.ListEnumTravelReservationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTravelReservationStatusWithAggregatesFilter<$PrismaModel> | $Enums.TravelReservationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelReservationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTravelPayModeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TravelPayMode | Prisma.EnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TravelPayMode[] | Prisma.ListEnumTravelPayModeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTravelPayModeNullableWithAggregatesFilter<$PrismaModel> | $Enums.TravelPayMode | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTravelPayModeNullableFilter<$PrismaModel>
 }
 
 

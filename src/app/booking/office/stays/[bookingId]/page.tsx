@@ -79,7 +79,7 @@ export default async function OfficeStay({
           endpoint={`/api/ops/stays/${encodeURIComponent(stay.id)}/cancel`}
           label="Annuler la réservation"
           confirmLabel="Confirmer l'annulation"
-          consequences="Cette action demande l'annulation du séjour. En simulation, Nuitée ne reçoit rien."
+          consequences="Cette action demande l'annulation du séjour. En simulation, AlyaTrip ne reçoit rien."
           targetLabel={stay.hotel || stay.id}
           targetId={stay.id}
           production={env.name === "PRODUCTION"}

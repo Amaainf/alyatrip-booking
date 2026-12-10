@@ -3,7 +3,7 @@ import path from "node:path";
 import { databaseEngine } from "@/lib/db/dialect";
 import { prisma } from "@/lib/prisma";
 
-const FILES = ["0001_init/migration.sql", "0002_money_decimal/migration.sql"];
+const FILES = ["0001_init/migration.sql", "0002_money_decimal/migration.sql", "0003_travel_catalogue/migration.sql"];
 
 function migrationFile(name: string) {
   const roots = [process.cwd(), path.join(process.cwd(), ".next", "standalone")];
@@ -37,17 +37,29 @@ export function ensureMariaDbSchema() {
   return pending;
 }
 
-async function apply() {
+async function tableExists(name: string) {
   const found = await prisma.$queryRaw<{ n: number }[]>`
     SELECT COUNT(*) AS n FROM information_schema.tables
-    WHERE table_schema = DATABASE() AND table_name = 'AdminUser'
+    WHERE table_schema = DATABASE() AND table_name = ${name}
   `;
-  if (Number(found[0]?.n ?? 0) > 0) return;
-  for (const name of FILES) {
-    const file = migrationFile(name);
-    if (!file) throw new Error(`MariaDB migration file is missing: ${name}`);
-    for (const statement of sqlStatements(readFileSync(file, "utf8"))) {
-      await prisma.$executeRawUnsafe(statement);
-    }
+  return Number(found[0]?.n ?? 0) > 0;
+}
+
+async function applyFile(name: string) {
+  const file = migrationFile(name);
+  if (!file) throw new Error(`MariaDB migration file is missing: ${name}`);
+  for (const statement of sqlStatements(readFileSync(file, "utf8"))) {
+    await prisma.$executeRawUnsafe(statement);
+  }
+}
+
+async function apply() {
+  const hasAdmin = await tableExists("AdminUser");
+  if (!hasAdmin) {
+    for (const name of FILES) await applyFile(name);
+    return;
+  }
+  if (!(await tableExists("TravelOffer"))) {
+    await applyFile("0003_travel_catalogue/migration.sql");
   }
 }

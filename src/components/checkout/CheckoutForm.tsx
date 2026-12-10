@@ -11,7 +11,7 @@ import {
 import { AlertCircle, Loader2, Lock } from "lucide-react";
 
 /**
- * The Stripe publishable key comes from Nuitee Connect (dashboard → API Keys).
+ * The Stripe publishable key comes from Alya Dev Trip Connector (dashboard → API Keys).
  * It is public by design and must match the environment of the API key:
  * pk_test_ with a sand_ API key, pk_live_ with a prod_ API key.
  */
@@ -45,12 +45,12 @@ export default function CheckoutForm({ clientSecret, returnUrl }: Props) {
               </code>{" "}
               in your environment. Copy it from{" "}
               <a
-                href="https://connect.nuitee.com/apikeys"
+                href="https://docs.alyatrip.com/doc"
                 target="_blank"
                 rel="noreferrer"
                 className="underline"
               >
-                connect.nuitee.com/apikeys
+                docs.alyatrip.com/doc
               </a>
               .
             </p>
@@ -68,9 +68,12 @@ export default function CheckoutForm({ clientSecret, returnUrl }: Props) {
         appearance: {
           theme: "stripe",
           variables: {
-            colorPrimary: "#1c0847",
+            colorPrimary: "#c2812f",
             colorBackground: "#ffffff",
-            borderRadius: "8px",
+            colorText: "#101017",
+            colorDanger: "#b42318",
+            borderRadius: "10px",
+            fontFamily: "inherit",
           },
         },
       }}
@@ -121,19 +124,18 @@ function PaymentForm({ returnUrl }: { returnUrl: string }) {
       <button
         type="submit"
         disabled={!stripe || submitting}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-nc-900 px-5 py-3 text-[14px] font-medium text-white transition hover:bg-nc-800 disabled:opacity-60"
+        className="checkout-pay-btn w-full"
       >
         {submitting ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
           <Lock className="h-4 w-4" />
         )}
-        {submitting ? "Processing…" : "Pay and confirm"}
+        {submitting ? "Paiement en cours…" : "Payer et confirmer"}
       </button>
 
       <p className="text-center text-[11.5px] leading-relaxed text-ink-400">
-        The payment is processed by Nuitee Connect. Your card details never
-        touch our servers.
+        Paiement traité par Alya Dev Trip Connector / Stripe. Les données carte ne transitent pas par nos serveurs.
       </p>
     </form>
   );

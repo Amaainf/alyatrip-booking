@@ -158,7 +158,7 @@ export default function SearchFilters({
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 text-[15px] font-semibold text-ink-900">
           <MapPin className="h-4 w-4 text-gold-600" />
-          Filters
+          Filtres
         </h2>
         {value.length > 0 ||
         minRating !== null ||
@@ -176,7 +176,7 @@ export default function SearchFilters({
             }}
             className="text-[12.5px] font-medium text-ink-400 transition hover:text-ink-700"
           >
-            Clear all
+            Tout effacer
           </button>
         ) : null}
       </div>
@@ -184,7 +184,7 @@ export default function SearchFilters({
       {/* Star rating */}
       <div className="mt-5 border-t border-ink-100 pt-4">
         <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
-          Stars
+          Étoiles
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {[null, "5", "4", "3"].map((s) => (
@@ -198,7 +198,7 @@ export default function SearchFilters({
                   : "border-ink-200 text-ink-600 hover:border-ink-400"
               }`}
             >
-              {s === null ? "Any" : `${s}★`}
+              {s === null ? "Tous" : `${s}★`}
             </button>
           ))}
         </div>
@@ -257,7 +257,7 @@ export default function SearchFilters({
       {/* Guest rating */}
       <div className="mt-5 border-t border-ink-100 pt-4">
         <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
-          Guest rating
+          Note clients
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {[null, 9, 8, 7].map((r) => (
@@ -271,7 +271,7 @@ export default function SearchFilters({
                   : "border-ink-200 text-ink-600 hover:border-ink-400"
               }`}
             >
-              {r === null ? "Any" : `${r}+`}
+              {r === null ? "Tous" : `${r}+`}
             </button>
           ))}
         </div>
@@ -280,14 +280,14 @@ export default function SearchFilters({
       {/* Amenities */}
       <div className="mt-5 border-t border-ink-100 pt-4">
         <p className="text-[11px] font-semibold tracking-[0.1em] text-ink-400 uppercase">
-          Amenities
+          Équipements
         </p>
 
         {loading ? (
-          <p className="mt-3 text-[13px] text-ink-400">Loading amenities…</p>
+          <p className="mt-3 text-[13px] text-ink-400">Chargement des équipements…</p>
         ) : popular.length === 0 ? (
           <p className="mt-3 text-[13px] text-ink-400">
-            No amenity filter available on this account.
+            Aucun filtre d’équipement disponible sur ce compte.
           </p>
         ) : (
           <>

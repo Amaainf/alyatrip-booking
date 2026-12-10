@@ -8,8 +8,8 @@ export default function BookingHomeHero() {
     <section className="bk-hero">
       <div className="bk-hero-content">
         <div className="bk-hero-head">
-          <h1 className="bk-hero-title">A live network for hotels and flights.</h1>
-          <div className="bk-hero-globe" role="application" aria-label="Partner network. Drag to turn.">
+          <h1 className="bk-hero-title">Un réseau live pour hôtels et vols.</h1>
+          <div className="bk-hero-globe" role="application" aria-label="Réseau partenaires. Faites glisser pour tourner.">
             <WorldPartnersGlobe backdrop />
           </div>
         </div>

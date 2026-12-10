@@ -50,7 +50,7 @@ export function ScoringForm({
   return (
     <div className="mt-4 rounded-xl border border-ink-200 bg-white p-4">
       <p className="text-[14px] text-ink-700">
-        PUT /rooms/match/async/scoring-profile. Seuls les poids déjà renvoyés sont renvoyés. La simulation n&apos;enregistre rien chez Nuitée.
+        PUT /rooms/match/async/scoring-profile. Seuls les poids déjà renvoyés sont renvoyés. La simulation n&apos;enregistre rien chez AlyaTrip.
       </p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {weights.map((field) => (

@@ -13,9 +13,9 @@ export function EnvironmentBanner() {
 
   return (
     <div className={`mb-4 rounded-lg border px-4 py-2 text-[13px] font-medium ${tone}`}>
-      <p>Environnement Nuitée : {env.name}. {env.reason}</p>
+      <p>Environnement AlyaTrip : {env.name}. {env.reason}</p>
       {dryRun ? (
-        <p className="mt-1">Simulation active : aucun POST, PUT ou DELETE n&apos;est envoyé à Nuitée.</p>
+        <p className="mt-1">Simulation active : aucun POST, PUT ou DELETE n&apos;est envoyé à AlyaTrip.</p>
       ) : null}
       {env.name === "UNKNOWN" ? <p className="mt-1">Écritures bloquées.</p> : null}
     </div>

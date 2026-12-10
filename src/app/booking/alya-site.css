@@ -1,0 +1,474 @@
+/* Brand pages — same logic as booking: ink + gold + sand (no competing blue) */
+
+.alya-site {
+  --alya-accent: #c2812f;
+  --alya-accent-soft: #d59b4c;
+  --alya-accent-deep: #a56623;
+  --alya-ink: #101017;
+  --alya-ink-soft: #1c1c25;
+  --alya-muted: #6f6f83;
+  --alya-line: #e6dcc9;
+  --alya-soft: #faf8f4;
+  --alya-white: #ffffff;
+  --alya-sand: #f3efe6;
+  color: var(--alya-ink-soft);
+  background: var(--alya-soft);
+  font-family: var(--font-alya-poppins), "Segoe UI", sans-serif;
+}
+
+.alya-site * {
+  box-sizing: border-box;
+}
+
+.alya-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 4.75rem 1.25rem 3.6rem;
+  background:
+    linear-gradient(125deg, rgba(16, 16, 23, 0.92) 0%, rgba(28, 28, 37, 0.86) 48%, rgba(165, 102, 35, 0.45) 100%),
+    url("https://static.cupid.travel/hotels/228248916.jpg") center / cover;
+}
+
+.alya-hero.is-plain {
+  background: linear-gradient(125deg, #101017 0%, #1c1c25 52%, #854e1f 100%);
+}
+
+.alya-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4.5rem;
+  background: linear-gradient(180deg, transparent, var(--alya-soft));
+  pointer-events: none;
+}
+
+.alya-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.alya-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(213, 155, 76, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.38rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #efd7ab;
+}
+
+.alya-site .alya-home-imprint-copy .alya-kicker {
+  border-color: rgba(194, 129, 47, 0.28);
+  background: rgba(194, 129, 47, 0.1);
+  color: var(--alya-accent-deep);
+}
+
+.alya-hero h1 {
+  margin-top: 1rem;
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.alya-hero-lede {
+  margin-top: 0.85rem;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.alya-wrap {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.75rem;
+}
+
+.alya-nav-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.alya-nav-rail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--alya-line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.45rem 0.8rem;
+  color: var(--alya-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.alya-nav-rail a:hover,
+.alya-nav-rail a.is-active {
+  border-color: rgba(194, 129, 47, 0.45);
+  background: rgba(194, 129, 47, 0.12);
+  color: var(--alya-accent-deep);
+}
+
+.alya-panel {
+  border: 1px solid var(--alya-line);
+  border-radius: 1.25rem;
+  background: var(--alya-white);
+  box-shadow: 0 18px 40px rgba(16, 16, 23, 0.06);
+  padding: 1.45rem;
+}
+
+.alya-grid-2,
+.alya-grid-3,
+.alya-grid-4 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .alya-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .alya-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .alya-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .alya-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.alya-card {
+  border: 1px solid var(--alya-line);
+  border-radius: 1.1rem;
+  background: var(--alya-white);
+  padding: 1.2rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.alya-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(194, 129, 47, 0.4);
+  box-shadow: 0 18px 36px rgba(194, 129, 47, 0.12);
+}
+
+.alya-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-bottom: 0.7rem;
+  border-radius: 0.75rem;
+  background: rgba(194, 129, 47, 0.12);
+  color: var(--alya-accent-deep);
+}
+
+.alya-card h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--alya-ink);
+}
+
+.alya-card p,
+.alya-card li,
+.alya-panel p {
+  margin-top: 0.45rem;
+  color: var(--alya-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.alya-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--alya-ink);
+}
+
+.alya-section-title span {
+  color: var(--alya-accent);
+}
+
+.alya-section-title svg {
+  color: var(--alya-accent);
+  flex-shrink: 0;
+}
+
+.alya-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.7rem;
+  padding: 0.82rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.alya-btn-primary {
+  background: var(--alya-accent);
+  color: #101017;
+  box-shadow: 0 10px 22px rgba(194, 129, 47, 0.28);
+}
+
+.alya-btn-primary:hover {
+  background: var(--alya-accent-soft);
+  transform: translateY(-1px);
+}
+
+.alya-btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: transparent;
+  color: #fff;
+}
+
+.alya-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.alya-btn-outline {
+  border: 1px solid rgba(194, 129, 47, 0.45);
+  background: #fff;
+  color: var(--alya-accent-deep);
+}
+
+.alya-btn-outline:hover {
+  background: rgba(194, 129, 47, 0.08);
+}
+
+.alya-stat {
+  text-align: center;
+  padding: 1rem 0.75rem;
+}
+
+.alya-stat strong {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--alya-accent);
+}
+
+.alya-stat span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--alya-muted);
+}
+
+.alya-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.alya-list li + li {
+  margin-top: 0.4rem;
+}
+
+.alya-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.alya-table th,
+.alya-table td {
+  border-bottom: 1px solid var(--alya-line);
+  padding: 0.8rem 0.45rem;
+  text-align: left;
+}
+
+.alya-table th {
+  color: var(--alya-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.alya-faq details {
+  border: 1px solid var(--alya-line);
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1rem 1.1rem;
+}
+
+.alya-faq details + details {
+  margin-top: 0.65rem;
+}
+
+.alya-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  color: var(--alya-ink);
+}
+
+.alya-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.alya-faq summary svg {
+  color: var(--alya-accent);
+  flex-shrink: 0;
+}
+
+.alya-faq details p {
+  margin-top: 0.7rem;
+  padding-left: 1.7rem;
+  color: var(--alya-muted);
+  line-height: 1.65;
+}
+
+.alya-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.alya-chip {
+  border-radius: 999px;
+  background: rgba(194, 129, 47, 0.12);
+  color: var(--alya-accent-deep);
+  padding: 0.32rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.alya-home-imprint {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .alya-home-imprint {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.alya-home-imprint-copy h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--alya-ink);
+}
+
+.alya-home-imprint-copy .lede {
+  margin-top: 0.7rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--alya-ink);
+}
+
+.alya-home-imprint-copy p {
+  margin-top: 0.75rem;
+  color: var(--alya-muted);
+  line-height: 1.65;
+}
+
+.alya-home-imprint-media {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0.75rem;
+}
+
+.alya-home-imprint-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.1rem;
+  min-height: 140px;
+}
+
+.alya-home-imprint-media .tall {
+  grid-row: span 2;
+  min-height: 300px;
+}
+
+.alya-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.alya-map-note {
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--alya-muted);
+}
+
+.alya-timeline {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.alya-timeline-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  border: 1px solid var(--alya-line);
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.95rem 1rem;
+}
+
+.alya-timeline-step {
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.65rem;
+  background: rgba(194, 129, 47, 0.14);
+  color: var(--alya-accent-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.alya-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.alya-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alya-reveal,
+  .alya-card {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
