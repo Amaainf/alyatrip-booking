@@ -11,8 +11,8 @@ export function driverFor(url: string): "pg" | "mariadb" | "sqlite" {
 }
 
 /** postgresql stays the local reference. mysql and mariadb share one engine. */
-export function databaseEngine(url = process.env.DATABASE_URL ?? ""): Engine {
-  const value = url.trim();
+export function databaseEngine(url?: string): Engine {
+  const value = (url ?? process.env["DATABASE_URL"] ?? "").trim();
   if (value.startsWith("file:")) return "sqlite";
   if (value.startsWith("mysql:") || value.startsWith("mariadb:")) return "mysql";
   return "postgres";

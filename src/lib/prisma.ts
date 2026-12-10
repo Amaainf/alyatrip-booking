@@ -34,7 +34,7 @@ export function createPostgresClient(connectionString: string) {
 }
 
 function createClient() {
-  const connectionString = process.env.DATABASE_URL ?? "postgresql://localhost:5432/booking";
+  const connectionString = process.env["DATABASE_URL"] ?? "postgresql://localhost:5432/booking";
   const driver = driverFor(connectionString);
   if (driver === "mariadb") {
     return createMariaDbClient(connectionString) as unknown as PrismaClient;
