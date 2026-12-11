@@ -1370,8 +1370,17 @@
 .tbl-shell {
   display: grid;
   place-items: center;
-  min-height: 58vh;
+  padding: 1rem 0.75rem;
+}
+
+.tbl-shell.is-full {
+  min-height: 42vh;
   padding: 1.5rem 1rem;
+}
+
+.tbl-shell.is-compact {
+  min-height: 0;
+  padding: 0.75rem 0;
 }
 
 .tbl-card {
@@ -1575,6 +1584,15 @@
   color: #eef4f2;
 }
 
+.tbl-airline-logo {
+  width: 1.4rem;
+  height: 1.4rem;
+  object-fit: contain;
+  border-radius: 0.28rem;
+  background: #fff;
+  padding: 0.08rem;
+}
+
 .tbl-airline strong {
   display: inline-grid;
   place-items: center;
@@ -1590,6 +1608,70 @@
   font-style: normal;
   font-weight: 600;
   opacity: 0.92;
+}
+
+.tbl-logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0.25rem;
+}
+
+.tbl-logo-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.tbl-logo-chip img {
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.tbl-logo-chip em {
+  display: none;
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #102c2a;
+  letter-spacing: 0.04em;
+}
+
+.tbl-logo-chip[data-fallback] em {
+  display: block;
+}
+
+.tbl-shell.is-compact .tbl-card {
+  width: min(100%, 640px);
+  padding: 1.15rem 1rem 1rem;
+  border-radius: 1.2rem;
+}
+
+.tbl-shell.is-compact .tbl-radar {
+  width: 4.2rem;
+  height: 4.2rem;
+  margin-bottom: 0.55rem;
+}
+
+.tbl-shell.is-compact .tbl-radar-core {
+  inset: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.tbl-shell.is-compact .tbl-card h2 {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.tbl-shell.is-compact .tbl-tech {
+  margin-top: 0.65rem;
 }
 
 .tbl-tech {

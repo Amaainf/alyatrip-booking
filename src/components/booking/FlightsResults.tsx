@@ -561,6 +561,8 @@ export default function FlightsResults() {
         <div>
         {loading ? (
           <TravelBrandLoader
+            variant="compact"
+            mode="flights"
             title="Recherche de vols en cours"
             subtitle="Scan AH · TK · QR · EK · AF · BA · LH · AlyaTrip Flights…"
           />

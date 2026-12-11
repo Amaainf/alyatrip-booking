@@ -41,7 +41,7 @@ const AIRLINES = [
   { name: "Tunisair", code: "TU" },
 ] as const;
 
-const STAGES = [
+const STAGES_MIXED = [
   "Ouverture des connexions partenaires…",
   "Interrogation Booking · Agoda · Expedia…",
   "Scan inventaire aérien AH · TK · QR · EK…",
@@ -49,6 +49,28 @@ const STAGES = [
   "Contrôle disponibilité & règles tarifaires…",
   "Finalisation de l’offre…",
 ] as const;
+
+const STAGES_HOTELS = [
+  "Connexion aux OTAs hôtels…",
+  "Scan Booking · Agoda · Expedia · Hotels.com…",
+  "Lecture inventaire AlyaTrip…",
+  "Filtrage disponibilité & pension…",
+  "Agrégation des tarifs…",
+  "Finalisation des résultats…",
+] as const;
+
+const STAGES_FLIGHTS = [
+  "Ouverture du mesh aérien…",
+  "Interrogation AH · TK · QR · EK · AF…",
+  "Lecture horaires & cabines…",
+  "Comparaison bagages & règles…",
+  "Agrégation des tarifs vols…",
+  "Finalisation des offres…",
+] as const;
+
+function airlineLogoUrl(code: string) {
+  return `https://images.kiwi.com/airlines/64/${code}.png`;
+}
 
 function MarqueeRow({
   items,
@@ -70,6 +92,19 @@ function MarqueeRow({
             </span>
           ) : (
             <span key={`${item.code}-${index}`} className="tbl-airline">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={airlineLogoUrl(item.code!)}
+                alt=""
+                width={28}
+                height={28}
+                className="tbl-airline-logo"
+                loading="lazy"
+                decoding="async"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
+              />
               <strong>{item.code}</strong>
               <em>{item.name}</em>
             </span>
@@ -83,16 +118,23 @@ function MarqueeRow({
 export function TravelBrandLoader({
   title = "Préparation de votre séjour",
   subtitle = "Comparaison multi-fournisseurs · OTAs · compagnies aériennes",
+  variant = "compact",
+  mode = "mixed",
 }: {
   title?: string;
   subtitle?: string;
+  /** compact = search results / home bands; full = checkout / detail */
+  variant?: "compact" | "full";
+  mode?: "mixed" | "hotels" | "flights";
 }) {
+  const stages =
+    mode === "flights" ? STAGES_FLIGHTS : mode === "hotels" ? STAGES_HOTELS : STAGES_MIXED;
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(8);
 
   useEffect(() => {
     const stageTimer = window.setInterval(() => {
-      setStage((current) => (current + 1) % STAGES.length);
+      setStage((current) => (current + 1) % stages.length);
     }, 1400);
     const progressTimer = window.setInterval(() => {
       setProgress((current) => {
@@ -104,10 +146,18 @@ export function TravelBrandLoader({
       window.clearInterval(stageTimer);
       window.clearInterval(progressTimer);
     };
-  }, []);
+  }, [stages.length]);
+
+  const showPartners = mode !== "flights";
+  const showAirlines = mode !== "hotels";
+  const airlineStrip = AIRLINES.slice(0, variant === "compact" ? 12 : AIRLINES.length);
 
   return (
-    <div className="tbl-shell" aria-busy="true" aria-live="polite">
+    <div
+      className={`tbl-shell ${variant === "compact" ? "is-compact" : "is-full"}`}
+      aria-busy="true"
+      aria-live="polite"
+    >
       <div className="tbl-card">
         <div className="tbl-radar" aria-hidden>
           <span className="tbl-radar-ring is-a" />
@@ -126,26 +176,58 @@ export function TravelBrandLoader({
         </div>
         <p className="tbl-stage">
           <span className="tbl-stage-dot" />
-          {STAGES[stage]}
+          {stages[stage]}
         </p>
 
-        <div className="tbl-section">
-          <div className="tbl-section-head">
-            <span>Distributeurs & métas</span>
-            <strong>{PARTNERS.length} sources</strong>
+        {showAirlines ? (
+          <div className="tbl-logo-strip" aria-hidden>
+            {airlineStrip.map((airline) => (
+              <span key={airline.code} className="tbl-logo-chip" title={airline.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={airlineLogoUrl(airline.code)}
+                  alt={airline.name}
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => {
+                    const parent = event.currentTarget.parentElement;
+                    if (parent) parent.dataset.fallback = airline.code;
+                    event.currentTarget.remove();
+                  }}
+                />
+                <em>{airline.code}</em>
+              </span>
+            ))}
           </div>
-          <MarqueeRow items={PARTNERS} kind="partner" />
-          <MarqueeRow items={[...PARTNERS].reverse()} kind="partner" reverse />
-        </div>
+        ) : null}
 
-        <div className="tbl-section">
-          <div className="tbl-section-head">
-            <span>Compagnies aériennes</span>
-            <strong>{AIRLINES.length} carriers</strong>
+        {showPartners ? (
+          <div className="tbl-section">
+            <div className="tbl-section-head">
+              <span>Distributeurs & métas</span>
+              <strong>{PARTNERS.length} sources</strong>
+            </div>
+            <MarqueeRow items={PARTNERS} kind="partner" />
+            {variant === "full" ? (
+              <MarqueeRow items={[...PARTNERS].reverse()} kind="partner" reverse />
+            ) : null}
           </div>
-          <MarqueeRow items={AIRLINES} kind="airline" />
-          <MarqueeRow items={[...AIRLINES].reverse()} kind="airline" reverse />
-        </div>
+        ) : null}
+
+        {showAirlines ? (
+          <div className="tbl-section">
+            <div className="tbl-section-head">
+              <span>Compagnies aériennes</span>
+              <strong>{AIRLINES.length} carriers</strong>
+            </div>
+            <MarqueeRow items={AIRLINES} kind="airline" />
+            {variant === "full" ? (
+              <MarqueeRow items={[...AIRLINES].reverse()} kind="airline" reverse />
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="tbl-tech">
           <span>TLS 1.3</span>

@@ -555,6 +555,8 @@ export default function HotelDetail({ hotelId }: { hotelId: string }) {
   if (loading) {
     return (
       <TravelBrandLoader
+        variant="compact"
+        mode="hotels"
         title="Chargement de l'établissement"
         subtitle="Agrégation Booking.com · Agoda · Tripadvisor et disponibilités partenaires…"
       />

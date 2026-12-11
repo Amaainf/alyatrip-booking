@@ -14,7 +14,9 @@ export function TravelCarousel({ offers }: { offers: CardOffer[] }) {
     setIndex(safe);
     const track = trackRef.current;
     const card = track?.children[safe] as HTMLElement | undefined;
-    card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    if (!track || !card) return;
+    // Horizontal only — never scrollIntoView (it hijacks page scroll mid-page).
+    track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
   }
 
   useEffect(() => {
@@ -24,7 +26,9 @@ export function TravelCarousel({ offers }: { offers: CardOffer[] }) {
         const next = value >= max ? 0 : value + 1;
         const track = trackRef.current;
         const card = track?.children[next] as HTMLElement | undefined;
-        card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+        if (track && card) {
+          track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+        }
         return next;
       });
     }, 5200);

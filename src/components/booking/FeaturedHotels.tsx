@@ -85,6 +85,8 @@ export default function FeaturedHotels() {
   if (loading) {
     return (
       <TravelBrandLoader
+        variant="compact"
+        mode="hotels"
         title="Sélection Algérie · Tunisie · Istanbul"
         subtitle="Sources partenaires Booking.com · Agoda · Tripadvisor…"
       />

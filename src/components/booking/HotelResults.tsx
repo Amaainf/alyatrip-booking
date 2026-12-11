@@ -338,6 +338,8 @@ export default function HotelResults() {
           {loading ? (
             <div className="mt-6">
               <TravelBrandLoader
+                variant="compact"
+                mode="hotels"
                 title="Recherche d’hôtels en cours"
                 subtitle="Scan Booking · Agoda · Expedia · Hotels.com · Alya Dev Trip Connector…"
               />

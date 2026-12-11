@@ -20,6 +20,8 @@ export default async function HotelPage({
       <Suspense
         fallback={
           <TravelBrandLoader
+            variant="compact"
+            mode="hotels"
             title="Chargement de l'établissement"
             subtitle="Booking.com · Agoda · Tripadvisor · compagnies aériennes partenaires…"
           />

@@ -24,6 +24,8 @@ export default async function CheckoutPage({
       <Suspense
         fallback={
           <TravelBrandLoader
+            variant="full"
+            mode="mixed"
             title="Préparation du paiement"
             subtitle="Connexion sécurisée Alya Dev Trip Connector · Stripe · Visa · Mastercard…"
           />

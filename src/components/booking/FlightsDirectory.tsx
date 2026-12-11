@@ -66,6 +66,8 @@ export default function FlightsDirectory() {
   if (loading) {
     return (
       <TravelBrandLoader
+        variant="compact"
+        mode="flights"
         title="Chargement aéroports & compagnies"
         subtitle="Référentiel IATA · AH · TK · QR · EK · AF · BA · LH…"
       />

@@ -24,6 +24,8 @@ export default function SiteInteractions() {
     // force reflow for replay on route change
     void (main as HTMLElement).offsetWidth;
     main.classList.add("alya-page-enter");
+    // Keep route changes at the top — loader height changes used to leave scroll mid-page.
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;
