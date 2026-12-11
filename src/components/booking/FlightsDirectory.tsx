@@ -69,7 +69,7 @@ export default function FlightsDirectory() {
         variant="compact"
         mode="flights"
         title="Chargement aéroports & compagnies"
-        subtitle="Référentiel IATA · AH · TK · QR · EK · AF · BA · LH…"
+        subtitle="Amadeus · Sabre · IATA · logos compagnies AH · TK · QR · EK…"
       />
     );
   }

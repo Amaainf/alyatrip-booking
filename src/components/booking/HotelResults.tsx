@@ -341,7 +341,7 @@ export default function HotelResults() {
                 variant="compact"
                 mode="hotels"
                 title="Recherche d’hôtels en cours"
-                subtitle="Scan Booking · Agoda · Expedia · Hotels.com · Alya Dev Trip Connector…"
+                subtitle="Partenaires Booking · Agoda · Expedia + chaînes Marriott · Hilton · Accor…"
               />
             </div>
           ) : null}

@@ -88,7 +88,7 @@ export default function FeaturedHotels() {
         variant="compact"
         mode="hotels"
         title="Sélection Algérie · Tunisie · Istanbul"
-        subtitle="Sources partenaires Booking.com · Agoda · Tripadvisor…"
+        subtitle="Partenaires Booking · Agoda · Expedia + chaînes Marriott · Hilton · Accor…"
       />
     );
   }

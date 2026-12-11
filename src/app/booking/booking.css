@@ -1615,7 +1615,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.45rem;
-  margin: 0.85rem 0 0.25rem;
+  margin: 0.55rem 0 0.35rem;
 }
 
 .tbl-logo-chip {
@@ -1647,6 +1647,73 @@
 
 .tbl-logo-chip[data-fallback] em {
   display: block;
+}
+
+.tbl-brand-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  min-width: 4.4rem;
+  max-width: 5.6rem;
+  min-height: 3.1rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.tbl-brand-chip strong {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.tbl-brand-chip em {
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.15;
+  opacity: 0.88;
+  text-align: center;
+}
+
+.tbl-brand-chip.is-booking { background: #003580; }
+.tbl-brand-chip.is-agoda { background: #e12d2d; }
+.tbl-brand-chip.is-expedia { background: #ffc72c; color: #102c2a; }
+.tbl-brand-chip.is-hotels { background: #d32f2f; }
+.tbl-brand-chip.is-trip { background: #34e0a1; color: #102c2a; }
+.tbl-brand-chip.is-trivago { background: #007fad; }
+.tbl-brand-chip.is-kayak { background: #ff690f; }
+.tbl-brand-chip.is-hc { background: #0d7377; }
+.tbl-brand-chip.is-google { background: #1a73e8; }
+.tbl-brand-chip.is-momondo { background: #c846a2; }
+.tbl-brand-chip.is-alya { background: #c2812f; color: #101017; }
+.tbl-brand-chip.is-hoteldz { background: #0d7377; }
+
+.tbl-brand-chip.is-amadeus { background: #005eb8; }
+.tbl-brand-chip.is-sabre { background: #e31837; }
+.tbl-brand-chip.is-travelport { background: #6b2d8b; }
+
+.tbl-brand-chip.is-marriott { background: #1c1c1c; }
+.tbl-brand-chip.is-hilton { background: #003a70; }
+.tbl-brand-chip.is-accor { background: #e30613; }
+.tbl-brand-chip.is-ihg { background: #007a3d; }
+.tbl-brand-chip.is-hyatt { background: #7a0026; }
+.tbl-brand-chip.is-radisson { background: #000; }
+.tbl-brand-chip.is-sofitel { background: #1a1a1a; }
+.tbl-brand-chip.is-movenpick { background: #8b1e1e; }
+.tbl-brand-chip.is-novotel { background: #0066b3; }
+.tbl-brand-chip.is-mercure { background: #e30613; }
+.tbl-brand-chip.is-sheraton { background: #1d1d1d; }
+.tbl-brand-chip.is-fourseasons { background: #6b4f3a; }
+
+.tbl-shell.is-mode-hotels .tbl-section + .tbl-marquee {
+  margin-top: 0.35rem;
+  margin-bottom: 0.55rem;
 }
 
 .tbl-shell.is-compact .tbl-card {

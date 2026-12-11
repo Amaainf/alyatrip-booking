@@ -564,7 +564,7 @@ export default function FlightsResults() {
             variant="compact"
             mode="flights"
             title="Recherche de vols en cours"
-            subtitle="Scan AH · TK · QR · EK · AF · BA · LH · AlyaTrip Flights…"
+            subtitle="Amadeus · Sabre · Travelport + logos compagnies AH · TK · QR · EK…"
           />
         ) : null}
 
