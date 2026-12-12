@@ -185,8 +185,12 @@ describe("checkout routes", () => {
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
   });
 
-  it("refuses checkout when the server environment is missing", async () => {
+  it("refuses checkout when the server environment and the sandbox key are both missing", async () => {
+    // A missing LITEAPI_ENV falls back to sandbox only when a sandbox key is
+    // present. Without any key there is nothing to authenticate with, so the
+    // checkout must be refused.
     vi.stubEnv("LITEAPI_ENV", "");
+    vi.stubEnv("LITEAPI_API_KEY", "");
     const response = await prebook(
       request("http://localhost/api/checkout/prebook", {
         offerId: "offer-1",
@@ -198,6 +202,25 @@ describe("checkout routes", () => {
     expect(vi.mocked(prebookRate)).not.toHaveBeenCalled();
     const json = await response.json();
     expect(JSON.stringify(json)).not.toContain(SECRET);
+  });
+
+  it("falls back to sandbox when LITEAPI_ENV is missing but a sandbox key is set", async () => {
+    // Hostinger deployments omit LITEAPI_ENV. The fallback must stay sandbox
+    // and must never reach production.
+    vi.stubEnv("LITEAPI_ENV", "");
+    vi.stubEnv("LITEAPI_API_KEY", "sandbox-key-should-stay-server");
+    const response = await prebook(
+      request("http://localhost/api/checkout/prebook", {
+        offerId: "offer-1",
+        clientReference: reference,
+        environment: "production",
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(vi.mocked(prebookRate)).toHaveBeenCalledWith(
+      expect.anything(),
+      { environment: "sandbox" },
+    );
   });
 
   it("does not return the secret for clientReference alone, a second use, or another session", async () => {

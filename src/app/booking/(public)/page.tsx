@@ -11,6 +11,11 @@ export const metadata: Metadata = {
     "Réservez hôtels et vols avec disponibilité live, paiement sécurisé et confirmation immédiate.",
 };
 
+// This page reads the travel catalogue. Rendering it dynamically keeps the
+// build independent from a live database: prerendering would query the
+// catalogue at build time and fail when no database is reachable.
+export const dynamic = "force-dynamic";
+
 const STATS = [
   { value: "2M+", label: "Établissements", desc: "Hôtels dans le monde, contenus et photos live." },
   { value: "24/7", label: "Toujours disponible", desc: "Une équipe pour un séjour fluide, jour et nuit." },

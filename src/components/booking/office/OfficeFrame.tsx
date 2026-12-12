@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   BarChart3,
   BedDouble,
@@ -96,10 +96,12 @@ export function OfficeFrame({
 }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    if (sessionStorage.getItem("office-nav") === "narrow") setNarrow(true);
-  }, []);
+  // The stored preference is read lazily in the initialiser: reading
+  // sessionStorage during render is safe on the client and avoids a
+  // setState inside an effect (which triggers a cascading render).
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== "undefined" && sessionStorage.getItem("office-nav") === "narrow",
+  );
   function toggleNav() {
     setNarrow((value) => {
       const next = !value;

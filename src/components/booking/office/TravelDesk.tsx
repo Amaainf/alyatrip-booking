@@ -96,20 +96,25 @@ export function TravelDesk({ service }: { service: Service }) {
   const publicBase = isOmra ? "/booking/omra" : "/booking/packages";
 
   const load = useCallback(async () => {
-    setError("");
     const [o, i, r] = await Promise.all([
       fetch(`/api/office/travel/offers?service=${service}`).then((res) => res.json()),
       fetch(`/api/office/travel/inquiries?service=${service}`).then((res) => res.json()),
       fetch(`/api/office/travel/reservations?service=${service}`).then((res) => res.json()),
     ]);
     if (!o.ok) setError(o.error?.message || "Chargement offres impossible.");
+    else setError("");
     setOffers(o.offers ?? []);
     setInquiries(i.inquiries ?? []);
     setReservations(r.reservations ?? []);
   }, [service]);
 
   useEffect(() => {
-    void load();
+    // The reload is scheduled in a microtask so the effect itself never
+    // performs a synchronous setState (react-hooks/set-state-in-effect).
+    const timer = window.setTimeout(() => {
+      void load();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [load]);
 
   const kpis = useMemo(

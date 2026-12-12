@@ -2,9 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requirePermission } from "@/lib/auth/guard";
 import { createOffer, listOffers, mapOffer, type TravelServiceKind } from "@/lib/travel/store";
-import { seedTravelCatalogue } from "@/lib/travel/catalog-seed";
 import { slugify } from "@/lib/travel/pricing";
-import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 
 export const runtime = "nodejs";
 
@@ -49,8 +47,8 @@ const OfferSchema = z.object({
 export async function GET(req: Request) {
   const auth = await requirePermission("office.read");
   if (!auth.ok) return NextResponse.json({ ok: false }, { status: auth.httpStatus });
-  await ensureMariaDbSchema().catch(() => undefined);
-  await seedTravelCatalogue().catch(() => undefined);
+  // The office reads the catalogue. It never re-seeds it: the rows it shows
+  // are the ones it manages, not rows rewritten behind its back.
   const service = new URL(req.url).searchParams.get("service") as TravelServiceKind | null;
   const offers = await listOffers({
     service: service === "ORGANIZED" || service === "OMRA" ? service : undefined,

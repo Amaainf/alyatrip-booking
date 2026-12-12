@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, MapPinned, MoonStar } from "lucide-react";
 import { listOffers } from "@/lib/travel/store";
-import { seedTravelCatalogue } from "@/lib/travel/catalog-seed";
-import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 import { TravelOfferCard } from "@/components/booking/TravelOfferCard";
 import { TravelCarousel } from "@/components/booking/TravelCarousel";
 
 export async function FeaturedTravel({ service }: { service: "ORGANIZED" | "OMRA" }) {
-  await ensureMariaDbSchema().catch(() => undefined);
-  await seedTravelCatalogue().catch(() => undefined);
-  const published = await listOffers({ service, publishedOnly: true });
+  // A public read must never write. The catalogue is seeded once by
+  // prisma/seed.ts; the office manages it afterwards. A missing or
+  // unreachable database hides this band instead of failing the page.
+  const published = await listOffers({ service, publishedOnly: true }).catch(() => []);
   const featured = published.filter((offer) => offer.featured);
   const all = featured.length ? featured : published;
   if (all.length === 0) return null;

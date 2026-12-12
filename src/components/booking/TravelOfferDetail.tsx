@@ -6,7 +6,9 @@ import { TravelGallery } from "@/components/booking/TravelGallery";
 import { TravelDetailContent } from "@/components/booking/TravelDetailContent";
 
 export async function TravelOfferDetail({ slug }: { slug: string }) {
-  const row = await getOfferBySlug(slug);
+  // A missing database is a missing offer, not a 500: the public page stays
+  // navigable and the catalogue is served again once the database returns.
+  const row = await getOfferBySlug(slug).catch(() => null);
   const offer = mapOffer(row);
   if (!offer || !offer.published) notFound();
   const gallery = [offer.coverImage, ...offer.images].filter(

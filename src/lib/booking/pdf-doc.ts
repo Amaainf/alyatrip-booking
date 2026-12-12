@@ -9,8 +9,53 @@ const TITLE: Record<StoredDocument["kind"], { fr: string; en: string }> = {
   refund: { fr: "Document de remboursement", en: "Refund note" },
 };
 
+/**
+ * Characters the built-in Latin fonts cannot encode.
+ *
+ * pdf-lib encodes WinAnsi natively, which is more than Latin-1: it also
+ * covers the typographic punctuation a French or English document uses
+ * (em dash U+2014, en dash U+2013, curly quotes, ellipsis, euro, trademark).
+ * Those must be preserved, not replaced.
+ *
+ * Arabic, and the rest of the Unicode world, have no glyph in these fonts.
+ * Arabic is refused explicitly by renderOfficePdf. Anything else outside
+ * WinAnsi is transliterated to "?" instead of corrupting the encoding.
+ */
+const WINANSI_EXTRA = "\u2013\u2014\u2018\u2019\u201C\u201D\u2026\u20AC\u2122";
+const NOT_WINANSI = new RegExp(`[^\\x09\\x0A\\x0D\\x20-\\xFF${WINANSI_EXTRA}]`, "g");
+
+/**
+ * Arabic and Arabic presentation forms. These are refused rather than
+ * transliterated: a document written in Arabic must not be silently turned
+ * into a page of question marks.
+ */
+const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
 function line(value: string) {
-  return value.replace(/[^\x09\x0A\x0D\x20-\xFF]/g, "?");
+  return value.replace(NOT_WINANSI, "?");
+}
+
+/**
+ * Every piece of text the renderer draws. The Arabic check covers all of
+ * them, so a document is refused on the real blocker rather than on the
+ * first field that happens to hold a non-Latin character.
+ */
+function drawnText(doc: StoredDocument) {
+  return [
+    doc.body.guest,
+    doc.body.title,
+    doc.body.email,
+    doc.body.when,
+    doc.body.price,
+    doc.body.status,
+    doc.body.payment,
+    doc.body.reference,
+    doc.note,
+    doc.legal.name,
+    doc.legal.address,
+  ]
+    .filter((value): value is string => typeof value === "string" && value.length > 0)
+    .join("\n");
 }
 
 /** Latin PDF. Arabic is refused: the built-in font has no Arabic glyphs. */
@@ -18,9 +63,8 @@ export async function renderOfficePdf(doc: StoredDocument): Promise<Uint8Array> 
   if (doc.kind === "invoice" && (!doc.legal.name || !doc.legal.address || !doc.legal.taxId)) {
     throw new Error("Facture incomplète.");
   }
-  const raw = [doc.body.guest, doc.body.title, doc.body.email, doc.note, doc.legal.name, doc.legal.address].join("\n");
-  if (/[^\x09\x0A\x0D\x20-\xFF]/.test(raw)) {
-    throw new Error("PDF arabe indisponible : police latine seule.");
+  if (ARABIC.test(drawnText(doc))) {
+    throw new Error("PDF arabe non pris en charge : la police latine n'a pas ces glyphes.");
   }
   const pdf = await PDFDocument.create();
   const page = pdf.addPage([595, 842]);

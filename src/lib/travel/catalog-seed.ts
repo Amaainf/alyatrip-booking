@@ -351,7 +351,18 @@ const OFFERS: OfferInput[] = [
   },
 ];
 
+/**
+ * Refreshes the seed galleries and copy.
+ *
+ * Opt-in only: SEED_REFRESH=1. The Back Office owns the catalogue once it
+ * exists, so a manual edit must never be rewritten by a seed run. Two rules
+ * are absolute here:
+ *   - published and featured are Back Office decisions and are never written.
+ *   - a row that an operator has edited is left alone unless the refresh was
+ *     explicitly requested.
+ */
 async function enrichGalleries() {
+  if (process.env.SEED_REFRESH !== "1") return 0;
   let updated = 0;
   for (const offer of OFFERS) {
     const row = await prisma.travelOffer.findUnique({ where: { slug: offer.slug } });
@@ -373,8 +384,8 @@ async function enrichGalleries() {
         meals: offer.meals || null,
         guide: offer.guide || null,
         lodgingNote: offer.lodgingNote || null,
-        featured: offer.featured ?? row.featured,
-        published: offer.published ?? row.published,
+        // published and featured are deliberately absent: they are Back Office
+        // decisions, and a seed refresh must never re-publish an offer.
       },
     });
     updated += 1;
@@ -382,7 +393,10 @@ async function enrichGalleries() {
   return updated;
 }
 
-/** Idempotent seed: creates catalogue rows only when the table is empty. */
+/**
+ * Idempotent seed: creates catalogue rows only when the table is empty.
+ * It never overwrites an existing offer unless SEED_REFRESH=1 is set.
+ */
 export async function seedTravelCatalogue() {
   const existing = await listOffers({});
   if (existing.length > 0) {

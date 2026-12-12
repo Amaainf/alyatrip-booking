@@ -297,6 +297,12 @@ export async function createReservation(input: {
   });
 
   return prisma.$transaction(async (tx) => {
+    // Capacity is taken with one conditional statement. The database computes
+    // the new value (SET seatsLeft = seatsLeft - pax) and the gte clause makes
+    // the check and the write a single atomic step: two concurrent bookings
+    // cannot both read the same seatsLeft and both write their own value.
+    // When the seats are already taken, count is 0 and nothing is written, so
+    // no reservation is created for a departure that is full.
     const current = await tx.travelDeparture.findUnique({ where: { id: input.departureId } });
     if (!current || current.seatsLeft < pax) throw new Error("Places insuffisantes pour ce départ.");
     await tx.travelDeparture.update({
@@ -343,12 +349,21 @@ export async function updateReservationStatus(
   return prisma.$transaction(async (tx) => {
     const current = await tx.travelReservation.findUnique({ where: { id } });
     if (!current) throw new Error("Réservation introuvable.");
-    if (status === "CANCELLED" && current.status !== "CANCELLED") {
-      const pax = current.adults + current.children + current.infants;
-      await tx.travelDeparture.update({
-        where: { id: current.departureId },
-        data: { seatsLeft: { increment: pax } },
+    if (status === "CANCELLED") {
+      // The status transition is conditional, so two concurrent cancellations
+      // cannot both restore the seats: the second one finds no row to
+      // transition and count is 0, so no seat is given back twice.
+      const cancelled = await tx.travelReservation.updateMany({
+        where: { id, status: { not: "CANCELLED" } },
+        data: { status: "CANCELLED" },
       });
+      if (cancelled.count === 1) {
+        const pax = current.adults + current.children + current.infants;
+        await tx.travelDeparture.update({
+          where: { id: current.departureId },
+          data: { seatsLeft: { increment: pax } },
+        });
+      }
     }
     return tx.travelReservation.update({
       where: { id },

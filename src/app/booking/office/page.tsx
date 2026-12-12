@@ -6,8 +6,6 @@ import { loadClients, loadFlights, loadStays, type FlightRow, type StayRow } fro
 import { explainOfficeError } from "@/lib/booking/office-errors";
 import { listOpsEvents } from "@/lib/booking/record";
 import { listInquiries, listOffers, listReservations } from "@/lib/travel/store";
-import { seedTravelCatalogue } from "@/lib/travel/catalog-seed";
-import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 
 export const dynamic = "force-dynamic";
 
@@ -104,8 +102,8 @@ export default async function OfficeHome({
     loadFinance(),
     listOpsEvents().catch(() => []),
     (async () => {
-      await ensureMariaDbSchema().catch(() => undefined);
-      await seedTravelCatalogue().catch(() => undefined);
+      // Read only. The dashboard never seeds the catalogue: a render must not
+      // rewrite the rows the office manages.
       const [offers, inquiries, reservations] = await Promise.all([
         listOffers({}).catch(() => []),
         listInquiries().catch(() => []),

@@ -6,8 +6,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 export function TravelGallery({ title, images }: { title: string; images: string[] }) {
   const photos = images.filter(Boolean);
   const [active, setActive] = useState(0);
-  if (photos.length === 0) return null;
-  const current = photos[Math.min(active, photos.length - 1)];
 
   useEffect(() => {
     if (photos.length < 2) return;
@@ -16,6 +14,11 @@ export function TravelGallery({ title, images }: { title: string; images: string
     }, 5000);
     return () => window.clearInterval(timer);
   }, [photos.length]);
+
+  // The early return has to come after every hook: returning before
+  // useEffect would change the hook order between renders.
+  if (photos.length === 0) return null;
+  const current = photos[Math.min(active, photos.length - 1)];
 
   function prev() {
     setActive((value) => (value - 1 + photos.length) % photos.length);

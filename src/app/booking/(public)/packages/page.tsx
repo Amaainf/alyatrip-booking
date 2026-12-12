@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { listOffers } from "@/lib/travel/store";
-import { seedTravelCatalogue } from "@/lib/travel/catalog-seed";
-import { ensureMariaDbSchema } from "@/lib/db/ensure-mariadb";
 import { TravelOfferCard } from "@/components/booking/TravelOfferCard";
 
 export const metadata: Metadata = {
@@ -12,9 +10,9 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function PackagesPage() {
-  await ensureMariaDbSchema().catch(() => undefined);
-  await seedTravelCatalogue().catch(() => undefined);
-  const offers = await listOffers({ service: "ORGANIZED", publishedOnly: true });
+  // Public read: no schema bootstrap, no seed. The catalogue is seeded once
+  // by prisma/seed.ts. An unreachable database renders an empty list.
+  const offers = await listOffers({ service: "ORGANIZED", publishedOnly: true }).catch(() => []);
   return (
     <section className="bk-section">
       <p className="bk-eyebrow">Catalogue</p>
